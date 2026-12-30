@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucas — Building AI that sees, reasons, and acts</title>
+    <meta
+      name="description"
+      content="Lucas is a Senior R&amp;D Engineer at Baidu leading multimodal foundation models, Vision-Language-Action systems, and self-improving data engines — from 32B VLMs to L4 robotaxis."
+    />
+    <meta name="author" content="Lucas" />
+    <meta name="theme-color" content="#0B0E14" />
+    <link rel="canonical" href="https://lucasxu66.github.io/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lucasxu66.github.io/" />
+    <meta
+      property="og:title"
+      content="Lucas — Building AI that sees, reasons, and acts"
+    />
+    <meta
+      property="og:description"
+      content="Multimodal foundation models, Vision-Language-Action systems, and self-improving data engines. Senior R&amp;D Engineer at Baidu."
+    />
+    <meta
+      property="og:image"
+      content="https://lucasxu66.github.io/assets/og-cover.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Lucas — Building AI that sees, reasons, and acts"
+    />
+    <meta
+      name="twitter:description"
+      content="Multimodal foundation models, Vision-Language-Action systems, and self-improving data engines. Senior R&amp;D Engineer at Baidu."
+    />
+    <meta
+      name="twitter:image"
+      content="https://lucasxu66.github.io/assets/og-cover.png"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+    <!-- ============ HEADER ============ -->
+    <header class="site-header" id="siteHeader">
+      <div class="container site-header__inner">
+        <a class="brand" href="#top" aria-label="Lucas — back to top">
+          <span class="brand__mark">L</span>
+          <span class="brand__name"
+            >Lucas <small>Multimodal AI &amp; Autonomy</small></span
+          >
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#work" data-nav>Work</a>
+          <a href="#experience" data-nav>Experience</a>
+          <a href="#research" data-nav>Research</a>
+          <a href="#contact" data-nav>Contact</a>
+        </nav>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <nav class="mobile-menu__links" aria-label="Mobile navigation">
+          <a href="#work"><span>01</span>Work</a>
+          <a href="#experience"><span>02</span>Experience</a>
+          <a href="#research"><span>03</span>Research</a>
+          <a href="#contact"><span>04</span>Contact</a>
+        </nav>
+        <div class="mobile-menu__foot">
+          <a href="mailto:xulu0620@gmail.com">xulu0620@gmail.com</a>
+          <div>
+            <a
+              href="https://github.com/lucasxu66"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="top">
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__grid"></div>
+          <div class="hero__glow hero__glow--a"></div>
+          <div class="hero__glow hero__glow--b"></div>
+        </div>
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <p class="hero__eyebrow reveal">
+              <span class="status-dot" aria-hidden="true"></span>
+              Senior R&amp;D Engineer @ Baidu
+            </p>
+            <h1 class="hero__title">
+              <span class="line reveal">Building AI that</span>
+              <span class="line line--serif reveal"
+                ><em>sees, reasons,</em></span
+              >
+              <span class="line line--serif reveal"><em>and acts.</em></span>
+            </h1>
+            <p class="hero__lead reveal">
+              I'm <strong>Lucas</strong> — a Senior R&amp;D Engineer at Baidu
+              leading multimodal foundation models, Vision-Language-Action
+              systems, and the data engines behind them. From 32B VLMs to L4
+              robotaxis and cloud-to-vehicle mass production.
+            </p>
+            <div class="hero__actions reveal">
+              <a class="btn btn--primary" href="#work">
+                Explore selected work
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M8 2.5v10M4 8.5l4 4 4-4" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="#contact">Get in touch</a>
+              <div class="hero__socials">
+                <a
+                  class="icon-btn"
+                  href="https://github.com/lucasxu66"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="GitHub"
+                >
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      stroke="none"
+                      d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                    />
+                  </svg>
+                </a>
+                <a
+                  class="icon-btn"
+                  href="mailto:xulu0620@gmail.com"
+                  aria-label="Email Lucas"
+                >
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <rect x="1.8" y="3.2" width="12.4" height="9.6" rx="2" />
+                    <path d="m2.6 4.4 5.4 4.2 5.4-4.2" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__visual reveal">
+            <div class="hero-card">
+              <canvas id="fieldCanvas" aria-hidden="true"></canvas>
+              <div class="hero-card__vignette" aria-hidden="true"></div>
+              <div class="hero-card__top">
+                <span class="mono">SYS.01 — Perception field</span>
+                <span class="pill pill--live"
+                  ><i aria-hidden="true"></i>L4 Robotaxi</span
+                >
+              </div>
+              <div class="hero-card__spec">
+                <span class="mono">TrafficVLM</span>
+                <strong>32B <span>/</span> 8B</strong>
+                <small>Multimodal foundation model</small>
+              </div>
+              <div class="telemetry">
+                <div class="telemetry__head">
+                  <span class="mono">Planning error · dist(L2)</span>
+                  <span class="telemetry__delta">−74%</span>
+                </div>
+                <div class="telemetry__values">
+                  <span class="old">2.64 m</span>
+                  <span class="arr" aria-hidden="true">→</span>
+                  <strong>0.69 m</strong>
+                </div>
+                <div class="telemetry__track" aria-hidden="true">
+                  <i class="old"></i><i class="new"></i>
+                </div>
+                <p>
+                  Hybrid Reasoning VLA · construction &amp; accident scenarios
+                </p>
+              </div>
+            </div>
+            <div class="hero__caption">
+              <span>FIG. 01</span>
+              <span>Perception → Reasoning → Action</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ IMPACT STRIP ============ -->
+      <section class="impact" aria-label="Impact at a glance">
+        <div class="container">
+          <div class="impact__label reveal">
+            <span class="mono">IMPACT / AT A GLANCE</span>
+            <p>Research measured by what reaches production.</p>
+          </div>
+          <div class="impact__grid">
+            <div class="stat reveal">
+              <div class="stat__value">
+                <strong>32B</strong><span>/ 8B</span>
+              </div>
+              <p>TrafficVLM foundation model scales</p>
+            </div>
+            <div class="stat reveal">
+              <div class="stat__value">
+                <strong>4</strong><span>-person</span>
+              </div>
+              <p>algorithm teams led on TrafficVLM &amp; ApollOME</p>
+            </div>
+            <div class="stat reveal">
+              <div class="stat__value"><strong>100M+</strong></div>
+              <p>multimodal assets indexed by ApollOME</p>
+            </div>
+            <div class="stat reveal">
+              <div class="stat__value"><strong>−74%</strong></div>
+              <p>planning error · 2.64 m → 0.69 m</p>
+            </div>
+            <div class="stat reveal">
+              <div class="stat__value"><strong>1B+</strong></div>
+              <p>users served through Amap systems</p>
+            </div>
+            <div class="stat reveal">
+              <div class="stat__value"><strong>7+</strong><span>yrs</span></div>
+              <p>turning AI research into shipped systems</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FOCUS ============ -->
+      <section class="focus section" id="focus">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__title reveal">
+              <p class="eyebrow"><span>01</span> Focus</p>
+              <h2>From signals to <em>reliable actions.</em></h2>
+            </div>
+            <p class="section-head__lead reveal">
+              My work sits where foundation-model research meets safety-critical
+              deployment — building the models, data loops, and training systems
+              that make multimodal AI useful outside the lab.
+            </p>
+          </div>
+
+          <div class="pillars">
+            <article class="pillar reveal">
+              <div class="pillar__top">
+                <span class="pillar__icon">
+                  <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <ellipse
+                      cx="18"
+                      cy="18"
+                      rx="15"
+                      ry="6.5"
+                      transform="rotate(-30 18 18)"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                    />
+                    <ellipse
+                      cx="18"
+                      cy="18"
+                      rx="15"
+                      ry="6.5"
+                      transform="rotate(30 18 18)"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      opacity=".45"
+                    />
+                    <circle
+                      cx="18"
+                      cy="18"
+                      r="8.5"
+                      stroke="currentColor"
+                      stroke-width="1"
+                      opacity=".35"
+                    />
+                    <circle cx="18" cy="18" r="4.2" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="pillar__num">A / 01</span>
+              </div>
+              <h3>Multimodal Foundation Models</h3>
+              <p>
+                Pretraining, post-training, test-time scaling, and retrieval
+                across vision, language, and video. Built TrafficVLM (32B / 8B)
+                and ApollOME for physical-world understanding.
+              </p>
+              <ul class="pillar__tags">
+                <li>Vision-Language Models</li>
+                <li>Omni-modal Retrieval</li>
+                <li>SFT · RL · GRPO</li>
+              </ul>
+            </article>
+
+            <article class="pillar reveal">
+              <div class="pillar__top">
+                <span class="pillar__icon">
+                  <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 29c7 0 6-11 13-11s6-11 14-11"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                    <circle cx="4.5" cy="29" r="2.5" fill="currentColor" />
+                    <circle cx="17" cy="18" r="2.5" fill="currentColor" />
+                    <circle
+                      cx="30.5"
+                      cy="7"
+                      r="3.5"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="m8 12 4 2M26 27l4-2"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                      opacity=".4"
+                    />
+                  </svg>
+                </span>
+                <span class="pillar__num">B / 02</span>
+              </div>
+              <h3>VLA &amp; Autonomy</h3>
+              <p>
+                Reasoning systems that turn perception into control: hybrid
+                fast/slow thinking, end-to-end planning, lane-level topology,
+                and robust deployment on the vehicle.
+              </p>
+              <ul class="pillar__tags">
+                <li>Vision-Language-Action</li>
+                <li>L4 Robotaxi</li>
+                <li>Mapless NOA &amp; E2E</li>
+              </ul>
+            </article>
+
+            <article class="pillar reveal">
+              <div class="pillar__top">
+                <span class="pillar__icon">
+                  <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <path
+                      d="M29 18a11 11 0 1 1-3.2-7.8"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M29 6.5V12h-5.5"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <circle cx="18" cy="18" r="3.2" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="pillar__num">C / 03</span>
+              </div>
+              <h3>Self-Improving Data Engines</h3>
+              <p>
+                Closed loops that mine hard cases, synthesize rare scenarios,
+                triage bad cases with agents, and feed verified data back into
+                training.
+              </p>
+              <ul class="pillar__tags">
+                <li>Synthetic Data</li>
+                <li>Data-RSI</li>
+                <li>Multi-Agent Systems</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SELECTED WORK ============ -->
+      <section class="work section" id="work">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__title reveal">
+              <p class="eyebrow"><span>02</span> Selected Work</p>
+              <h2>Systems built for <em>the physical world.</em></h2>
+            </div>
+            <p class="section-head__lead reveal">
+              Three flagship tracks I've led at Baidu — each spanning model
+              architecture, training systems, data engines, and measurable
+              production impact.
+            </p>
+          </div>
+
+          <!-- CASE 01: TrafficVLM -->
+          <article
+            class="case case--dark reveal"
+            id="trafficvlm"
+            aria-labelledby="trafficvlm-title"
+          >
+            <div class="case__content">
+              <div class="case__meta">
+                <span class="case__num">01</span>
+                <span>Baidu · 2024 — Present</span>
+                <span class="case__tag">Technical Lead</span>
+              </div>
+              <h3 class="case__title" id="trafficvlm-title">TrafficVLM</h3>
+              <p class="case__subtitle">
+                A 32B / 8B multimodal foundation model for autonomous driving.
+              </p>
+              <p class="case__lead">
+                Led a 4-person algorithm team from technical roadmap to
+                production, designing a full Mid-train → Post-train → Test-time
+                Scaling → Data Agent loop for semantic understanding, long-tail
+                mining, and synthetic data.
+              </p>
+              <ul class="case__points">
+                <li>
+                  <span class="pt-label">Mid-train</span>
+                  <p>
+                    Built a data engine synthesizing
+                    <strong>4M+</strong> multimodal samples and introduced
+                    SSL4RL self-supervised reinforcement pretraining, lifting
+                    targeted benchmarks <strong>+6%</strong> on average vs.
+                    Qwen2.5-VL.
+                  </p>
+                </li>
+                <li>
+                  <span class="pt-label">Post-train</span>
+                  <p>
+                    Unified SFT and RL to balance off-policy imitation with
+                    on-policy exploration, raising downstream Recall
+                    <strong>+10%</strong>. Added Least-to-Most prompting with
+                    Self-Consistency voting for another <strong>+7%</strong> on
+                    long-tail Recall.
+                  </p>
+                </li>
+                <li>
+                  <span class="pt-label">SynthData</span>
+                  <p>
+                    Used self-degradation and distillation with style transfer
+                    as a proxy task to fine-tune Qwen-Image-Edit, generating
+                    <strong>50K</strong> controllable long-tail frames and
+                    lifting downstream metrics <strong>+4.5%</strong>.
+                  </p>
+                </li>
+                <li>
+                  <span class="pt-label">Data Agent</span>
+                  <p>
+                    Built a CrewAI multi-agent bad-case system on TrafficVLM —
+                    triage → root cause → data feedback — with
+                    <strong>22%</strong> higher triage accuracy than DeepSeek
+                    and lower manual review cost.
+                  </p>
+                </li>
+              </ul>
+              <div class="case__awards">
+                <span class="award-pill">2026 Q1 Individual Award</span>
+                <span class="award-pill">2025 Q3 Team Project Award</span>
+              </div>
+            </div>
+
+            <div class="case__visual">
+              <div class="system-card system-card--dark">
+                <div class="sys-head">
+                  <span class="mono">SYS / Training &amp; iteration loop</span>
+                  <span class="pill pill--live"
+                    ><i aria-hidden="true"></i>4 stages</span
+                  >
+                </div>
+                <div class="pipeline">
+                  <div class="pipeline__rail" aria-hidden="true"><i></i></div>
+                  <div class="pipe-step">
+                    <span class="pipe-step__dot" aria-hidden="true"></span>
+                    <div>
+                      <span class="pipe-kicker">01 · Mid-train</span>
+                      <h4>4M+ synthetic multimodal samples</h4>
+                      <p>
+                        SSL4RL self-supervised RL · <strong>+6%</strong> avg on
+                        targeted benchmarks
+                      </p>
+                    </div>
+                  </div>
+                  <div class="pipe-step">
+                    <span class="pipe-step__dot" aria-hidden="true"></span>
+                    <div>
+                      <span class="pipe-kicker">02 · Post-train</span>
+                      <h4>Unified SFT + RL reasoning</h4>
+                      <p>
+                        Off-policy imitation × on-policy exploration ·
+                        <strong>Recall +10%</strong>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="pipe-step">
+                    <span class="pipe-step__dot" aria-hidden="true"></span>
+                    <div>
+                      <span class="pipe-kicker">03 · Test-time scaling</span>
+                      <h4>Least-to-Most + Self-Consistency</h4>
+                      <p>
+                        Parallel voting for rare scenes ·
+                        <strong>long-tail Recall +7%</strong>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="pipe-step">
+                    <span class="pipe-step__dot" aria-hidden="true"></span>
+                    <div>
+                      <span class="pipe-kicker">04 · Data agent</span>
+                      <h4>CrewAI bad-case triage</h4>
+                      <p>
+                        Triage → root cause → data loop ·
+                        <strong>22% higher accuracy</strong> than DeepSeek
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="pipe-foot">
+                  <span class="mono">SynthData</span>
+                  <p>
+                    50K controllable long-tail frames via Qwen-Image-Edit ·
+                    <strong>+4.5%</strong> downstream perception &amp; VLM
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 02: ApollOME -->
+          <article
+            class="case case--light case--reverse reveal"
+            id="apollome"
+            aria-labelledby="apollome-title"
+          >
+            <div class="case__content">
+              <div class="case__meta">
+                <span class="case__num">02</span>
+                <span>Baidu · 2024 — Present</span>
+                <span class="case__tag">Technical Lead</span>
+              </div>
+              <h3 class="case__title" id="apollome-title">ApollOME</h3>
+              <p class="case__subtitle">
+                An omni-modal embedding foundation model built for the physical
+                world.
+              </p>
+              <p class="case__lead">
+                Led a 4-person team to build OmniRetrieval over 100M-scale
+                multimodal data and a 10M-sample, multi-granularity training
+                engine spanning images, frames, clips, and video.
+              </p>
+              <ul class="case__points">
+                <li>
+                  <span class="pt-label">Data Engine</span>
+                  <p>
+                    Combined visual contrastive decoding, semantic clustering,
+                    and VLM-as-a-Judge to filter hallucinations and low-quality
+                    samples, assembling a <strong>10M-sample</strong> corpus
+                    across four granularities.
+                  </p>
+                </li>
+                <li>
+                  <span class="pt-label">Data-RSI</span>
+                  <p>
+                    Created AIGC scene editing for lighting, weather, and
+                    obstacle changes, closing a multi-round
+                    <strong>“hard-case mining ⇔ model training”</strong> loop
+                    that converts execution boundaries into verified training
+                    records.
+                  </p>
+                </li>
+                <li>
+                  <span class="pt-label">Train &amp; Distill</span>
+                  <p>
+                    Applied Contrastive SFT for physical-world adaptation, GRPO
+                    to sharpen retrieval ranking, and MOPED for multi-teacher
+                    on-policy ranking-distribution distillation.
+                  </p>
+                </li>
+              </ul>
+              <div class="gains">
+                <span class="gains__title mono"
+                  >Average gain vs. open-source SOTA</span
+                >
+                <div class="gains__grid">
+                  <div class="gain">
+                    <strong>+14%</strong>
+                    <span>Qwen3-VL-Embedding</span>
+                    <i style="--w: 52%" aria-hidden="true"></i>
+                  </div>
+                  <div class="gain">
+                    <strong>+27%</strong>
+                    <span>Nemotron-3.5-Embed</span>
+                    <i style="--w: 100%" aria-hidden="true"></i>
+                  </div>
+                  <div class="gain">
+                    <strong>+9%</strong>
+                    <span>WeMM-Embedding</span>
+                    <i style="--w: 33%" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <p class="gains__note">
+                  One model, three retrieval arenas: MMEBv2 general retrieval,
+                  driving-scene retrieval, and fine-grained image retrieval.
+                </p>
+              </div>
+            </div>
+
+            <div class="case__visual">
+              <div class="system-card system-card--orbit">
+                <div class="sys-head sys-head--light">
+                  <span class="mono">SYS / OmniRetrieval</span>
+                  <span class="mono">10M → 100M+</span>
+                </div>
+                <div class="orbit" aria-hidden="true">
+                  <div class="orbit__ring orbit__ring--1"></div>
+                  <div class="orbit__ring orbit__ring--2"></div>
+                  <div class="orbit__ring orbit__ring--3"></div>
+                  <div class="orbit__spin"><i></i></div>
+                  <div class="orbit__spin orbit__spin--reverse"><i></i></div>
+                  <div class="orbit__core">
+                    <strong>100M+</strong>
+                    <span>multimodal assets</span>
+                  </div>
+                  <span class="orbit__tag orbit__tag--1">Image</span>
+                  <span class="orbit__tag orbit__tag--2">Frame</span>
+                  <span class="orbit__tag orbit__tag--3">Clip</span>
+                  <span class="orbit__tag orbit__tag--4">Video</span>
+                </div>
+                <div class="orbit__foot">
+                  <div>
+                    <span class="mono">Train</span
+                    ><strong>Contrastive SFT</strong>
+                  </div>
+                  <div><span class="mono">Rank</span><strong>GRPO</strong></div>
+                  <div>
+                    <span class="mono">Distill</span><strong>MOPED</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 03: Hybrid Reasoning VLA -->
+          <article
+            class="case case--dark case--warm reveal"
+            id="vla"
+            aria-labelledby="vla-title"
+          >
+            <div class="case__content">
+              <div class="case__meta">
+                <span class="case__num">03</span>
+                <span>Baidu · Apollo Go</span>
+                <span class="case__tag">Pre-research Lead</span>
+              </div>
+              <h3 class="case__title" id="vla-title">Hybrid Reasoning VLA</h3>
+              <p class="case__subtitle">
+                Teaching autonomous vehicles when to think fast — and when to
+                think slow.
+              </p>
+              <p class="case__lead">
+                Directed VLA technical strategy, data flywheel, and
+                post-training to support Apollo Go's L4 driverless fleet in
+                recovering autonomously from long-tail extreme conditions.
+              </p>
+              <ul class="case__points">
+                <li>
+                  <span class="pt-label">Data Flywheel</span>
+                  <p>
+                    Designed a scene understanding → causal analysis → driving
+                    decision pipeline. VCD, perception cross-validation, and LLM
+                    rewriting suppress VLM hallucination, reaching a
+                    <strong>95.4%</strong> CoT-to-Action pass rate.
+                  </p>
+                </li>
+                <li>
+                  <span class="pt-label">Post-Training</span>
+                  <p>
+                    Built a Hybrid CoT SFT → Hybrid GRPO stack for adaptive
+                    fast/slow reasoning and a Meta-Action E2E network aligning
+                    instructions with low-level control. Planning dist(L2) error
+                    fell from <strong>2.64 m to 0.69 m</strong> in complex
+                    construction and accident scenarios.
+                  </p>
+                </li>
+                <li>
+                  <span class="pt-label">On-Device</span>
+                  <p>
+                    Selected lightweight MobileCLIP for constrained vehicle
+                    compute, distilling 1.2M samples plus 400K SynthVLM
+                    long-tail frames for <strong>87%</strong> accuracy (<strong
+                      >+3 pts</strong
+                    >) and zero-shot open-vocabulary generalization.
+                  </p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="case__visual">
+              <div class="system-card system-card--vla">
+                <svg
+                  class="vla-roads"
+                  viewBox="0 0 480 560"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M-20 560C120 400 240 340 326 170"
+                    fill="none"
+                    stroke="rgba(244,241,234,.12)"
+                    stroke-width="1.2"
+                  />
+                  <path
+                    d="M500 560C370 410 290 330 326 170"
+                    fill="none"
+                    stroke="rgba(244,241,234,.12)"
+                    stroke-width="1.2"
+                  />
+                  <path
+                    d="M210 560C200 440 296 320 326 170"
+                    fill="none"
+                    stroke="rgba(255,125,82,.55)"
+                    stroke-width="1.4"
+                    stroke-dasharray="5 8"
+                  />
+                  <circle cx="326" cy="170" r="4.5" fill="#FF7D52" />
+                  <circle
+                    cx="326"
+                    cy="170"
+                    r="17"
+                    fill="none"
+                    stroke="rgba(255,125,82,.35)"
+                  />
+                  <circle
+                    cx="326"
+                    cy="170"
+                    r="34"
+                    fill="none"
+                    stroke="rgba(255,125,82,.14)"
+                  />
+                </svg>
+                <div class="sys-head">
+                  <span class="mono">SYS / Hybrid reasoning</span>
+                  <span class="pill pill--live"
+                    ><i aria-hidden="true"></i>L4 · Apollo Go</span
+                  >
+                </div>
+                <div class="vla-modes">
+                  <span class="vla-mode"
+                    ><small class="mono">Fast</small>Reflex</span
+                  >
+                  <span class="vla-toggle" aria-hidden="true"><i></i></span>
+                  <span class="vla-mode vla-mode--slow"
+                    ><small class="mono">Slow</small>Deliberate</span
+                  >
+                </div>
+                <div class="vla-metric">
+                  <span class="mono">Planning error · dist(L2)</span>
+                  <div class="vla-metric__values">
+                    <span class="old">2.64 m</span>
+                    <span class="arr" aria-hidden="true">→</span>
+                    <strong>0.69 m</strong>
+                  </div>
+                  <div class="vla-bars">
+                    <div class="vla-bar">
+                      <span>Baseline</span
+                      ><i style="--w: 100%" aria-hidden="true"></i>
+                    </div>
+                    <div class="vla-bar vla-bar--win">
+                      <span>Hybrid VLA</span
+                      ><i style="--w: 26%" aria-hidden="true"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="vla-mini">
+                  <div>
+                    <strong>95.4%</strong><span>CoT→Action pass rate</span>
+                  </div>
+                  <div>
+                    <strong>87%</strong><span>on-device Acc · +3 pts</span>
+                  </div>
+                  <div>
+                    <strong>400K</strong><span>synthetic long-tail cases</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section class="experience section section--dark" id="experience">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__title reveal">
+              <p class="eyebrow"><span>03</span> Experience</p>
+              <h2>Seven years from research <em>to the road.</em></h2>
+            </div>
+            <p class="section-head__lead reveal">
+              Across Baidu, Li Auto, Alibaba, and Bianlifeng, I've turned
+              open-ended AI problems into reliable systems — on cloud, on map,
+              and on vehicle.
+            </p>
+          </div>
+
+          <div class="roles">
+            <!-- Baidu -->
+            <article class="role reveal">
+              <aside class="role__aside">
+                <span class="role__dates mono">2024 — Present</span>
+                <div class="role__brand">
+                  <span class="role__logo role__logo--mark" aria-hidden="true">
+                    <img
+                      src="assets/logos/baidu.svg"
+                      alt=""
+                      width="26"
+                      height="26"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <h3>Baidu</h3>
+                </div>
+                <p class="role__title">
+                  Senior R&amp;D Engineer · IDG Autonomous Driving
+                </p>
+                <span class="role__index mono">01 / 04</span>
+              </aside>
+              <div class="role__main">
+                <p class="role__summary">
+                  Set technical roadmaps, decompose goals, and lead 4-person
+                  algorithm teams across three flagship AI tracks — owning the
+                  path from pretraining and post-training to agentic data
+                  feedback and vehicle deployment.
+                </p>
+                <div class="track-links">
+                  <a class="track-link" href="#trafficvlm">
+                    <span class="mono">01</span>
+                    <div>
+                      <strong>TrafficVLM</strong
+                      ><small>32B / 8B driving VLM</small>
+                    </div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M4 12 12 4M5.5 4H12v6.5" />
+                    </svg>
+                  </a>
+                  <a class="track-link" href="#apollome">
+                    <span class="mono">02</span>
+                    <div>
+                      <strong>ApollOME</strong
+                      ><small>Omni-modal retrieval</small>
+                    </div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M4 12 12 4M5.5 4H12v6.5" />
+                    </svg>
+                  </a>
+                  <a class="track-link" href="#vla">
+                    <span class="mono">03</span>
+                    <div>
+                      <strong>Hybrid Reasoning VLA</strong
+                      ><small>L4 robotaxi recovery</small>
+                    </div>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M4 12 12 4M5.5 4H12v6.5" />
+                    </svg>
+                  </a>
+                </div>
+                <div class="role__foot">
+                  <span class="award-pill">2026 Q1 Individual Award</span>
+                  <span class="award-pill">2025 Q3 Team Project Award</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Li Auto -->
+            <article class="role reveal">
+              <aside class="role__aside">
+                <span class="role__dates mono">2023 — 2024</span>
+                <div class="role__brand">
+                  <span class="role__logo role__logo--app" aria-hidden="true">
+                    <img
+                      src="assets/logos/li-auto.png"
+                      alt=""
+                      width="46"
+                      height="46"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <h3>Li Auto</h3>
+                </div>
+                <p class="role__title">Senior Algorithm Engineer · AD Max</p>
+                <span class="role__index mono">02 / 04</span>
+              </aside>
+              <div class="role__main">
+                <p class="role__summary">
+                  Model release interface owner for OneModel across 16
+                  high-frequency agile iterations. Led road-topology and
+                  ground-element detection for mapless urban NOA and E2E + VLM
+                  mass production.
+                </p>
+                <ul class="role__points">
+                  <li>
+                    <strong>Multimodal perception —</strong> Fused LiDAR and
+                    camera with BEVFusion, added long-horizon temporal fusion
+                    via StreamMapNet, and deployed MapTRv2 across lane,
+                    boundary, marker, and junction detection. Added EHPV2 for
+                    complex intersection guide lines.
+                  </li>
+                  <li>
+                    <strong>RoadTopoFormer —</strong> Designed a Transformer
+                    fusing spatial geometry and semantic features for lane-level
+                    topology reasoning; paired CSRA with Asymmetric Loss to
+                    handle travel-direction imbalance at hard intersections.
+                  </li>
+                  <li>
+                    <strong>Production robustness —</strong> SWA weight
+                    smoothing with QAT lifted production-model F1 +3%; MetaBEV
+                    guarded against LiDAR failure; a ViTPose decoder with TopKL2
+                    loss raised split/merge keypoint F1 +2.4%.
+                  </li>
+                  <li>
+                    <strong>Data &amp; planning —</strong> MachMap element
+                    simplification cut annotation ambiguity, lifting
+                    complex-road Recall +1.34% and reducing Error 12%. Mapless
+                    E2E driving-boundary prediction with TrajAug reached 95%
+                    accuracy.
+                  </li>
+                </ul>
+                <div class="role__metrics">
+                  <span>16 vehicle releases</span>
+                  <span>Production F1 +3%</span>
+                  <span>Boundary Acc 95%</span>
+                  <span>Error −12%</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Alibaba -->
+            <article class="role reveal">
+              <aside class="role__aside">
+                <span class="role__dates mono">2021 — 2023</span>
+                <div class="role__brand">
+                  <span class="role__logo role__logo--mark" aria-hidden="true">
+                    <img
+                      src="assets/logos/alibaba.svg"
+                      alt=""
+                      width="26"
+                      height="26"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <h3>Alibaba</h3>
+                </div>
+                <p class="role__title">Senior Algorithm Engineer · Amap</p>
+                <span class="role__index mono">03 / 04</span>
+              </aside>
+              <div class="role__main">
+                <p class="role__summary">
+                  Architected a 0→1 lane-level dynamic construction-event system
+                  and automated HD map production QC for Amap, sustaining
+                  industry-leading data freshness for 1B+ users and automaker
+                  navigation products.
+                </p>
+                <ul class="role__points">
+                  <li>
+                    <strong>Low-light &amp; perception —</strong> Built
+                    zero-reference low-light enhancement and denoising (+3%
+                    night obstacle and lane perception) plus a classification /
+                    detection / segmentation matrix compressed with knowledge
+                    distillation.
+                  </li>
+                  <li>
+                    <strong>Learning-based decisions —</strong> Replaced
+                    rule-based strategies with a multimodal spatiotemporal
+                    decision model, raising event-dissipation Recall 72% → 79%;
+                    a Temporal Shift video Transformer lifted event-discovery
+                    Recall +20%.
+                  </li>
+                  <li>
+                    <strong>HD map automation —</strong> Used Mask2Former and
+                    SimMIM for road-element extraction and cross-modal features
+                    for automatic quality scoring, raising geometric
+                    completeness 92% → 99.34%.
+                  </li>
+                  <li>
+                    <strong>HD ↔ SD matching —</strong> Designed a
+                    coarse-ranking → trajectory-recall → fine-ranking cascade
+                    with traj2vec and Residual CAE; delivered in Amap's in-car
+                    navigation with 99.5% precision and 60% recall.
+                  </li>
+                </ul>
+                <div class="role__metrics">
+                  <span>1B+ users served</span>
+                  <span>98% event accuracy</span>
+                  <span>+20% discovery Recall</span>
+                  <span>99.34% completeness</span>
+                  <span>Xingyi Project Award</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Bianlifeng -->
+            <article class="role reveal">
+              <aside class="role__aside">
+                <span class="role__dates mono">2019 — 2021</span>
+                <div class="role__brand">
+                  <span class="role__logo role__logo--app" aria-hidden="true">
+                    <img
+                      src="assets/logos/bianlifeng.png"
+                      alt=""
+                      width="46"
+                      height="46"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <h3>Bianlifeng</h3>
+                </div>
+                <p class="role__title">Algorithm Engineer</p>
+                <span class="role__index mono">04 / 04</span>
+              </aside>
+              <div class="role__main">
+                <p class="role__summary">
+                  Built smart-retail visual capabilities, a data feedback loop,
+                  and model-serving infrastructure from 0→1 — then standardized
+                  the playbook for reuse across 8 business lines.
+                </p>
+                <ul class="role__points">
+                  <li>
+                    <strong>Visual stack &amp; data loop —</strong> Delivered
+                    classification, detection, and retrieval in one production
+                    stack with a collect → QC → feedback loop, lifting effective
+                    data collection from 35% to 87% and saving 275 manual
+                    reviews per day.
+                  </li>
+                  <li>
+                    <strong>Serving at scale —</strong> Standardized the
+                    R&amp;D-to-serving workflow across 8 business lines,
+                    reliably handling 100M+ cumulative API calls for all-store
+                    intelligent operations.
+                  </li>
+                </ul>
+                <div class="role__metrics">
+                  <span>35% → 87% data collection</span>
+                  <span>275 reviews/day saved</span>
+                  <span>8 business lines</span>
+                  <span>100M+ API calls</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESEARCH ============ -->
+      <section class="research section" id="research">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__title reveal">
+              <p class="eyebrow"><span>04</span> Research &amp; Recognition</p>
+              <h2>Sharing, writing, <em>and reviewing.</em></h2>
+            </div>
+            <p class="section-head__lead reveal">
+              Internal tech talks, technical writing, and peer review keep me
+              close to the frontier — and accountable to the people building on
+              it.
+            </p>
+          </div>
+
+          <div class="research-grid">
+            <article class="rcard rcard--dark reveal">
+              <div class="rcard__head">
+                <span class="mono">Tech talks</span>
+                <span class="mono">Baidu IDG</span>
+              </div>
+              <ol class="talks">
+                <li>
+                  <span class="talks__num mono">01</span>
+                  <p>
+                    Vision-Language Model: Applications and Practices in Baidu
+                    Autonomous Driving
+                  </p>
+                </li>
+                <li>
+                  <span class="talks__num mono">02</span>
+                  <p>
+                    Static Perception in Mapless NOA and Beyond: An Industrial
+                    Perspective
+                  </p>
+                </li>
+                <li>
+                  <span class="talks__num mono">03</span>
+                  <p>
+                    System Evolvement of Li Auto AD Max: From Mapless to End2End
+                    + VLM
+                  </p>
+                </li>
+                <li>
+                  <span class="talks__num mono">04</span>
+                  <p>
+                    Vision Language Action Model for End2End Autonomous Driving
+                  </p>
+                </li>
+              </ol>
+            </article>
+
+            <article class="rcard rcard--articles reveal">
+              <div class="rcard__head">
+                <span class="mono">Technical writing</span>
+                <span class="mono">ATA · Alibaba Group</span>
+              </div>
+              <div class="article">
+                <h3>
+                  Visual Algorithms for Automated Construction-Event Production
+                  in Amap
+                </h3>
+                <p>
+                  <span class="case__tag case__tag--light"
+                    >FY23S2 ATA Outstanding Technical Article</span
+                  >
+                </p>
+              </div>
+              <div class="article">
+                <h3>
+                  Multimodal Trajectory Matching for HD–SD One-Map Mapping
+                </h3>
+                <p>
+                  <span class="case__tag case__tag--light"
+                    >ATA Technical Article</span
+                  >
+                </p>
+              </div>
+            </article>
+
+            <article class="rcard rcard--recognition reveal">
+              <div class="rcard__head">
+                <span class="mono">Recognition &amp; service</span>
+                <span class="mono">Selected</span>
+              </div>
+              <div class="awards-grid">
+                <div class="award-tile">
+                  <span class="mono">2026 · Q1</span>
+                  <strong>Individual Award</strong>
+                  <small>Baidu</small>
+                </div>
+                <div class="award-tile">
+                  <span class="mono">2025 · Q3</span>
+                  <strong>Team Project Award</strong>
+                  <small>Baidu</small>
+                </div>
+                <div class="award-tile">
+                  <span class="mono">Alibaba</span>
+                  <strong>Xingyi Project Award</strong>
+                  <small>Lane-level dynamic events, Amap</small>
+                </div>
+                <div class="award-tile">
+                  <span class="mono">FY23S2</span>
+                  <strong>ATA Outstanding Article</strong>
+                  <small>Alibaba Group</small>
+                </div>
+              </div>
+              <div class="reviewer">
+                <span class="reviewer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <path
+                      d="M5 6.5h18v12.5H12l-5 4v-4H5z"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9.5 11.5h9M9.5 15h6"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+                <div>
+                  <span class="mono">Peer review</span>
+                  <strong>Neurocomputing · Reviewer</strong>
+                  <p>
+                    SCI Q2, IF 6.7 — reviewing machine learning and computer
+                    vision research.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="contact section section--dark" id="contact">
+        <div class="contact__bg" aria-hidden="true"></div>
+        <div class="container contact__inner">
+          <p class="eyebrow eyebrow--light reveal"><span>05</span> Contact</p>
+          <h2 class="contact__title reveal">
+            Let's build AI that <em>acts in the real world.</em>
+          </h2>
+          <div class="contact__actions reveal">
+            <a
+              class="btn btn--primary btn--lg"
+              href="mailto:xulu0620@gmail.com"
+            >
+              xulu0620@gmail.com
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 12 12 4M5.5 4H12v6.5" />
+              </svg>
+            </a>
+            <button
+              class="btn btn--ghost btn--lg"
+              type="button"
+              id="copyEmail"
+              data-email="xulu0620@gmail.com"
+            >
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="5.2" y="5.2" width="8" height="8" rx="1.8" />
+                <path
+                  d="M10.8 5.2V4.4a1.6 1.6 0 0 0-1.6-1.6H4.4a1.6 1.6 0 0 0-1.6 1.6v4.8a1.6 1.6 0 0 0 1.6 1.6h.8"
+                />
+              </svg>
+              <span>Copy email</span>
+            </button>
+            <a
+              class="btn btn--ghost btn--lg"
+              href="https://github.com/lucasxu66"
+              target="_blank"
+              rel="noopener"
+            >
+              GitHub
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 12 12 4M5.5 4H12v6.5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">L</span>
+          <span>© 2026 Lucas. Built from scratch for the open web.</span>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#research">Research</a>
+        </nav>
+        <a class="site-footer__top" href="#top">
+          Back to top
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 13.5v-10M4 7.5l4-4 4 4" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js" defer></script>
+  </body>
+</html>
