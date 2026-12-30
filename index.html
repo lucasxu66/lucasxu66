@@ -179,18 +179,36 @@
               </div>
               <div class="hero-card__spec">
                 <span class="mono">TrafficVLM</span>
-                <strong>32B <span>/</span> 8B</strong>
+                <strong
+                  ><span data-count="32" data-suffix="B">32B</span>
+                  <span class="spec-sep">/</span>
+                  <span data-count="8" data-suffix="B">8B</span></strong
+                >
                 <small>Multimodal foundation model</small>
               </div>
               <div class="telemetry">
                 <div class="telemetry__head">
                   <span class="mono">Planning error · dist(L2)</span>
-                  <span class="telemetry__delta">−74%</span>
+                  <span
+                    class="telemetry__delta"
+                    data-count="74"
+                    data-prefix="−"
+                    data-suffix="%"
+                    >−74%</span
+                  >
                 </div>
                 <div class="telemetry__values">
-                  <span class="old">2.64 m</span>
+                  <span
+                    class="old"
+                    data-count="2.64"
+                    data-decimals="2"
+                    data-suffix=" m"
+                    >2.64 m</span
+                  >
                   <span class="arr" aria-hidden="true">→</span>
-                  <strong>0.69 m</strong>
+                  <strong data-count="0.69" data-decimals="2" data-suffix=" m"
+                    >0.69 m</strong
+                  >
                 </div>
                 <div class="telemetry__track" aria-hidden="true">
                   <i class="old"></i><i class="new"></i>
@@ -218,30 +236,44 @@
           <div class="impact__grid">
             <div class="stat reveal">
               <div class="stat__value">
-                <strong>32B</strong><span>/ 8B</span>
+                <strong data-count="32" data-suffix="B">32B</strong
+                ><span data-count="8" data-prefix="/ " data-suffix="B"
+                  >/ 8B</span
+                >
               </div>
               <p>TrafficVLM foundation model scales</p>
             </div>
             <div class="stat reveal">
               <div class="stat__value">
-                <strong>4</strong><span>-person</span>
+                <strong data-count="4">4</strong><span>-person</span>
               </div>
               <p>algorithm teams led on TrafficVLM &amp; ApollOME</p>
             </div>
             <div class="stat reveal">
-              <div class="stat__value"><strong>100M+</strong></div>
+              <div class="stat__value">
+                <strong data-count="100" data-suffix="M+">100M+</strong>
+              </div>
               <p>multimodal assets indexed by ApollOME</p>
             </div>
             <div class="stat reveal">
-              <div class="stat__value"><strong>−74%</strong></div>
+              <div class="stat__value">
+                <strong data-count="74" data-prefix="−" data-suffix="%"
+                  >−74%</strong
+                >
+              </div>
               <p>planning error · 2.64 m → 0.69 m</p>
             </div>
             <div class="stat reveal">
-              <div class="stat__value"><strong>1B+</strong></div>
+              <div class="stat__value">
+                <strong data-count="1" data-suffix="B+">1B+</strong>
+              </div>
               <p>users served through Amap systems</p>
             </div>
             <div class="stat reveal">
-              <div class="stat__value"><strong>8+</strong><span>yrs</span></div>
+              <div class="stat__value">
+                <strong data-count="8" data-suffix="+">8+</strong
+                ><span>yrs</span>
+              </div>
               <p>turning AI research into shipped systems</p>
             </div>
           </div>
@@ -491,10 +523,16 @@
                     <span class="pipe-step__dot" aria-hidden="true"></span>
                     <div>
                       <span class="pipe-kicker">01 · Mid-train</span>
-                      <h4>4M+ synthetic multimodal samples</h4>
+                      <h4>
+                        <span data-count="4" data-suffix="M+">4M+</span>
+                        synthetic multimodal samples
+                      </h4>
                       <p>
-                        SSL4RL self-supervised RL · <strong>+6%</strong> avg on
-                        targeted benchmarks
+                        SSL4RL self-supervised RL ·
+                        <strong data-count="6" data-prefix="+" data-suffix="%"
+                          >+6%</strong
+                        >
+                        avg on targeted benchmarks
                       </p>
                     </div>
                   </div>
@@ -505,7 +543,12 @@
                       <h4>Unified SFT + RL reasoning</h4>
                       <p>
                         Off-policy imitation × on-policy exploration ·
-                        <strong>Recall +10%</strong>
+                        <strong
+                          >Recall
+                          <span data-count="10" data-prefix="+" data-suffix="%"
+                            >+10%</span
+                          ></strong
+                        >
                       </p>
                     </div>
                   </div>
@@ -516,7 +559,12 @@
                       <h4>Least-to-Most + Self-Consistency</h4>
                       <p>
                         Parallel voting for rare scenes ·
-                        <strong>long-tail Recall +7%</strong>
+                        <strong
+                          >long-tail Recall
+                          <span data-count="7" data-prefix="+" data-suffix="%"
+                            >+7%</span
+                          ></strong
+                        >
                       </p>
                     </div>
                   </div>
@@ -527,7 +575,11 @@
                       <h4>CrewAI bad-case triage</h4>
                       <p>
                         Triage → root cause → data loop ·
-                        <strong>22% higher accuracy</strong> than DeepSeek
+                        <strong
+                          ><span data-count="22" data-suffix="%">22%</span>
+                          higher accuracy</strong
+                        >
+                        than DeepSeek
                       </p>
                     </div>
                   </div>
@@ -535,8 +587,16 @@
                 <div class="pipe-foot">
                   <span class="mono">SynthData</span>
                   <p>
-                    50K controllable long-tail frames via Qwen-Image-Edit ·
-                    <strong>+4.5%</strong> downstream perception &amp; VLM
+                    <span data-count="50" data-suffix="K">50K</span>
+                    controllable long-tail frames via Qwen-Image-Edit ·
+                    <strong
+                      data-count="4.5"
+                      data-decimals="1"
+                      data-prefix="+"
+                      data-suffix="%"
+                      >+4.5%</strong
+                    >
+                    downstream perception &amp; VLM
                   </p>
                 </div>
               </div>
@@ -600,17 +660,23 @@
                 >
                 <div class="gains__grid">
                   <div class="gain">
-                    <strong>+14%</strong>
+                    <strong data-count="14" data-prefix="+" data-suffix="%"
+                      >+14%</strong
+                    >
                     <span>Qwen3-VL-Embedding</span>
                     <i style="--w: 52%" aria-hidden="true"></i>
                   </div>
                   <div class="gain">
-                    <strong>+27%</strong>
+                    <strong data-count="27" data-prefix="+" data-suffix="%"
+                      >+27%</strong
+                    >
                     <span>Nemotron-3.5-Embed</span>
                     <i style="--w: 100%" aria-hidden="true"></i>
                   </div>
                   <div class="gain">
-                    <strong>+9%</strong>
+                    <strong data-count="9" data-prefix="+" data-suffix="%"
+                      >+9%</strong
+                    >
                     <span>WeMM-Embedding</span>
                     <i style="--w: 33%" aria-hidden="true"></i>
                   </div>
@@ -635,7 +701,7 @@
                   <div class="orbit__spin"><i></i></div>
                   <div class="orbit__spin orbit__spin--reverse"><i></i></div>
                   <div class="orbit__core">
-                    <strong>100M+</strong>
+                    <strong data-count="100" data-suffix="M+">100M+</strong>
                     <span>multimodal assets</span>
                   </div>
                   <span class="orbit__tag orbit__tag--1">Image</span>
@@ -773,9 +839,17 @@
                 <div class="vla-metric">
                   <span class="mono">Planning error · dist(L2)</span>
                   <div class="vla-metric__values">
-                    <span class="old">2.64 m</span>
+                    <span
+                      class="old"
+                      data-count="2.64"
+                      data-decimals="2"
+                      data-suffix=" m"
+                      >2.64 m</span
+                    >
                     <span class="arr" aria-hidden="true">→</span>
-                    <strong>0.69 m</strong>
+                    <strong data-count="0.69" data-decimals="2" data-suffix=" m"
+                      >0.69 m</strong
+                    >
                   </div>
                   <div class="vla-bars">
                     <div class="vla-bar">
@@ -790,13 +864,17 @@
                 </div>
                 <div class="vla-mini">
                   <div>
-                    <strong>95.4%</strong><span>CoT→Action pass rate</span>
+                    <strong data-count="95.4" data-decimals="1" data-suffix="%"
+                      >95.4%</strong
+                    ><span>CoT→Action pass rate</span>
                   </div>
                   <div>
-                    <strong>87%</strong><span>on-device Acc · +3 pts</span>
+                    <strong data-count="87" data-suffix="%">87%</strong
+                    ><span>on-device Acc · +3 pts</span>
                   </div>
                   <div>
-                    <strong>400K</strong><span>synthetic long-tail cases</span>
+                    <strong data-count="400" data-suffix="K">400K</strong
+                    ><span>synthetic long-tail cases</span>
                   </div>
                 </div>
               </div>

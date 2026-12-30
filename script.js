@@ -3,8 +3,9 @@
    1. Header state, scroll progress, scrollspy
    2. Mobile menu
    3. Reveal-on-scroll
-   4. Generative "Perception Field" canvas (hero)
-   5. Copy email
+   4. Scroll-triggered animated counters
+   5. Generative "Perception Field" canvas (hero)
+   6. Copy email
    ========================================================================== */
 
 (function () {
@@ -133,7 +134,105 @@
   }
 
   /* ---------------------------------------------------------------------
-     4. Generative hero canvas — "Perception Field"
+     4. Scroll-triggered animated counters
+     --------------------------------------------------------------------- */
+  const counters = $$("[data-count]");
+
+  function formatCounter(value, el) {
+    const decimals = parseInt(el.dataset.decimals || "0", 10);
+    const prefix = el.dataset.prefix || "";
+    const suffix = el.dataset.suffix || "";
+    const formatted =
+      el.dataset.commas === "true"
+        ? value.toLocaleString("en-US", {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+          })
+        : value.toFixed(decimals);
+    return prefix + formatted + suffix;
+  }
+
+  function markCounted(el) {
+    el.classList.remove("is-counting");
+    el.classList.add("is-counted");
+    el.dataset.counted = "true";
+    const stat = el.closest(".stat");
+    if (stat) stat.classList.add("is-counted");
+  }
+
+  function runCounter(el) {
+    if (el.dataset.counted === "true") return;
+    const target = parseFloat(el.dataset.count);
+    if (isNaN(target)) {
+      markCounted(el);
+      return;
+    }
+    const startValue = parseFloat(el.dataset.from || "0");
+    const duration = parseFloat(el.dataset.duration || "1700");
+
+    if (prefersReducedMotion) {
+      el.textContent = formatCounter(target, el);
+      markCounted(el);
+      return;
+    }
+
+    const startedAt = performance.now();
+    el.classList.add("is-counting");
+
+    function tick(now) {
+      const progress = Math.min((now - startedAt) / duration, 1);
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const value = startValue + (target - startValue) * eased;
+      el.textContent = formatCounter(value, el);
+
+      if (progress < 1) {
+        window.requestAnimationFrame(tick);
+      } else {
+        el.textContent = formatCounter(target, el);
+        markCounted(el);
+      }
+    }
+
+    window.requestAnimationFrame(tick);
+  }
+
+  if (counters.length) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      counters.forEach((el) => {
+        const target = parseFloat(el.dataset.count);
+        if (!isNaN(target)) el.textContent = formatCounter(target, el);
+        markCounted(el);
+      });
+    } else {
+      counters.forEach((el) => {
+        const startValue = parseFloat(el.dataset.from || "0");
+        el.textContent = formatCounter(startValue, el);
+      });
+
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => {
+              const ra = a.target.getBoundingClientRect();
+              const rb = b.target.getBoundingClientRect();
+              return ra.top - rb.top || ra.left - rb.left;
+            });
+
+          visible.forEach((entry, index) => {
+            counterObserver.unobserve(entry.target);
+            window.setTimeout(() => runCounter(entry.target), Math.min(index * 85, 510));
+          });
+        },
+        { threshold: 0.35, rootMargin: "0px 0px -6% 0px" }
+      );
+
+      counters.forEach((el) => counterObserver.observe(el));
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     5. Generative hero canvas — "Perception Field"
      --------------------------------------------------------------------- */
   const canvas = $("#fieldCanvas");
 
@@ -552,7 +651,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     5. Copy email
+     6. Copy email
      --------------------------------------------------------------------- */
   const copyBtn = $("#copyEmail");
   const toast = $("#toast");
