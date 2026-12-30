@@ -2240,6 +2240,51 @@ h2 em {
   color: rgba(244, 241, 234, 0.86);
 }
 
+.talk-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  color: inherit;
+}
+
+.talk-link p {
+  flex: 1;
+  transition: color 0.2s;
+}
+
+.talk-link__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -3px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 241, 234, 0.18);
+  background: rgba(244, 241, 234, 0.04);
+  color: var(--orange-light);
+  transition: transform 0.25s var(--ease), background 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.talk-link__icon .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.talk-link:hover p,
+.talk-link:focus-visible p {
+  color: var(--bone);
+}
+
+.talk-link:hover .talk-link__icon,
+.talk-link:focus-visible .talk-link__icon {
+  transform: translate(2px, -2px);
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #160B06;
+}
+
 .article {
   display: flex;
   flex: 1;
