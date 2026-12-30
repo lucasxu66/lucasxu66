@@ -23,7 +23,8 @@ An English personal homepage for **Lucas** — Senior R&D Engineer at Baidu work
     │   ├── baidu.svg
     │   ├── li-auto.png
     │   ├── alibaba.svg
-    │   └── bianlifeng.png
+    │   ├── bianlifeng.png
+    │   └── didi.png
     ├── slides/         # Talk slide decks
     │   └── SLIDES_Vision_Language_Action_Model_for_End2End_Autonomous_Driving.pdf
     ├── favicon.svg     # Site icon
