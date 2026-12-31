@@ -517,6 +517,14 @@
                     ><i aria-hidden="true"></i>4 stages</span
                   >
                 </div>
+                <div class="llm-scene" aria-hidden="true">
+                  <canvas id="llmCanvas"></canvas>
+                  <div class="llm-scene__labels">
+                    <span class="mono">Input tokens</span>
+                    <span class="mono">Transformer layers</span>
+                    <span class="mono">Reasoning</span>
+                  </div>
+                </div>
                 <div class="pipeline">
                   <div class="pipeline__rail" aria-hidden="true"><i></i></div>
                   <div class="pipe-step">
@@ -695,6 +703,7 @@
                   <span class="mono">10M → 100M+</span>
                 </div>
                 <div class="orbit" aria-hidden="true">
+                  <canvas id="embedCanvas" class="orbit__canvas"></canvas>
                   <div class="orbit__ring orbit__ring--1"></div>
                   <div class="orbit__ring orbit__ring--2"></div>
                   <div class="orbit__ring orbit__ring--3"></div>
@@ -780,47 +789,6 @@
 
             <div class="case__visual">
               <div class="system-card system-card--vla">
-                <svg
-                  class="vla-roads"
-                  viewBox="0 0 480 560"
-                  preserveAspectRatio="xMidYMid slice"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M-20 560C120 400 240 340 326 170"
-                    fill="none"
-                    stroke="rgba(244,241,234,.12)"
-                    stroke-width="1.2"
-                  />
-                  <path
-                    d="M500 560C370 410 290 330 326 170"
-                    fill="none"
-                    stroke="rgba(244,241,234,.12)"
-                    stroke-width="1.2"
-                  />
-                  <path
-                    d="M210 560C200 440 296 320 326 170"
-                    fill="none"
-                    stroke="rgba(255,125,82,.55)"
-                    stroke-width="1.4"
-                    stroke-dasharray="5 8"
-                  />
-                  <circle cx="326" cy="170" r="4.5" fill="#FF7D52" />
-                  <circle
-                    cx="326"
-                    cy="170"
-                    r="17"
-                    fill="none"
-                    stroke="rgba(255,125,82,.35)"
-                  />
-                  <circle
-                    cx="326"
-                    cy="170"
-                    r="34"
-                    fill="none"
-                    stroke="rgba(255,125,82,.14)"
-                  />
-                </svg>
                 <div class="sys-head">
                   <span class="mono">SYS / Hybrid reasoning</span>
                   <span class="pill pill--live"
@@ -835,6 +803,13 @@
                   <span class="vla-mode vla-mode--slow"
                     ><small class="mono">Slow</small>Deliberate</span
                   >
+                </div>
+                <div class="vla-scene" aria-hidden="true">
+                  <canvas id="vlaCanvas"></canvas>
+                  <div class="vla-scene__hud">
+                    <span class="mono">E2E / Lane change</span>
+                    <span class="pill pill--live"><i></i>Autonomous drive</span>
+                  </div>
                 </div>
                 <div class="vla-metric">
                   <span class="mono">Planning error · dist(L2)</span>

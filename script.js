@@ -4,8 +4,9 @@
    2. Mobile menu
    3. Reveal-on-scroll
    4. Scroll-triggered animated counters
-   5. Generative "Perception Field" canvas (hero)
-   6. Copy email
+   5. Domain-specific project animations (LLM, embeddings, autonomous vehicle)
+   6. Generative "Perception Field" canvas (hero)
+   7. Copy email
    ========================================================================== */
 
 (function () {
@@ -232,7 +233,683 @@
   }
 
   /* ---------------------------------------------------------------------
-     5. Generative hero canvas — "Perception Field"
+     5. Domain-specific project animations
+     --------------------------------------------------------------------- */
+  function seededRandom(seed) {
+    let s = seed % 2147483647;
+    if (s <= 0) s += 2147483646;
+    return function () {
+      s = (s * 16807) % 2147483647;
+      return (s - 1) / 2147483646;
+    };
+  }
+
+  function pathRoundRect(ctx, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function drawVehicle(ctx, x, y, angle, length, width, time, opts) {
+    const options = opts || {};
+    const accent = options.accent || "255, 125, 82";
+    const glass = options.glass || "122, 217, 232";
+    const haloRadius = length * 0.92;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+
+    // Sensor halo
+    const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, haloRadius);
+    halo.addColorStop(0, "rgba(" + accent + ", 0.17)");
+    halo.addColorStop(1, "rgba(" + accent + ", 0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(0, 0, haloRadius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Wheels
+    const wheelW = length * 0.19;
+    const wheelH = Math.max(3, width * 0.14);
+    ctx.fillStyle = "#04070B";
+    [
+      [-length * 0.27, -width / 2 - 1.5],
+      [-length * 0.27, width / 2 - wheelH + 1.5],
+      [length * 0.25, -width / 2 - 1.5],
+      [length * 0.25, width / 2 - wheelH + 1.5]
+    ].forEach(([wx, wy]) => {
+      pathRoundRect(ctx, wx - wheelW / 2, wy, wheelW, wheelH, wheelH / 2);
+      ctx.fill();
+    });
+
+    // Body
+    ctx.save();
+    ctx.shadowColor = "rgba(0, 0, 0, 0.7)";
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 4;
+    const body = ctx.createLinearGradient(0, -width / 2, 0, width / 2);
+    body.addColorStop(0, "#1D2835");
+    body.addColorStop(0.52, "#101720");
+    body.addColorStop(1, "#080C12");
+    ctx.fillStyle = body;
+    pathRoundRect(ctx, -length / 2, -width / 2, length, width, width * 0.32);
+    ctx.fill();
+    ctx.restore();
+
+    // Outline
+    ctx.strokeStyle = "rgba(244, 241, 234, 0.72)";
+    ctx.lineWidth = 1;
+    pathRoundRect(ctx, -length / 2, -width / 2, length, width, width * 0.32);
+    ctx.stroke();
+
+    // Windshield
+    ctx.fillStyle = "rgba(" + glass + ", 0.26)";
+    pathRoundRect(ctx, length * 0.04, -width * 0.33, length * 0.22, width * 0.66, width * 0.16);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(" + glass + ", 0.42)";
+    ctx.stroke();
+
+    // Rear glass
+    ctx.fillStyle = "rgba(5, 9, 14, 0.78)";
+    pathRoundRect(ctx, -length * 0.33, -width * 0.28, length * 0.15, width * 0.56, width * 0.12);
+    ctx.fill();
+
+    // Roof sensor
+    ctx.save();
+    ctx.fillStyle = "rgba(" + accent + ", 0.96)";
+    ctx.shadowColor = "rgba(" + accent + ", 0.85)";
+    ctx.shadowBlur = 9 + Math.sin(time * 3.2) * 3;
+    ctx.beginPath();
+    ctx.arc(length * 0.01, 0, Math.max(1.3, width * 0.075), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Headlights
+    ctx.save();
+    ctx.fillStyle = "rgba(210, 246, 255, 0.96)";
+    ctx.shadowColor = "rgba(122, 217, 232, 0.9)";
+    ctx.shadowBlur = 9;
+    const lightR = Math.max(1.2, width * 0.065);
+    ctx.beginPath();
+    ctx.arc(length * 0.45, -width * 0.29, lightR, 0, Math.PI * 2);
+    ctx.arc(length * 0.45, width * 0.29, lightR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Taillights
+    ctx.save();
+    ctx.fillStyle = "#FF7D52";
+    ctx.shadowColor = "rgba(255, 107, 61, 0.85)";
+    ctx.shadowBlur = 8;
+    const tailR = Math.max(1.1, width * 0.055);
+    ctx.beginPath();
+    ctx.arc(-length * 0.47, -width * 0.29, tailR, 0, Math.PI * 2);
+    ctx.arc(-length * 0.47, width * 0.29, tailR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  // --- TrafficVLM: token stream through transformer layers -----------------
+  const llmInputs = [];
+  const llmOutputs = [];
+  const llmPulses = [];
+
+  (function buildLlmScene() {
+    const rnd = seededRandom(911);
+    for (let i = 0; i < 8; i++) {
+      llmInputs.push({
+        y: rnd(),
+        offset: rnd(),
+        speed: 0.14 + rnd() * 0.1,
+        node: Math.floor(rnd() * 5),
+        color: i % 3
+      });
+    }
+    for (let i = 0; i < 5; i++) {
+      llmOutputs.push({
+        y: rnd(),
+        offset: rnd(),
+        speed: 0.12 + rnd() * 0.08,
+        node: Math.floor(rnd() * 5),
+        color: i % 2
+      });
+    }
+    for (let i = 0; i < 14; i++) {
+      const a = Math.floor(rnd() * 5);
+      const b = Math.min(4, Math.max(0, a + Math.floor(rnd() * 3) - 1));
+      const c = Math.min(4, Math.max(0, b + Math.floor(rnd() * 3) - 1));
+      llmPulses.push({
+        a,
+        b,
+        c,
+        offset: rnd(),
+        speed: 0.11 + rnd() * 0.09,
+        color: i % 3,
+        yIn: rnd(),
+        yOut: rnd()
+      });
+    }
+  })();
+
+  function drawLlmScene(ctx, W, H, time) {
+    const top = 13;
+    const bottom = H - 27;
+    const span = Math.max(20, bottom - top);
+    const nodeY = (i) => top + (span * i) / 4;
+    const layers = [W * 0.34, W * 0.48, W * 0.62];
+    const colors = ["255, 125, 82", "122, 217, 232", "244, 241, 234"];
+
+    // Translucent transformer layer slabs
+    layers.forEach((lx, l) => {
+      pathRoundRect(ctx, lx - 13, top - 4, 26, span + 8, 9);
+      ctx.fillStyle = l === 1 ? "rgba(255, 107, 61, 0.055)" : "rgba(122, 217, 232, 0.04)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(244, 241, 234, 0.075)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // Attention connections between adjacent layers
+    for (let l = 0; l < layers.length - 1; l++) {
+      for (let i = 0; i < 5; i++) {
+        for (let j = 0; j < 5; j++) {
+          if (Math.abs(i - j) > 1) continue;
+          ctx.beginPath();
+          ctx.moveTo(layers[l], nodeY(i));
+          ctx.lineTo(layers[l + 1], nodeY(j));
+          ctx.strokeStyle = i === j ? "rgba(244, 241, 234, 0.14)" : "rgba(244, 241, 234, 0.06)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Input tokens flowing into layer 0
+    llmInputs.forEach((token) => {
+      const u = ((token.offset + time * token.speed) % 1 + 1) % 1;
+      const x = -10 + u * (W * 0.22);
+      const yStart = top + span * token.y;
+      const yEnd = nodeY(token.node);
+      const ease = u * u * (3 - 2 * u);
+      const y = yStart + (yEnd - yStart) * ease;
+      const alpha = Math.sin(Math.PI * u) * 0.85;
+      const rgb = colors[token.color];
+      ctx.save();
+      ctx.shadowColor = "rgba(" + rgb + ", 0.6)";
+      ctx.shadowBlur = 6;
+      pathRoundRect(ctx, x - 5, y - 2, 10, 4, 2);
+      ctx.fillStyle = "rgba(" + rgb + ", " + alpha + ")";
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Transformer layer nodes
+    layers.forEach((lx, l) => {
+      for (let i = 0; i < 5; i++) {
+        const y = nodeY(i);
+        const pulse = 0.5 + 0.5 * Math.sin(time * 1.8 + l * 1.2 + i * 0.8);
+        const rgb = l === 1 ? "255, 125, 82" : "122, 217, 232";
+        ctx.beginPath();
+        ctx.arc(lx, y, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#0A0F16";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(" + rgb + ", " + (0.4 + pulse * 0.45) + ")";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        if (pulse > 0.72) {
+          ctx.beginPath();
+          ctx.arc(lx, y, 6 + pulse * 2, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(" + rgb + ", 0.16)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    });
+
+    // Output / reasoning tokens leaving layer 2
+    llmOutputs.forEach((token) => {
+      const u = ((token.offset + time * token.speed) % 1 + 1) % 1;
+      const x = layers[2] + u * (W * 0.92 - layers[2]);
+      const yStart = nodeY(token.node);
+      const yEnd = top + span * token.y;
+      const ease = u * u * (3 - 2 * u);
+      const y = yStart + (yEnd - yStart) * ease;
+      const alpha = Math.sin(Math.PI * Math.min(1, u * 1.06)) * 0.9;
+      const rgb = colors[token.color === 0 ? 0 : 1];
+      ctx.save();
+      ctx.shadowColor = "rgba(" + rgb + ", 0.55)";
+      ctx.shadowBlur = 7;
+      pathRoundRect(ctx, x - 4, y - 2, 8, 4, 2);
+      ctx.fillStyle = "rgba(" + rgb + ", " + alpha + ")";
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Pulses traversing layers
+    llmPulses.forEach((pulse) => {
+      const p = ((pulse.offset + time * pulse.speed) % 1 + 1) % 1;
+      const xs = [W * 0.2, layers[0], layers[1], layers[2], W * 0.92];
+      const ys = [
+        top + span * pulse.yIn,
+        nodeY(pulse.a),
+        nodeY(pulse.b),
+        nodeY(pulse.c),
+        top + span * pulse.yOut
+      ];
+      const rgb = colors[pulse.color];
+      const fade = Math.sin(Math.PI * Math.min(1, Math.max(0, p))) * 0.9;
+
+      const paint = (progress, alpha, radius) => {
+        if (alpha <= 0.01) return;
+        const scaled = progress * (xs.length - 1);
+        const idx = Math.min(xs.length - 2, Math.floor(scaled));
+        const frac = scaled - idx;
+        const curve = Math.sin(frac * Math.PI) * (idx % 2 === 0 ? 4 : -4);
+        const x = xs[idx] + (xs[idx + 1] - xs[idx]) * frac;
+        const y = ys[idx] + (ys[idx + 1] - ys[idx]) * frac + curve;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + rgb + ", " + alpha + ")";
+        ctx.fill();
+      };
+
+      if (p > 0.03) paint(p - 0.03, fade * 0.25, 1.4);
+      ctx.save();
+      ctx.shadowColor = "rgba(" + rgb + ", 0.8)";
+      ctx.shadowBlur = 8;
+      paint(p, fade, 2.2);
+      ctx.restore();
+    });
+  }
+
+  // --- ApollOME: embedding clusters & top-k retrieval ----------------------
+  const embedClusters = [
+    { cx: 0.2, cy: 0.2, rgb: "255, 107, 61", count: 18 },
+    { cx: 0.8, cy: 0.2, rgb: "42, 151, 174", count: 18 },
+    { cx: 0.2, cy: 0.8, rgb: "42, 151, 174", count: 18 },
+    { cx: 0.8, cy: 0.8, rgb: "11, 14, 20", count: 17 }
+  ];
+  const embedPoints = [];
+  const embedLinks = [];
+
+  embedClusters.forEach((cluster, ci) => {
+    const rnd = seededRandom(317 + ci * 173);
+    const start = embedPoints.length;
+    for (let i = 0; i < cluster.count; i++) {
+      const angle = rnd() * Math.PI * 2;
+      const radius = Math.sqrt(rnd()) * 0.11;
+      embedPoints.push({
+        cluster: ci,
+        nx: cluster.cx + Math.cos(angle) * radius * 0.9,
+        ny: cluster.cy + Math.sin(angle) * radius * 1.05,
+        size: 1.3 + rnd() * 1.6,
+        alpha: 0.42 + rnd() * 0.4,
+        phase: rnd() * Math.PI * 2,
+        drift: 0.55 + rnd() * 0.9
+      });
+    }
+    for (let i = start; i < embedPoints.length; i++) {
+      for (let j = i + 1; j < embedPoints.length; j++) {
+        const dx = (embedPoints[i].nx - embedPoints[j].nx) * 0.9;
+        const dy = embedPoints[i].ny - embedPoints[j].ny;
+        if (dx * dx + dy * dy < 0.0076) embedLinks.push({ a: i, b: j, cluster: ci });
+      }
+    }
+  });
+
+  function drawEmbedScene(ctx, W, H, time) {
+    const pts = embedPoints.map((p) => ({
+      x: (p.nx + Math.sin(time * 0.35 * p.drift + p.phase) * 0.011) * W,
+      y: (p.ny + Math.cos(time * 0.3 * p.drift + p.phase * 1.3) * 0.012) * H
+    }));
+
+    // Intra-cluster similarity links
+    embedLinks.forEach((link) => {
+      const a = pts[link.a];
+      const b = pts[link.b];
+      const rgb = embedClusters[link.cluster].rgb;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = "rgba(" + rgb + ", 0.16)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // Moving query vector and its nearest neighbours
+    const qx = W * 0.5 + Math.cos(time * 0.42) * W * 0.34;
+    const qy = H * 0.5 + Math.sin(time * 0.42) * H * 0.32;
+    const nearest = embedPoints
+      .map((p, i) => ({ i, d: Math.hypot(pts[i].x - qx, pts[i].y - qy) }))
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 3);
+
+    nearest.forEach((item, idx) => {
+      const pt = pts[item.i];
+      const rgb = embedClusters[embedPoints[item.i].cluster].rgb;
+      ctx.beginPath();
+      ctx.moveTo(qx, qy);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.strokeStyle = "rgba(" + rgb + ", " + (0.3 - idx * 0.07) + ")";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // Embedding points
+    embedPoints.forEach((p, i) => {
+      const pt = pts[i];
+      const rgb = embedClusters[p.cluster].rgb;
+      const twinkle = 0.72 + 0.28 * Math.sin(time * 1.1 + p.phase);
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(" + rgb + ", " + p.alpha * twinkle + ")";
+      ctx.fill();
+    });
+
+    // Highlight top-k matches
+    nearest.forEach((item, idx) => {
+      const pt = pts[item.i];
+      const rgb = embedClusters[embedPoints[item.i].cluster].rgb;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 6 + Math.sin(time * 2 + idx) * 1.2, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(" + rgb + ", " + (0.5 - idx * 0.12) + ")";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(" + rgb + ", 0.95)";
+      ctx.fill();
+    });
+
+    // Query node
+    ctx.save();
+    ctx.shadowColor = "rgba(255, 107, 61, 0.65)";
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.arc(qx, qy, 3.4, 0, Math.PI * 2);
+    ctx.fillStyle = "#FF6B3D";
+    ctx.fill();
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(qx, qy, 9 + Math.sin(time * 2.4) * 2, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255, 107, 61, 0.35)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // --- Hybrid Reasoning VLA: autonomous vehicle planning scene -------------
+  function drawVlaScene(ctx, W, H, time) {
+    const scale = Math.min(1, H / 172);
+    const roadCenter = (x) => H * 0.55 + Math.sin((x / W) * Math.PI * 1.15 + 0.35) * H * 0.045;
+    const laneOffset = H * 0.115;
+    const edgeOffset = H * 0.24;
+    const upperY = (x) => roadCenter(x) - laneOffset;
+    const lowerY = (x) => roadCenter(x) + laneOffset;
+    const samples = 40;
+
+    // Road surface
+    ctx.beginPath();
+    for (let i = 0; i <= samples; i++) {
+      const x = (i / samples) * W;
+      const y = roadCenter(x) - edgeOffset;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    for (let i = samples; i >= 0; i--) {
+      const x = (i / samples) * W;
+      ctx.lineTo(x, roadCenter(x) + edgeOffset);
+    }
+    ctx.closePath();
+    ctx.fillStyle = "rgba(244, 241, 234, 0.042)";
+    ctx.fill();
+
+    // Road edges
+    ctx.lineWidth = 1;
+    [-edgeOffset, edgeOffset].forEach((offset) => {
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const x = (i / samples) * W;
+        const y = roadCenter(x) + offset;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(244, 241, 234, 0.19)";
+      ctx.stroke();
+    });
+
+    // Scrolling lane divider
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i <= samples; i++) {
+      const x = (i / samples) * W;
+      const y = roadCenter(x);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.setLineDash([10, 12]);
+    ctx.lineDashOffset = time * 34;
+    ctx.strokeStyle = "rgba(244, 241, 234, 0.28)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+
+    const carLen = 46 * scale;
+    const carW = 24 * scale;
+    const carX = W * 0.24;
+    const carY = lowerY(carX) + Math.sin(time * 1.1) * 2.2 * scale;
+    const slope = (lowerY(carX + 12) - lowerY(carX - 12)) / 24;
+    const carAngle = Math.atan(slope) + Math.sin(time * 0.8) * 0.025;
+    const obstacleX = W * 0.66;
+    const obstacleY = lowerY(obstacleX);
+
+    // Ghost baseline path (straight through lower lane)
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(carX + carLen * 0.55, carY);
+    ctx.lineTo(W * 0.95, lowerY(W * 0.95) + 2);
+    ctx.setLineDash([2, 7]);
+    ctx.strokeStyle = "rgba(244, 241, 234, 0.22)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+
+    // Planned lane-change trajectory around the obstacle
+    const startX = carX + carLen * 0.56;
+    const startY = carY;
+    const laneUpMid = upperY(W * 0.58);
+    const planned = new Path2D();
+    planned.moveTo(startX, startY);
+    planned.bezierCurveTo(W * 0.4, startY - 2, W * 0.4, laneUpMid, W * 0.56, laneUpMid);
+    planned.bezierCurveTo(W * 0.72, laneUpMid, W * 0.8, laneUpMid + 2, W * 0.96, upperY(W * 0.96) + 3);
+    ctx.save();
+    ctx.setLineDash([2.5, 7]);
+    ctx.lineDashOffset = -time * 26;
+    ctx.strokeStyle = "rgba(255, 125, 82, 0.9)";
+    ctx.lineWidth = 1.8;
+    ctx.shadowColor = "rgba(255, 107, 61, 0.65)";
+    ctx.shadowBlur = 9;
+    ctx.stroke(planned);
+    ctx.restore();
+
+    // LiDAR range arcs & directional scan beam
+    const sensorX = carX + carLen * 0.42;
+    const sensorY = carY;
+    ctx.save();
+    for (let k = 0; k < 3; k++) {
+      const phase = (time * 0.32 + k / 3) % 1;
+      const radius = 20 * scale + phase * 132 * scale;
+      const alpha = (1 - phase) * 0.42;
+      ctx.beginPath();
+      ctx.arc(sensorX, sensorY, radius, -0.82, 0.82);
+      ctx.strokeStyle = "rgba(122, 217, 232, " + alpha + ")";
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
+    const sweep = Math.sin(time * 0.85) * 0.52;
+    const beam = ctx.createLinearGradient(sensorX, sensorY, sensorX + 160 * scale, sensorY);
+    beam.addColorStop(0, "rgba(122, 217, 232, 0.34)");
+    beam.addColorStop(1, "rgba(122, 217, 232, 0)");
+    ctx.beginPath();
+    ctx.moveTo(sensorX, sensorY);
+    ctx.lineTo(sensorX + Math.cos(sweep - 0.16) * 160 * scale, sensorY + Math.sin(sweep - 0.16) * 160 * scale);
+    ctx.lineTo(sensorX + Math.cos(sweep + 0.16) * 160 * scale, sensorY + Math.sin(sweep + 0.16) * 160 * scale);
+    ctx.closePath();
+    ctx.fillStyle = beam;
+    ctx.fill();
+    ctx.restore();
+
+    // Detected obstacle in the lower lane
+    const pulse = (Math.sin(time * 3.1) + 1) * 0.5;
+    const ow = 24 * scale;
+    const oh = 20 * scale;
+    ctx.save();
+    ctx.shadowColor = "rgba(255, 107, 61, " + (0.35 + pulse * 0.3) + ")";
+    ctx.shadowBlur = 10 + pulse * 8;
+    ctx.fillStyle = "rgba(255, 107, 61, 0.2)";
+    pathRoundRect(ctx, obstacleX - ow / 2, obstacleY - oh / 2, ow, oh, 4);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 125, 82, 0.9)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.save();
+    pathRoundRect(ctx, obstacleX - ow / 2, obstacleY - oh / 2, ow, oh, 4);
+    ctx.clip();
+    ctx.strokeStyle = "rgba(255, 196, 158, 0.55)";
+    ctx.lineWidth = 3;
+    for (let sx = -ow - 4; sx < ow + 4; sx += 10) {
+      ctx.beginPath();
+      ctx.moveTo(obstacleX + sx, obstacleY + oh / 2 + 2);
+      ctx.lineTo(obstacleX + sx + 16, obstacleY - oh / 2 - 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+    const bx = ow / 2 + 7 + pulse * 2;
+    const by = oh / 2 + 6 + pulse * 1.5;
+    const bl = 5;
+    ctx.strokeStyle = "rgba(255, 125, 82, " + (0.55 + pulse * 0.35) + ")";
+    ctx.lineWidth = 1;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+      ctx.beginPath();
+      ctx.moveTo(obstacleX + sx * bx - sx * bl, obstacleY + sy * by);
+      ctx.lineTo(obstacleX + sx * bx, obstacleY + sy * by);
+      ctx.lineTo(obstacleX + sx * bx, obstacleY + sy * by - sy * bl);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    // Ego autonomous vehicle
+    drawVehicle(ctx, carX, carY, carAngle, carLen, carW, time, { accent: "255, 125, 82", glass: "122, 217, 232" });
+  }
+
+  function mountAmbientScene(canvas, drawScene) {
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let W = 0;
+    let H = 0;
+    let rafId = null;
+    let running = false;
+    let elapsed = 0;
+    let last = performance.now();
+    let pageVisible = !document.hidden;
+
+    function render(time) {
+      if (!W || !H) return;
+      ctx.clearRect(0, 0, W, H);
+      drawScene(ctx, W, H, time);
+    }
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const width = canvas.clientWidth || rect.width;
+      const height = canvas.clientHeight || rect.height;
+      if (!width || !height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = width;
+      H = height;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      render(prefersReducedMotion ? 0 : elapsed);
+    }
+
+    function tick(now) {
+      if (!running) return;
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      elapsed += dt;
+      render(elapsed);
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function start() {
+      if (rafId !== null) return;
+      last = performance.now();
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function stop() {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    resize();
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(resize).observe(canvas);
+    } else {
+      window.addEventListener("resize", resize, { passive: true });
+    }
+
+    if (prefersReducedMotion) return;
+
+    if (!("IntersectionObserver" in window)) {
+      running = true;
+      start();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        running = entry.isIntersecting && pageVisible;
+        if (running) start();
+        else stop();
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(canvas);
+
+    document.addEventListener("visibilitychange", () => {
+      pageVisible = !document.hidden;
+      if (!pageVisible) {
+        running = false;
+        stop();
+      } else if (canvas.getBoundingClientRect().bottom > 0) {
+        running = true;
+        start();
+      }
+    });
+  }
+
+  mountAmbientScene($("#llmCanvas"), drawLlmScene);
+  mountAmbientScene($("#embedCanvas"), drawEmbedScene);
+  mountAmbientScene($("#vlaCanvas"), drawVlaScene);
+
+  /* ---------------------------------------------------------------------
+     6. Generative hero canvas — "Perception Field"
      --------------------------------------------------------------------- */
   const canvas = $("#fieldCanvas");
 
@@ -401,8 +1078,9 @@
       }
 
       function drawLidarRings(time) {
-        const cx = W * 0.57;
-        const cy = H * 0.64;
+        const anchor = bez(LANES[0].pts, 0.7);
+        const cx = anchor.x * W;
+        const cy = anchor.y * H;
         ctx.save();
 
         for (let k = 0; k < 3; k++) {
@@ -551,6 +1229,25 @@
         ctx.restore();
       }
 
+      function drawHeroCar(time) {
+        const anchor = bez(LANES[0].pts, 0.7);
+        const ahead = bez(LANES[0].pts, 0.73);
+        const behind = bez(LANES[0].pts, 0.67);
+        const heading = Math.atan2(ahead.y - behind.y, ahead.x - behind.x);
+        const x = anchor.x * W + Math.sin(time * 0.55) * 2.2;
+        const y = anchor.y * H + Math.cos(time * 0.55) * 1.1;
+        drawVehicle(
+          ctx,
+          x,
+          y,
+          heading + Math.sin(time * 0.5) * 0.025,
+          52,
+          28,
+          time,
+          { accent: "255, 125, 82", glass: "122, 217, 232" }
+        );
+      }
+
       function draw(time) {
         if (!W || !H) return;
         ctx.clearRect(0, 0, W, H);
@@ -567,6 +1264,7 @@
         drawDust(time);
         drawLanes();
         drawParticles(time);
+        drawHeroCar(time);
         drawVanishingPoint(time);
       }
 

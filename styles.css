@@ -1425,6 +1425,44 @@ h2 em {
   color: var(--muted);
 }
 
+.llm-scene {
+  position: relative;
+  height: 112px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(244, 241, 234, 0.1);
+  background:
+    radial-gradient(110% 140% at 50% 0%, rgba(255, 107, 61, 0.12), transparent 62%),
+    rgba(6, 9, 14, 0.6);
+}
+
+.llm-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.llm-scene__labels {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.llm-scene__labels .mono {
+  font-size: 8.5px;
+  letter-spacing: 0.07em;
+  color: rgba(244, 241, 234, 0.5);
+  white-space: nowrap;
+}
+
 .pipeline {
   position: relative;
   padding-top: 2px;
@@ -1558,8 +1596,18 @@ h2 em {
   margin: 8px 0 10px;
 }
 
+.orbit__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .orbit__ring {
   position: absolute;
+  z-index: 1;
   border-radius: 50%;
   pointer-events: none;
 }
@@ -1584,6 +1632,7 @@ h2 em {
 
 .orbit__spin {
   position: absolute;
+  z-index: 1;
   width: 280px;
   height: 280px;
   animation: spin 26s linear infinite;
@@ -1717,17 +1766,54 @@ h2 em {
   backdrop-filter: blur(10px);
 }
 
-.vla-roads {
+.system-card--vla > * {
+  position: relative;
+  z-index: 1;
+}
+
+.vla-scene {
+  position: relative;
+  height: 172px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(244, 241, 234, 0.12);
+  background:
+    radial-gradient(110% 150% at 18% 12%, rgba(255, 107, 61, 0.18), transparent 55%),
+    radial-gradient(90% 130% at 86% 88%, rgba(90, 202, 224, 0.12), transparent 60%),
+    #080C12;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 36px -24px rgba(0, 0, 0, 0.7);
+}
+
+.vla-scene canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.vla-scene__hud {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   pointer-events: none;
 }
 
-.system-card--vla > *:not(.vla-roads) {
-  position: relative;
-  z-index: 1;
+.vla-scene__hud .mono {
+  font-size: 8.6px;
+  color: rgba(244, 241, 234, 0.66);
+}
+
+.vla-scene__hud .pill {
+  padding: 4px 8px;
+  font-size: 8.2px;
+  background: rgba(9, 12, 17, 0.66);
 }
 
 .vla-modes {
@@ -3173,6 +3259,24 @@ h2 em {
   .system-card--vla {
     min-height: 0;
     padding: 18px 14px;
+  }
+
+  .vla-scene {
+    height: 154px;
+    margin-bottom: 14px;
+  }
+
+  .vla-scene__hud .mono {
+    font-size: 8.2px;
+  }
+
+  .llm-scene {
+    height: 104px;
+    margin-bottom: 16px;
+  }
+
+  .llm-scene__labels .mono {
+    font-size: 8px;
   }
 
   .vla-modes {
