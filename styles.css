@@ -1335,15 +1335,6 @@ h2 em {
   color: var(--case-text, rgba(244, 241, 234, 0.82));
 }
 
-.award-pill::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--orange);
-}
-
 .gains {
   margin-top: 28px;
   padding-top: 22px;
