@@ -7,6 +7,7 @@
    5. Domain-specific project animations (LLM, embeddings, autonomous vehicle)
    6. Generative "Perception Field" canvas (hero)
    7. Copy email
+   8. WeChat QR modal
    ========================================================================== */
 
 (function () {
@@ -1764,7 +1765,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     6. Copy email
+     7. Copy email
      --------------------------------------------------------------------- */
   const copyBtn = $("#copyEmail");
   const toast = $("#toast");
@@ -1826,6 +1827,56 @@
         }
       } else {
         showToast("Copy failed — xulu0620@gmail.com");
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     8. WeChat QR modal
+     --------------------------------------------------------------------- */
+  const wechatBtn = $("#wechatBtn");
+  const wechatModal = $("#wechatModal");
+
+  if (wechatBtn && wechatModal) {
+    const wechatCloseEls = $$("[data-wechat-close]", wechatModal);
+    const wechatCloseBtn = $(".wechat-modal__close", wechatModal);
+    let wechatLastFocus = null;
+
+    const isWechatOpen = () => wechatModal.classList.contains("is-open");
+
+    function setWechatModal(open) {
+      wechatModal.classList.toggle("is-open", open);
+      wechatModal.setAttribute("aria-hidden", String(!open));
+      wechatBtn.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("modal-open", open);
+
+      if (open) {
+        wechatLastFocus =
+          document.activeElement && document.activeElement !== document.body
+            ? document.activeElement
+            : wechatBtn;
+        window.setTimeout(() => {
+          if (wechatCloseBtn && isWechatOpen()) wechatCloseBtn.focus();
+        }, 60);
+      } else if (wechatLastFocus && typeof wechatLastFocus.focus === "function") {
+        wechatLastFocus.focus();
+        wechatLastFocus = null;
+      }
+    }
+
+    wechatBtn.addEventListener("click", () => setWechatModal(true));
+    wechatCloseEls.forEach((el) => {
+      el.addEventListener("click", () => setWechatModal(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!isWechatOpen()) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setWechatModal(false);
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        if (wechatCloseBtn) wechatCloseBtn.focus();
       }
     });
   }

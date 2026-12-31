@@ -27,6 +27,7 @@ An English personal homepage for **Lucas** — Senior R&D Engineer at Baidu work
     │   └── didi.png
     ├── slides/         # Talk slide decks
     │   └── SLIDES_Vision_Language_Action_Model_for_End2End_Autonomous_Driving.pdf
+    ├── wechat.jpg      # WeChat QR code shown in the Contact modal
     ├── favicon.svg     # Site icon
     └── og-cover.png    # 1200×630 social sharing cover
 ```

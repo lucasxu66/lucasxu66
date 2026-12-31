@@ -1671,6 +1671,52 @@
                 <path d="M4 12 12 4M5.5 4H12v6.5" />
               </svg>
             </a>
+            <button
+              class="btn btn--ghost btn--lg"
+              type="button"
+              id="wechatBtn"
+              aria-haspopup="dialog"
+              aria-controls="wechatModal"
+              aria-expanded="false"
+            >
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M6.1 3.1c-2.3 0-4.1 1.4-4.1 3.2 0 1 .6 1.8 1.5 2.4l-.4 1.3 1.5-.7c.5.1.9.2 1.5.2"
+                />
+                <path
+                  d="M10.2 6.1c2.1 0 3.7 1.3 3.7 2.9 0 .9-.5 1.6-1.3 2.1l.4 1.2-1.4-.7c-.4.1-.9.2-1.4.2-2.1 0-3.7-1.3-3.7-2.9s1.6-2.8 3.7-2.8Z"
+                />
+                <circle
+                  cx="4.9"
+                  cy="5.4"
+                  r=".55"
+                  fill="currentColor"
+                  stroke="none"
+                />
+                <circle
+                  cx="7.3"
+                  cy="5.4"
+                  r=".55"
+                  fill="currentColor"
+                  stroke="none"
+                />
+                <circle
+                  cx="9.1"
+                  cy="8.3"
+                  r=".45"
+                  fill="currentColor"
+                  stroke="none"
+                />
+                <circle
+                  cx="11.2"
+                  cy="8.3"
+                  r=".45"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+              WeChat
+            </button>
           </div>
         </div>
       </section>
@@ -1696,6 +1742,49 @@
         </a>
       </div>
     </footer>
+
+    <div class="wechat-modal" id="wechatModal" aria-hidden="true">
+      <div class="wechat-modal__backdrop" data-wechat-close></div>
+      <div
+        class="wechat-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wechatModalTitle"
+      >
+        <button
+          class="wechat-modal__close"
+          type="button"
+          aria-label="Close WeChat QR code"
+          data-wechat-close
+        >
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m3.5 3.5 9 9M12.5 3.5l-9 9" />
+          </svg>
+        </button>
+        <div class="wechat-card">
+          <div class="wechat-card__head">
+            <span class="mono">WeChat</span>
+            <span class="pill pill--live"
+              ><i aria-hidden="true"></i>Scan to connect</span
+            >
+          </div>
+          <div class="wechat-card__qr">
+            <img
+              src="assets/wechat.jpg"
+              alt="Lucas's WeChat QR code"
+              width="888"
+              height="1191"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="wechat-card__foot">
+            <strong id="wechatModalTitle">Add Lucas on WeChat</strong>
+            <p>Open WeChat and scan the QR code to connect.</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="script.js" defer></script>
