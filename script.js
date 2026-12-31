@@ -810,6 +810,419 @@
     drawVehicle(ctx, carX, carY, carAngle, carLen, carW, time, { accent: "255, 125, 82", glass: "122, 217, 232" });
   }
 
+  // --- Li Auto: HDMap-free urban NOA scene --------------------------------
+  function drawNoaScene(ctx, W, H, time) {
+    const s = Math.max(0.72, Math.min(1, W / 440));
+    const crossX = W * 0.55;
+    const crossY = H * 0.44;
+    const vHalf = W * 0.16;
+    const hHalf = H * 0.165;
+    const lane = vHalf * 0.46;
+    const hLane = hHalf * 0.44;
+    const egoX = crossX + lane;
+    const egoY = H * 0.83 + Math.sin(time * 1.05) * 1.5 * s;
+
+    // Faint city map grid
+    ctx.save();
+    ctx.strokeStyle = "rgba(244, 241, 234, 0.045)";
+    ctx.lineWidth = 1;
+    for (let i = 1; i < 6; i++) {
+      const x = (i / 6) * W;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + (i % 2 ? 14 : -12), H);
+      ctx.stroke();
+    }
+    for (let j = 1; j < 4; j++) {
+      const y = (j / 4) * H;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y + (j % 2 ? 9 : -9));
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Road surfaces
+    ctx.fillStyle = "rgba(244, 241, 234, 0.045)";
+    ctx.fillRect(crossX - vHalf, 0, vHalf * 2, H);
+    ctx.fillRect(0, crossY - hHalf, W, hHalf * 2);
+    ctx.fillStyle = "rgba(244, 241, 234, 0.028)";
+    ctx.fillRect(crossX - vHalf, crossY - hHalf, vHalf * 2, hHalf * 2);
+
+    // Road edges interrupted at the intersection
+    ctx.strokeStyle = "rgba(244, 241, 234, 0.18)";
+    ctx.lineWidth = 1;
+    [-vHalf, vHalf].forEach((dx) => {
+      ctx.beginPath();
+      ctx.moveTo(crossX + dx, 0);
+      ctx.lineTo(crossX + dx, crossY - hHalf);
+      ctx.moveTo(crossX + dx, crossY + hHalf);
+      ctx.lineTo(crossX + dx, H);
+      ctx.stroke();
+    });
+    [-hHalf, hHalf].forEach((dy) => {
+      ctx.beginPath();
+      ctx.moveTo(0, crossY + dy);
+      ctx.lineTo(crossX - vHalf, crossY + dy);
+      ctx.moveTo(crossX + vHalf, crossY + dy);
+      ctx.lineTo(W, crossY + dy);
+      ctx.stroke();
+    });
+
+    // Center dashed lane dividers
+    ctx.save();
+    ctx.setLineDash([8, 10]);
+    ctx.lineDashOffset = time * 26;
+    ctx.strokeStyle = "rgba(244, 241, 234, 0.2)";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(crossX, 0);
+    ctx.lineTo(crossX, crossY - hHalf);
+    ctx.moveTo(crossX, crossY + hHalf);
+    ctx.lineTo(crossX, H);
+    ctx.moveTo(0, crossY);
+    ctx.lineTo(crossX - vHalf, crossY);
+    ctx.moveTo(crossX + vHalf, crossY);
+    ctx.lineTo(W, crossY);
+    ctx.stroke();
+    ctx.restore();
+
+    // Zebra crosswalks
+    ctx.fillStyle = "rgba(244, 241, 234, 0.14)";
+    const stripes = 6;
+    for (let i = 0; i < stripes; i++) {
+      const sx = crossX - vHalf + 8 + (i * (vHalf * 2 - 16)) / (stripes - 1);
+      ctx.fillRect(sx - 2, crossY + hHalf + 6, 4, 12);
+      ctx.fillRect(sx - 2, crossY - hHalf - 18, 4, 12);
+    }
+    for (let i = 0; i < stripes; i++) {
+      const sy = crossY - hHalf + 7 + (i * (hHalf * 2 - 14)) / (stripes - 1);
+      ctx.fillRect(crossX - vHalf - 20, sy - 2, 14, 4);
+      ctx.fillRect(crossX + vHalf + 6, sy - 2, 14, 4);
+    }
+
+    // Online lane topology + flow pulses
+    ctx.save();
+    ctx.setLineDash([2, 6]);
+    ctx.strokeStyle = "rgba(122, 217, 232, 0.42)";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(egoX, H);
+    ctx.lineTo(egoX, 0);
+    ctx.moveTo(crossX - lane, H);
+    ctx.lineTo(crossX - lane, 0);
+    ctx.moveTo(0, crossY + hLane);
+    ctx.lineTo(W, crossY + hLane);
+    ctx.moveTo(0, crossY - hLane);
+    ctx.lineTo(W, crossY - hLane);
+    ctx.stroke();
+    ctx.restore();
+
+    const topoNodes = [
+      [egoX, crossY + hHalf + 12],
+      [egoX, crossY - hHalf - 12],
+      [crossX - lane, crossY + hHalf + 12],
+      [crossX - lane, crossY - hHalf - 12],
+      [crossX + vHalf + 12, crossY + hLane],
+      [crossX + vHalf + 12, crossY - hLane],
+      [crossX - vHalf - 12, crossY + hLane],
+      [crossX - vHalf - 12, crossY - hLane]
+    ];
+    topoNodes.forEach(([nx, ny], idx) => {
+      const pulse = 0.5 + 0.5 * Math.sin(time * 2 + idx * 0.9);
+      ctx.beginPath();
+      ctx.arc(nx, ny, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(122, 217, 232, " + (0.55 + pulse * 0.4) + ")";
+      ctx.fill();
+      if (pulse > 0.65) {
+        ctx.beginPath();
+        ctx.arc(nx, ny, 5 + pulse * 2.5, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(122, 217, 232, 0.22)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    });
+
+    for (let i = 0; i < 4; i++) {
+      const p = ((time * 0.18 + i * 0.27) % 1 + 1) % 1;
+      const side = i % 2 === 0 ? egoX : crossX - lane;
+      const y = crossY + hHalf + 20 - p * (crossY + hHalf + 50);
+      ctx.beginPath();
+      ctx.arc(side, y, 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(122, 217, 232, " + Math.sin(Math.PI * p) * 0.8 + ")";
+      ctx.fill();
+    }
+
+    // Cross traffic in the upper lane (heading left)
+    for (let i = 0; i < 2; i++) {
+      const offset = i * (W * 0.58) + 70;
+      const x = W + 46 - ((time * 46 * s + offset) % (W + 96));
+      drawVehicle(ctx, x, crossY - hLane, Math.PI, 32 * s, 17 * s, time + i * 1.4, {
+        accent: "122, 217, 232",
+        glass: "244, 241, 234"
+      });
+    }
+
+    // Planned right-turn trajectory
+    const turnY = crossY + hLane;
+    const startY = egoY - 26 * s;
+    const turnRadius = 32 * s;
+    const anchorY = crossY + hHalf * 0.82;
+    const planned = new Path2D();
+    planned.moveTo(egoX, startY);
+    planned.lineTo(egoX, anchorY);
+    planned.quadraticCurveTo(egoX, turnY, egoX + turnRadius, turnY);
+    planned.lineTo(W * 0.96, turnY);
+    ctx.save();
+    ctx.setLineDash([2.5, 7]);
+    ctx.lineDashOffset = -time * 26;
+    ctx.strokeStyle = "rgba(255, 125, 82, 0.92)";
+    ctx.lineWidth = 1.9;
+    ctx.shadowColor = "rgba(255, 107, 61, 0.65)";
+    ctx.shadowBlur = 9;
+    ctx.stroke(planned);
+    ctx.restore();
+
+    // Ego LiDAR arcs
+    const sensorX = egoX;
+    const sensorY = egoY - 20 * s;
+    ctx.save();
+    for (let k = 0; k < 3; k++) {
+      const phase = (time * 0.3 + k / 3) % 1;
+      const radius = (26 + phase * 138) * s;
+      const alpha = (1 - phase) * 0.42;
+      ctx.beginPath();
+      ctx.arc(sensorX, sensorY, radius, -Math.PI / 2 - 0.8, -Math.PI / 2 + 0.8);
+      ctx.strokeStyle = "rgba(122, 217, 232, " + alpha + ")";
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Ego vehicle
+    drawVehicle(
+      ctx,
+      egoX,
+      egoY,
+      -Math.PI / 2 + Math.sin(time * 0.7) * 0.02,
+      44 * s,
+      23 * s,
+      time,
+      { accent: "255, 125, 82", glass: "122, 217, 232" }
+    );
+  }
+
+  // --- Alibaba: lane-level construction event scene ------------------------
+  function drawEventScene(ctx, W, H, time) {
+    const s = Math.max(0.72, Math.min(1, W / 440));
+    const roadCenter = (x) => H * 0.56 + Math.sin((x / W) * Math.PI * 1.1 + 0.3) * H * 0.04;
+    const laneOffset = H * 0.115;
+    const edgeOffset = H * 0.245;
+    const upperY = (x) => roadCenter(x) - laneOffset;
+    const lowerY = (x) => roadCenter(x) + laneOffset;
+    const samples = 36;
+
+    // Subtle map grid
+    ctx.save();
+    ctx.strokeStyle = "rgba(244, 241, 234, 0.04)";
+    ctx.lineWidth = 1;
+    for (let i = 1; i < 6; i++) {
+      const x = (i / 6) * W;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + (i % 2 ? 12 : -10), H);
+      ctx.stroke();
+    }
+    for (let j = 1; j < 4; j++) {
+      const y = (j / 4) * H;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y + (j % 2 ? 8 : -8));
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Road surface
+    ctx.beginPath();
+    for (let i = 0; i <= samples; i++) {
+      const x = (i / samples) * W;
+      const y = roadCenter(x) - edgeOffset;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    for (let i = samples; i >= 0; i--) {
+      const x = (i / samples) * W;
+      ctx.lineTo(x, roadCenter(x) + edgeOffset);
+    }
+    ctx.closePath();
+    ctx.fillStyle = "rgba(244, 241, 234, 0.04)";
+    ctx.fill();
+
+    // Road edges
+    ctx.strokeStyle = "rgba(244, 241, 234, 0.18)";
+    ctx.lineWidth = 1;
+    [-edgeOffset, edgeOffset].forEach((offset) => {
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const x = (i / samples) * W;
+        const y = roadCenter(x) + offset;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // Scrolling lane divider
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i <= samples; i++) {
+      const x = (i / samples) * W;
+      const y = roadCenter(x);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.setLineDash([9, 12]);
+    ctx.lineDashOffset = time * 34;
+    ctx.strokeStyle = "rgba(244, 241, 234, 0.25)";
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+    ctx.restore();
+
+    // Moving traffic in the open upper lane (heading left)
+    for (let i = 0; i < 2; i++) {
+      const offset = i * (W * 0.55) + 40;
+      const x = W + 42 - ((time * 40 * s + offset) % (W + 90));
+      drawVehicle(ctx, x, upperY(x), Math.PI, 34 * s, 18 * s, time + i * 1.7, {
+        accent: "122, 217, 232",
+        glass: "244, 241, 234"
+      });
+    }
+
+    // Lane-level construction zone in the lower lane
+    const zoneStart = W * 0.44;
+    const zoneEnd = W * 0.76;
+    const zoneMid = (zoneStart + zoneEnd) / 2;
+    const zoneW = zoneEnd - zoneStart;
+    const zoneY = lowerY(zoneMid);
+    const zoneH = 34 * s;
+    const pulse = (Math.sin(time * 2.8) + 1) * 0.5;
+
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 107, 61, 0.07)";
+    pathRoundRect(ctx, zoneStart - 26 * s, zoneY - zoneH / 2, zoneW + 38 * s, zoneH, 10);
+    ctx.fill();
+    ctx.restore();
+
+    // Barrier strip with hazard stripes
+    const barX = zoneStart + 10 * s;
+    const barW = zoneW - 10 * s;
+    const barH = 15 * s;
+    ctx.save();
+    ctx.shadowColor = "rgba(255, 107, 61, " + (0.35 + pulse * 0.3) + ")";
+    ctx.shadowBlur = 10 + pulse * 8;
+    ctx.fillStyle = "rgba(255, 107, 61, 0.22)";
+    pathRoundRect(ctx, barX, zoneY - barH / 2, barW, barH, 4);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 125, 82, 0.9)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.save();
+    pathRoundRect(ctx, barX, zoneY - barH / 2, barW, barH, 4);
+    ctx.clip();
+    ctx.strokeStyle = "rgba(255, 196, 158, 0.5)";
+    ctx.lineWidth = 3;
+    for (let sx = -10; sx < barW + 20; sx += 11) {
+      ctx.beginPath();
+      ctx.moveTo(barX + sx, zoneY + barH / 2 + 2);
+      ctx.lineTo(barX + sx + barH, zoneY - barH / 2 - 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.restore();
+
+    // Cones tapering into the closed lane
+    for (let i = 0; i < 4; i++) {
+      const cx = zoneStart - (3 - i) * 9 * s;
+      const cy = zoneY + (i - 1.5) * 3.2 * s;
+      ctx.save();
+      ctx.fillStyle = "rgba(255, 125, 82, 0.9)";
+      ctx.shadowColor = "rgba(255, 107, 61, 0.6)";
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 4.2 * s);
+      ctx.lineTo(cx + 3.4 * s, cy + 3.4 * s);
+      ctx.lineTo(cx - 3.4 * s, cy + 3.4 * s);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = "rgba(244, 241, 234, 0.65)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - 1.5 * s, cy + 0.6 * s);
+      ctx.lineTo(cx + 1.5 * s, cy + 0.6 * s);
+      ctx.stroke();
+    }
+
+    // Detection brackets
+    ctx.save();
+    const bx = zoneW / 2 + 20 * s;
+    const by = zoneH / 2 + 9 * s;
+    const bl = 7;
+    ctx.strokeStyle = "rgba(255, 125, 82, " + (0.5 + pulse * 0.4) + ")";
+    ctx.lineWidth = 1.1;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+      const cx = zoneMid + sx * bx;
+      const cy = zoneY + sy * by;
+      ctx.beginPath();
+      ctx.moveTo(cx - sx * bl, cy);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx, cy - sy * bl);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    // Event marker pulse
+    const markerY = zoneY - 26 * s;
+    ctx.save();
+    ctx.fillStyle = "#FF7D52";
+    ctx.shadowColor = "rgba(255, 107, 61, 0.85)";
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.arc(zoneMid, markerY, 3 * s, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    for (let k = 0; k < 2; k++) {
+      const p = (time * 0.55 + k * 0.5) % 1;
+      ctx.beginPath();
+      ctx.arc(zoneMid, markerY, (7 + p * 16) * s, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255, 125, 82, " + (1 - p) * 0.4 + ")";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(zoneMid, markerY + 4 * s);
+    ctx.lineTo(zoneMid, markerY + 18 * s);
+    ctx.strokeStyle = "rgba(255, 125, 82, 0.45)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Scan sweep across the construction zone
+    const scanX = zoneStart + ((time * 0.34) % 1) * zoneW;
+    const scanGrad = ctx.createLinearGradient(0, zoneY - zoneH, 0, zoneY + zoneH);
+    scanGrad.addColorStop(0, "rgba(122, 217, 232, 0)");
+    scanGrad.addColorStop(0.5, "rgba(122, 217, 232, 0.42)");
+    scanGrad.addColorStop(1, "rgba(122, 217, 232, 0)");
+    ctx.save();
+    ctx.strokeStyle = scanGrad;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(scanX, zoneY - zoneH);
+    ctx.lineTo(scanX, zoneY + zoneH);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function mountAmbientScene(canvas, drawScene) {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -907,6 +1320,8 @@
   mountAmbientScene($("#llmCanvas"), drawLlmScene);
   mountAmbientScene($("#embedCanvas"), drawEmbedScene);
   mountAmbientScene($("#vlaCanvas"), drawVlaScene);
+  mountAmbientScene($("#noaCanvas"), drawNoaScene);
+  mountAmbientScene($("#eventCanvas"), drawEventScene);
 
   /* ---------------------------------------------------------------------
      6. Generative hero canvas — "Perception Field"
