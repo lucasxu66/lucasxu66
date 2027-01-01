@@ -6,8 +6,9 @@
    4. Scroll-triggered animated counters
    5. Domain-specific project animations (LLM, embeddings, autonomous vehicle)
    6. Generative "Perception Field" canvas (hero)
-   7. Copy email
-   8. WeChat QR modal
+   7. Hero ambient data-flow mesh
+   8. Copy email
+   9. WeChat QR modal
    ========================================================================== */
 
 (function () {
@@ -1765,7 +1766,208 @@
   }
 
   /* ---------------------------------------------------------------------
-     7. Copy email
+     7. Hero ambient data-flow mesh (synced with the retail case page)
+     --------------------------------------------------------------------- */
+  const heroFlowCanvas = $("#heroFlowCanvas");
+
+  if (heroFlowCanvas) {
+    const flowCtx = heroFlowCanvas.getContext("2d");
+
+    if (flowCtx) {
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let nodes = [];
+      let edges = [];
+      let packets = [];
+      let rafId = 0;
+      let startTime = 0;
+      let elapsedBeforePause = 0;
+      let isVisible = true;
+
+      const flowRand = (seed) => {
+        const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+        return x - Math.floor(x);
+      };
+
+      function buildFlowScene() {
+        const cols = Math.max(3, Math.ceil(width / 150) + 1);
+        const rows = Math.max(2, Math.ceil(height / 120) + 1);
+
+        nodes = [];
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const seed = r * 31 + c * 17 + 5;
+            nodes.push({
+              x: (c / (cols - 1)) * (width + 80) - 40 + (flowRand(seed) - 0.5) * 70,
+              y: (r / (rows - 1)) * (height + 60) - 30 + (flowRand(seed + 3) - 0.5) * 60,
+              radius: 1 + flowRand(seed + 7) * 1.1,
+              phase: flowRand(seed + 11) * Math.PI * 2
+            });
+          }
+        }
+
+        edges = [];
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const i = r * cols + c;
+            if (c < cols - 1) edges.push([i, i + 1]);
+            if (r < rows - 1) edges.push([i, i + cols]);
+            if (c < cols - 1 && r < rows - 1 && flowRand(i + 19) > 0.55) {
+              edges.push([i, i + cols + 1]);
+            }
+          }
+        }
+
+        packets = [];
+        const packetCount = Math.max(10, Math.min(24, Math.round(edges.length * 0.24)));
+        for (let i = 0; i < packetCount; i++) {
+          const edge = edges[Math.floor(flowRand(i * 7 + 2) * edges.length)];
+          packets.push({
+            from: edge[0],
+            to: edge[1],
+            offset: flowRand(i * 13 + 4),
+            speed: 0.11 + flowRand(i * 5 + 6) * 0.15,
+            size: 1.6 + flowRand(i * 3 + 8) * 1.4,
+            color: i % 3 === 0 ? "122, 217, 232" : "255, 122, 74"
+          });
+        }
+      }
+
+      function drawFlow(time) {
+        flowCtx.clearRect(0, 0, width, height);
+
+        flowCtx.lineWidth = 1;
+        for (let i = 0; i < edges.length; i++) {
+          const a = nodes[edges[i][0]];
+          const b = nodes[edges[i][1]];
+          const alpha = 0.05 + Math.sin(time * 0.35 + i * 0.4) * 0.02;
+          flowCtx.strokeStyle = `rgba(244, 241, 234, ${alpha.toFixed(3)})`;
+          flowCtx.beginPath();
+          flowCtx.moveTo(a.x, a.y);
+          flowCtx.lineTo(b.x, b.y);
+          flowCtx.stroke();
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const node = nodes[i];
+          const pulse = 0.55 + Math.sin(time * 0.9 + node.phase) * 0.25;
+          flowCtx.fillStyle = `rgba(244, 241, 234, ${(0.1 + pulse * 0.08).toFixed(3)})`;
+          flowCtx.beginPath();
+          flowCtx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+          flowCtx.fill();
+        }
+
+        for (let i = 0; i < packets.length; i++) {
+          const packet = packets[i];
+          const from = nodes[packet.from];
+          const to = nodes[packet.to];
+          if (!from || !to) continue;
+
+          const t = (time * packet.speed + packet.offset) % 1;
+          const x = from.x + (to.x - from.x) * t;
+          const y = from.y + (to.y - from.y) * t;
+          const fade = Math.sin(t * Math.PI);
+
+          const tailT = Math.max(0, t - 0.09);
+          const tx = from.x + (to.x - from.x) * tailT;
+          const ty = from.y + (to.y - from.y) * tailT;
+          const gradient = flowCtx.createLinearGradient(tx, ty, x, y);
+          gradient.addColorStop(0, `rgba(${packet.color}, 0)`);
+          gradient.addColorStop(1, `rgba(${packet.color}, ${(0.35 * fade).toFixed(3)})`);
+          flowCtx.strokeStyle = gradient;
+          flowCtx.lineWidth = 1.2;
+          flowCtx.beginPath();
+          flowCtx.moveTo(tx, ty);
+          flowCtx.lineTo(x, y);
+          flowCtx.stroke();
+
+          flowCtx.save();
+          flowCtx.shadowColor = `rgba(${packet.color}, 0.8)`;
+          flowCtx.shadowBlur = 10;
+          flowCtx.fillStyle = `rgba(${packet.color}, ${(0.28 + fade * 0.6).toFixed(3)})`;
+          flowCtx.beginPath();
+          flowCtx.arc(x, y, packet.size, 0, Math.PI * 2);
+          flowCtx.fill();
+          flowCtx.restore();
+        }
+      }
+
+      function resizeFlow() {
+        const rect = heroFlowCanvas.getBoundingClientRect();
+        width = heroFlowCanvas.clientWidth || rect.width;
+        height = heroFlowCanvas.clientHeight || rect.height;
+        if (!width || !height) return;
+
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroFlowCanvas.width = Math.round(width * dpr);
+        heroFlowCanvas.height = Math.round(height * dpr);
+        flowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildFlowScene();
+
+        if (prefersReducedMotion) drawFlow(0);
+      }
+
+      function flowLoop(now) {
+        if (!isVisible) {
+          rafId = 0;
+          return;
+        }
+        const time = elapsedBeforePause + (now - startTime) / 1000;
+        drawFlow(time);
+        rafId = window.requestAnimationFrame(flowLoop);
+      }
+
+      function startFlow() {
+        if (prefersReducedMotion || rafId) return;
+        startTime = performance.now();
+        rafId = window.requestAnimationFrame(flowLoop);
+      }
+
+      function stopFlow() {
+        if (!rafId) return;
+        elapsedBeforePause += (performance.now() - startTime) / 1000;
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+
+      resizeFlow();
+
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(() => {
+          resizeFlow();
+          if (prefersReducedMotion) drawFlow(0);
+        }).observe(heroFlowCanvas);
+      } else {
+        window.addEventListener("resize", resizeFlow);
+      }
+
+      if (!prefersReducedMotion) {
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                isVisible = entry.isIntersecting;
+                if (isVisible) startFlow();
+                else stopFlow();
+              });
+            },
+            { threshold: 0.02 }
+          ).observe(heroFlowCanvas);
+        } else {
+          startFlow();
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) stopFlow();
+          else if (isVisible) startFlow();
+        });
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     8. Copy email
      --------------------------------------------------------------------- */
   const copyBtn = $("#copyEmail");
   const toast = $("#toast");
@@ -1832,7 +2034,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     8. WeChat QR modal
+     9. WeChat QR modal
      --------------------------------------------------------------------- */
   const wechatBtn = $("#wechatBtn");
   const wechatModal = $("#wechatModal");
