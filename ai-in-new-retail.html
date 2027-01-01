@@ -9,7 +9,7 @@
     </title>
     <meta
       name="description"
-      content="A Bianlifeng case study: building a smart-retail visual stack, a collect → QC → feedback data loop, and model-serving infrastructure from 0→1 — then standardizing the playbook across 8 business lines."
+      content="A Bianlifeng case study: 360° store vision, a digital twin of the storefront, assortment and shelf-space optimization, execution post-checks, and a self-improving data loop — built from 0→1."
     />
     <meta name="author" content="Lucas" />
     <meta name="theme-color" content="#0B0E14" />
@@ -29,7 +29,7 @@
     />
     <meta
       property="og:description"
-      content="How a 0→1 smart-retail platform combined classification, detection, retrieval, a data feedback loop, and standardized serving across 8 business lines."
+      content="How 360° vision digitizes the storefront, optimizes assortment and facings per store, verifies execution on shelf, and lifts GMV in in-store A/B tests."
     />
     <meta
       property="og:image"
@@ -42,7 +42,7 @@
     />
     <meta
       name="twitter:description"
-      content="A Bianlifeng case study on smart-retail perception, data loops, and model serving — built from 0→1."
+      content="A Bianlifeng case study on 360° retail vision, assortment decision engines, execution post-checks, and model serving — built from 0→1."
     />
     <meta
       name="twitter:image"
@@ -58,9 +58,13 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="retail-case.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="case-progress" aria-hidden="true"><i></i></div>
 
     <header class="case-header">
       <div class="container case-header__inner">
@@ -87,6 +91,7 @@
       <!-- ============ HERO ============ -->
       <section class="case-hero">
         <div class="case-hero__bg" aria-hidden="true">
+          <canvas class="case-hero__canvas" id="retailHeroCanvas"></canvas>
           <div class="case-hero__grid"></div>
           <div class="case-hero__glow case-hero__glow--a"></div>
           <div class="case-hero__glow case-hero__glow--b"></div>
@@ -103,10 +108,10 @@
                 <em>convenience store.</em>
               </h1>
               <p class="case-hero__lead">
-                A 0→1 smart-retail platform: visual understanding of the shelf,
-                a collect → QC → feedback loop that turns production inputs into
-                better data, and one model-serving workflow reused across 8
-                business lines.
+                A 0→1 smart-retail platform: 360° vision builds a digital twin
+                of the storefront, a decision engine optimizes assortment and
+                facings per store, and a closed data loop turns execution checks
+                into better models — reused across 8 business lines.
               </p>
 
               <div class="case-hero__meta">
@@ -132,12 +137,12 @@
                 </div>
                 <div>
                   <span class="mono">Scope</span>
-                  <strong>Platform 0→1 · 8 business lines</strong>
+                  <strong>360° vision · Decision engine · 8 lines</strong>
                 </div>
               </div>
 
               <div class="case-hero__actions">
-                <a class="btn btn--primary btn--lg" href="#system">
+                <a class="btn btn--primary btn--lg" href="#vision">
                   Explore the system
                   <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
                     <path d="M8 3v10M4 9l4 4 4-4" />
@@ -207,19 +212,25 @@
           <dl class="hero-stats">
             <div class="hero-stat">
               <dt class="mono">Effective data collection</dt>
-              <dd>35% <em>→</em> 87%</dd>
+              <dd>
+                <span data-count="35" data-suffix="%">35%</span>
+                <em>→</em>
+                <span data-count="87" data-suffix="%">87%</span>
+              </dd>
             </div>
             <div class="hero-stat">
               <dt class="mono">Manual reviews saved</dt>
-              <dd>275<em>/day</em></dd>
+              <dd><span data-count="275">275</span><em>/day</em></dd>
             </div>
             <div class="hero-stat">
               <dt class="mono">Business lines</dt>
-              <dd>8</dd>
+              <dd><span data-count="8">8</span></dd>
             </div>
             <div class="hero-stat">
               <dt class="mono">Cumulative API calls</dt>
-              <dd>100M<em>+</em></dd>
+              <dd>
+                <span data-count="100" data-suffix="M">100M</span><em>+</em>
+              </dd>
             </div>
           </dl>
         </div>
@@ -228,72 +239,155 @@
       <!-- ============ 01 PROBLEM ============ -->
       <section class="retail-section" id="problem">
         <div class="container">
-          <div class="retail-head">
+          <div class="retail-head reveal">
             <p class="eyebrow"><span>01</span> The operating problem</p>
             <h2>
-              A store changes faster than
-              <em>a manual process can follow.</em>
+              Shelf space is scarce.
+              <em>Execution is messy.</em>
             </h2>
             <p class="retail-head__lead">
-              Convenience retail is high-frequency, SKU-dense, and thin-margin.
-              Every shelf is a stream of small decisions — what is present,
-              where it sits, what needs attention — and algorithms can only act
-              on what they can reliably see.
+              In brick-and-mortar convenience retail, physical space is the most
+              precious resource. Every SKU and facing is a revenue decision —
+              and true demand is hidden behind availability, substitution, and
+              whether the storefront actually executed the plan.
             </p>
           </div>
 
           <div class="problem-grid">
-            <article class="problem-card">
+            <article class="problem-card reveal tilt">
               <span class="problem-card__num mono">01</span>
-              <h3>A catalog that never stops growing</h3>
+              <h3>Space is the most precious resource</h3>
               <p>
-                New products, seasonal packs, and local variants create a long
-                tail of visually similar items. The system has to absorb that
-                variety without starting from zero for every new SKU.
+                An offline shelf has finite width. Every facing given to one SKU
+                is taken from another, so assortment and shelf-space allocation
+                are directly revenue decisions.
               </p>
             </article>
-            <article class="problem-card">
+            <article class="problem-card reveal tilt">
               <span class="problem-card__num mono">02</span>
-              <h3>Shelves are noisy, real-world scenes</h3>
+              <h3>True demand is hidden</h3>
               <p>
-                Occlusion, glare, clutter, and dense facings make store images
-                far harder than clean benchmark photos. Perception has to stay
-                useful in that mess, at store scale.
+                When a product is out of stock or out of assortment, customers
+                substitute, delay, or leave. What looks like demand is mixed
+                with availability and planogram effects.
               </p>
             </article>
-            <article class="problem-card">
+            <article class="problem-card reveal tilt">
               <span class="problem-card__num mono">03</span>
-              <h3>A model is not an operating capability</h3>
+              <h3>A plan is not execution</h3>
               <p>
-                Classification, detection, and retrieval only create value when
-                they share one data loop and reach store operations through a
-                repeatable serving path.
+                A planogram only creates value if products are placed and
+                displayed as intended. Without a post-check, shelf drift stays
+                invisible to the team that planned it.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ============ 02 SYSTEM ============ -->
+      <!-- ============ 02 360 VISION ============ -->
+      <section class="retail-section retail-section--vision" id="vision">
+        <div class="container">
+          <div class="vision-showcase">
+            <div class="vision-copy reveal">
+              <p class="eyebrow"><span>02</span> 360° store vision</p>
+              <h2>From digitization to <em>execution.</em></h2>
+              <p class="retail-head__lead">
+                360° vision gives brick-and-mortar retail a digital twin of the
+                storefront — capturing whole-store product and shelf-space
+                information, then connecting it to assortment decisions and
+                on-shelf execution.
+              </p>
+              <ol class="vision-steps">
+                <li>
+                  <span class="vision-steps__num mono">01</span>
+                  <div>
+                    <h3>Digitize</h3>
+                    <p>
+                      Capture whole-store product and shelf-space information —
+                      from 360° video and 3D reconstruction to a product-shelf
+                      map.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="vision-steps__num mono">02</span>
+                  <div>
+                    <h3>Decide</h3>
+                    <p>
+                      Use the digital twin to optimize SKU selection and
+                      shelf-space allocation per store, improving shelf-space
+                      yield.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="vision-steps__num mono">03</span>
+                  <div>
+                    <h3>Execute</h3>
+                    <p>
+                      Post-check whether products are placed and displayed as
+                      planned, and feed mismatches back into the loop.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <figure class="vision-figure reveal tilt">
+              <div class="vision-figure__frame">
+                <img
+                  src="assets/retail/store-360.svg"
+                  alt="Top-down 360-degree store vision blueprint connecting shelf aisles, cold cabinets, checkout, and a vision hub to digitize the storefront, decide assortment and facings, and verify execution."
+                  width="1100"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="vision-figure__caption">
+                <span class="mono"
+                  >Store digital twin · products &amp; shelf space</span
+                >
+                <span class="mono">Digitize → Decide → Execute</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <p class="vision-source reveal">
+            <span class="mono">Reference deck</span>
+            <a
+              href="assets/slides/From%20Digitization%2C%20Decision%20to%20Execution%20The%20Role%20of%20360%20Vision%20in%20Brick%20and%20Mortar%20Convenience%20Retail%20Operation.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              >From Digitization, Decision to Execution — Wormpex AI Research
+              (PDF) ↗</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 03 SYSTEM ============ -->
       <section class="retail-section retail-section--dark" id="system">
         <div class="container">
-          <div class="retail-head retail-head--split">
+          <div class="retail-head retail-head--split reveal">
             <div>
               <p class="eyebrow eyebrow--light">
-                <span>02</span> System design
+                <span>03</span> System design
               </p>
               <h2>One operating loop, <em>four layers.</em></h2>
             </div>
             <p class="retail-head__lead">
               Instead of optimizing isolated models, I built a closed operating
-              loop: perception feeds the data loop, the data loop improves
-              perception, and a standardized serving path carries every
-              capability into business applications.
+              loop: 360° vision builds the storefront digital twin, the twin
+              drives assortment and shelf-space decisions, execution post-checks
+              feed the data loop, and one serving path carries every capability
+              into business applications.
             </p>
           </div>
 
           <div class="loop-diagram">
-            <article class="loop-layer">
+            <article class="loop-layer reveal tilt">
               <div class="loop-layer__top">
                 <span class="loop-layer__num mono">Layer 01</span>
                 <span class="loop-layer__icon" aria-hidden="true">
@@ -316,18 +410,18 @@
               </div>
               <h3>Visual perception</h3>
               <p>
-                Classification, detection, and retrieval delivered together in
-                one production stack — turning shelf images into structured
-                store signals.
+                360° video, 3D shelf detection, product detection, and
+                retrieval-based recognition build a product-shelf map for every
+                store — the digital twin behind every decision.
               </p>
               <div class="loop-layer__chips">
-                <span>Classify</span>
-                <span>Detect</span>
-                <span>Retrieve</span>
+                <span>360° video</span>
+                <span>3D shelves</span>
+                <span>Product-shelf map</span>
               </div>
             </article>
 
-            <article class="loop-layer">
+            <article class="loop-layer reveal tilt">
               <div class="loop-layer__top">
                 <span class="loop-layer__num mono">Layer 02</span>
                 <span class="loop-layer__icon" aria-hidden="true">
@@ -350,9 +444,9 @@
               </div>
               <h3>Data feedback loop</h3>
               <p>
-                A collect → QC → feedback engine routes production inputs back
-                into training, improving both data quality and the model with
-                every cycle.
+                Post-check mismatches and production shelf inputs flow through a
+                collect → QC → feedback engine, improving both data quality and
+                models with every cycle.
               </p>
               <div class="loop-layer__chips">
                 <span>Collect</span>
@@ -361,7 +455,7 @@
               </div>
             </article>
 
-            <article class="loop-layer">
+            <article class="loop-layer reveal tilt">
               <div class="loop-layer__top">
                 <span class="loop-layer__num mono">Layer 03</span>
                 <span class="loop-layer__icon" aria-hidden="true">
@@ -393,7 +487,7 @@
               </div>
             </article>
 
-            <article class="loop-layer">
+            <article class="loop-layer reveal tilt">
               <div class="loop-layer__top">
                 <span class="loop-layer__num mono">Layer 04</span>
                 <span class="loop-layer__icon" aria-hidden="true">
@@ -439,8 +533,9 @@
               </div>
               <h3>Business playbook</h3>
               <p>
-                The reusable blueprint: how to scope, collect, train, serve, and
-                operate smart-retail vision across every business line.
+                The reusable blueprint: how to digitize a storefront, optimize
+                assortment and facings, verify execution, and serve every model
+                across business lines.
               </p>
               <div class="loop-layer__chips">
                 <span>8 business lines</span>
@@ -451,109 +546,120 @@
         </div>
       </section>
 
-      <!-- ============ 03 PILLARS ============ -->
+      <!-- ============ 04 PILLARS ============ -->
       <section class="retail-section" id="pillars">
         <div class="container">
-          <div class="retail-head">
-            <p class="eyebrow"><span>03</span> Algorithm pillars</p>
-            <h2>Three questions, <em>one production stack.</em></h2>
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>04</span> Algorithm pillars</p>
+            <h2>Digitize, decide, execute — <em>then serve at scale.</em></h2>
             <p class="retail-head__lead">
-              The platform was built around three practical questions: can the
-              system see the shelf, can it keep improving from its own inputs,
-              and can every business line actually use it?
+              Four pieces carried the loop from research to store operations:
+              building the digital twin, optimizing assortment and facings per
+              store, verifying execution through the data flywheel, and serving
+              every model through one production path.
             </p>
           </div>
 
           <div class="case-pillars">
-            <article class="case-pillar">
+            <article class="case-pillar reveal">
               <span class="case-pillar__num mono">01</span>
               <div class="case-pillar__body">
-                <h3>See the shelf: classify, detect, retrieve</h3>
+                <h3>Build a 360° digital twin of the shelf</h3>
                 <p>
-                  Smart retail starts with reading the shelf correctly. Rather
-                  than treating vision as a single task, the production stack
-                  combined three complementary capabilities under one data and
-                  serving contract.
+                  360° video and 3D reconstruction turn a physical storefront
+                  into a machine-readable shelf. The pipeline detects shelf
+                  instances, plans robot capture poses, images products, and
+                  maps every recognized item back to its shelf position.
                 </p>
                 <div class="vision-grid">
-                  <div class="vision-card">
-                    <span class="mono">Classify</span>
-                    <strong>“What is it?”</strong>
+                  <div class="vision-card tilt">
+                    <span class="mono">3D shelves</span>
+                    <strong>Capture shelf geometry</strong>
                     <p>
-                      Recognize products at the SKU level, including a long tail
-                      of visually similar items.
+                      Detect shelf instances from 360° video and 3D
+                      reconstruction, then optimize robot position and pose to
+                      image each shelf.
                     </p>
                   </div>
-                  <div class="vision-card">
-                    <span class="mono">Detect</span>
-                    <strong>“Where is it?”</strong>
+                  <div class="vision-card tilt">
+                    <span class="mono">Product detection</span>
+                    <strong>See every facing</strong>
                     <p>
-                      Localize products in cluttered shelf scenes and turn
-                      pixels into structured store-state signals.
+                      Detect products on the shelf and capture clean product
+                      imagery from the reconstructed storefront.
                     </p>
                   </div>
-                  <div class="vision-card">
-                    <span class="mono">Retrieve</span>
-                    <strong>“What does it match?”</strong>
+                  <div class="vision-card tilt">
+                    <span class="mono">Recognition &amp; retrieval</span>
+                    <strong>Map to the catalog</strong>
                     <p>
-                      Match products by visual similarity for retrieval tasks
-                      where a fixed label set is not enough.
+                      Retrieve top catalog matches for each detected product and
+                      assemble a whole-store product-shelf map.
                     </p>
                   </div>
                 </div>
+                <figure class="pillar-media">
+                  <img
+                    src="assets/retail/shelf-vision.svg"
+                    alt="Annotated shelf scene showing shelf and product detection with retrieval overlays that feed a product-shelf map."
+                    width="880"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
               </div>
             </article>
 
-            <article class="case-pillar">
+            <article class="case-pillar reveal">
               <span class="case-pillar__num mono">02</span>
               <div class="case-pillar__body">
-                <h3>Close the loop: collect → QC → feedback</h3>
+                <h3>Decide what each shelf should carry</h3>
                 <p>
-                  Models decay when the world changes. I built a data feedback
-                  loop so production inputs continuously sharpen the training
-                  signal instead of sitting idle in logs.
+                  An exogenous demand model separates planogram effects from
+                  out-of-assortment and out-of-stock substitution. Joint
+                  optimization then chooses which SKUs to carry and how many
+                  facings each gets — per store, under shelf-width and facing
+                  constraints.
                 </p>
-                <div class="loop-steps">
-                  <div class="loop-step">
-                    <span class="mono">01 · Collect</span>
-                    <strong>Capture the right samples</strong>
-                    <p>
-                      Route production inputs and hard cases into the training
-                      data pipeline.
-                    </p>
-                  </div>
-                  <div class="loop-step">
-                    <span class="mono">02 · QC</span>
-                    <strong>Protect data quality</strong>
-                    <p>
-                      Filter and review samples so only effective data enters
-                      training.
-                    </p>
-                  </div>
-                  <div class="loop-step">
-                    <span class="mono">03 · Feedback</span>
-                    <strong>Improve the next cycle</strong>
-                    <p>
-                      Feed corrections back into the stack, tightening both data
-                      and models.
-                    </p>
-                  </div>
-                </div>
-                <div class="case-pillar__stats">
-                  <div>
-                    <strong>35% → 87%</strong>
-                    <span>effective data collection</span>
-                  </div>
-                  <div>
-                    <strong>275 / day</strong>
-                    <span>manual reviews saved</span>
-                  </div>
-                </div>
+                <figure class="pillar-media">
+                  <img
+                    src="assets/retail/decision-engine.svg"
+                    alt="Decision engine: an exogenous demand model combining planogram, out-of-assortment and out-of-stock effects feeds a joint GMV optimization under facing and shelf-width constraints, producing a customized planogram per store with a 5 to 10 percent GMV lift in in-store A/B tests."
+                    width="900"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
               </div>
             </article>
 
-            <article class="case-pillar">
+            <article class="case-pillar reveal">
               <span class="case-pillar__num mono">03</span>
+              <div class="case-pillar__body">
+                <h3>Verify execution, then feed the loop</h3>
+                <p>
+                  After products are on shelf, the vision stack compares the
+                  recognized product display with the assigned planogram.
+                  Discrepancies become collect → QC → feedback inputs,
+                  sharpening both perception and decisions with every cycle.
+                </p>
+                <figure class="pillar-media pillar-media--loop">
+                  <img
+                    src="assets/retail/data-loop.svg"
+                    alt="An execution-check driven collect, QC, and feedback flywheel that lifted effective data collection from 35% to 87% and saved 275 manual reviews per day."
+                    width="850"
+                    height="380"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+            </article>
+
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">04</span>
               <div class="case-pillar__body">
                 <h3>Serve at scale: one path to production</h3>
                 <p>
@@ -565,11 +671,14 @@
                 </p>
                 <div class="case-pillar__stats">
                   <div>
-                    <strong>100M+</strong>
+                    <strong
+                      ><span data-count="100" data-suffix="M">100M</span
+                      >+</strong
+                    >
                     <span>cumulative API calls</span>
                   </div>
                   <div>
-                    <strong>8</strong>
+                    <strong><span data-count="8">8</span></strong>
                     <span>business lines on one workflow</span>
                   </div>
                   <div>
@@ -583,49 +692,51 @@
         </div>
       </section>
 
-      <!-- ============ 04 PLAYBOOK ============ -->
+      <!-- ============ 05 PLAYBOOK ============ -->
       <section class="retail-section retail-section--sand" id="playbook">
         <div class="container">
-          <div class="retail-head">
-            <p class="eyebrow"><span>04</span> From 0→1 to playbook</p>
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>05</span> From 0→1 to playbook</p>
             <h2>Build once. <em>Make it reusable.</em></h2>
             <p class="retail-head__lead">
-              The shift from prototype to platform came from standardizing the
-              work around it — so each new smart-retail capability inherited a
-              proven data loop and serving path.
+              The full loop only scaled once each stage was standardized — from
+              360° storefront digitization to the decision engine, execution
+              post-checks, and one serving path.
             </p>
           </div>
 
           <ol class="playbook">
-            <li>
+            <li class="reveal tilt">
               <span class="playbook__phase mono">Phase 01</span>
-              <h3>Build the visual stack</h3>
+              <h3>Digitize the storefront</h3>
               <p>
-                Stand up classification, detection, and retrieval as one 0→1
-                production capability.
+                Capture 360° video, reconstruct shelves in 3D, detect and
+                recognize products, and build a product-shelf map for each
+                store.
               </p>
             </li>
-            <li>
+            <li class="reveal tilt">
               <span class="playbook__phase mono">Phase 02</span>
-              <h3>Close the data loop</h3>
+              <h3>Optimize assortment &amp; facings</h3>
               <p>
-                Turn collection, QC, and feedback into a measurable engine —
-                lifting effective data collection from 35% to 87%.
+                Fit an exogenous demand model and jointly optimize SKU selection
+                and facings per store under facing and shelf-width constraints.
               </p>
             </li>
-            <li>
+            <li class="reveal tilt">
               <span class="playbook__phase mono">Phase 03</span>
-              <h3>Standardize serving</h3>
+              <h3>Verify execution &amp; close the loop</h3>
               <p>
-                Define one R&amp;D-to-serving workflow so every model ships
-                through the same repeatable path.
+                Post-check the physical shelf against the assigned planogram and
+                feed mismatches into collect → QC → feedback — lifting effective
+                data collection from 35% to 87%.
               </p>
             </li>
-            <li>
+            <li class="reveal tilt">
               <span class="playbook__phase mono">Phase 04</span>
               <h3>Reuse the playbook</h3>
               <p>
-                Package the system and process as a blueprint adopted by 8
+                Turn the full loop into a standardized workflow adopted by 8
                 business lines, handling 100M+ API calls.
               </p>
             </li>
@@ -633,88 +744,106 @@
         </div>
       </section>
 
-      <!-- ============ 05 IMPACT ============ -->
+      <!-- ============ 06 IMPACT ============ -->
       <section
         class="retail-section retail-section--dark case-impact"
         id="impact"
       >
         <div class="container">
-          <div class="retail-head">
-            <p class="eyebrow eyebrow--light"><span>05</span> Impact</p>
+          <div class="retail-head reveal">
+            <p class="eyebrow eyebrow--light"><span>06</span> Impact</p>
             <h2>Algorithms that <em>show up in operations.</em></h2>
           </div>
 
           <dl class="impact-grid">
-            <div class="impact-cell">
+            <div class="impact-cell reveal">
               <dt class="mono">Effective data collection</dt>
-              <dd>35% <em>→</em> 87%</dd>
+              <dd>
+                <span data-count="35" data-suffix="%">35%</span>
+                <em>→</em>
+                <span data-count="87" data-suffix="%">87%</span>
+              </dd>
               <p>
                 The feedback loop turned noisy production inputs into an
                 increasingly effective training signal.
               </p>
             </div>
-            <div class="impact-cell">
+            <div class="impact-cell reveal">
               <dt class="mono">Manual reviews saved</dt>
-              <dd>275<em>/day</em></dd>
+              <dd><span data-count="275">275</span><em>/day</em></dd>
               <p>
                 Quality control absorbed routine review work so humans could
                 focus on the edge cases that mattered.
               </p>
             </div>
-            <div class="impact-cell">
+            <div class="impact-cell reveal">
               <dt class="mono">Business lines standardized</dt>
-              <dd>8</dd>
+              <dd><span data-count="8">8</span></dd>
               <p>
                 One playbook replaced one-off workflows across every supported
                 business line.
               </p>
             </div>
-            <div class="impact-cell">
+            <div class="impact-cell reveal">
               <dt class="mono">Cumulative API calls</dt>
-              <dd>100M<em>+</em></dd>
+              <dd>
+                <span data-count="100" data-suffix="M">100M</span><em>+</em>
+              </dd>
               <p>
                 Model serving reliably powered all-store intelligent operations
                 at production scale.
               </p>
             </div>
           </dl>
+
+          <div class="impact-highlight reveal">
+            <div class="impact-highlight__value">
+              <span class="mono">Full-loop in-store A/B</span>
+              <strong>+5–10%</strong>
+            </div>
+            <p>
+              GMV increase on tested SKU categories after executing the complete
+              digitization → decision → execution loop — measured in in-store
+              A/B tests.
+            </p>
+          </div>
         </div>
       </section>
 
-      <!-- ============ 06 TAKEAWAYS ============ -->
+      <!-- ============ 07 TAKEAWAYS ============ -->
       <section class="retail-section" id="takeaways">
         <div class="container">
-          <div class="retail-head">
-            <p class="eyebrow"><span>06</span> What stayed with me</p>
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>07</span> What stayed with me</p>
             <h2>Model quality is a <em>system property.</em></h2>
           </div>
 
           <div class="takeaways">
-            <article class="takeaway">
+            <article class="takeaway reveal tilt">
               <span class="takeaway__num mono">01</span>
-              <h3>The loop beats the one-off model.</h3>
+              <h3>The full loop beats the one-off model.</h3>
               <p>
-                A model captures a moment; a collect → QC → feedback loop keeps
-                capturing the next one. The data engine mattered as much as the
-                architecture.
+                A model captures a moment; digitization → decision → execution →
+                feedback keeps capturing the next one. The 5–10% GMV lift came
+                from running the whole loop, not from a single model.
               </p>
             </article>
-            <article class="takeaway">
+            <article class="takeaway reveal tilt">
               <span class="takeaway__num mono">02</span>
-              <h3>Long-tail is the default.</h3>
+              <h3>Shelf space is an optimization problem.</h3>
               <p>
-                In retail, the edge case is the catalog. Classification,
-                detection, and retrieval worked together because no single task
-                covered the whole shelf.
+                In a convenience store, every facing has an opportunity cost.
+                Demand modeling and joint assortment / facing optimization
+                turned shelf space into a measurable revenue lever.
               </p>
             </article>
-            <article class="takeaway">
+            <article class="takeaway reveal tilt">
               <span class="takeaway__num mono">03</span>
               <h3>A playbook is an engineering deliverable.</h3>
               <p>
-                Standardizing the R&amp;D-to-serving workflow turned a 0→1
-                prototype into infrastructure that 8 business lines could depend
-                on.
+                Standardizing the R&amp;D-to-serving workflow and data loop
+                turned a 0→1 prototype into infrastructure that 8 business lines
+                could depend on.
               </p>
             </article>
           </div>
@@ -723,7 +852,7 @@
 
       <!-- ============ CTA ============ -->
       <section class="case-cta">
-        <div class="container case-cta__inner">
+        <div class="container case-cta__inner reveal">
           <div>
             <p class="eyebrow case-cta__eyebrow">
               <span>Next</span> Back to the portfolio
@@ -764,5 +893,7 @@
         </a>
       </div>
     </footer>
+
+    <script src="retail-case.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="shelfTitle shelfDesc">
+  <title id="shelfTitle">Visual shelf perception stack</title>
+  <desc id="shelfDesc">A shelf scene scanned by a vision stack that classifies products, detects their positions and matches them through retrieval, feeding a collect, QC and feedback loop.</desc>
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A24"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <radialGradient id="sglow" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#FF6B3D" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FF6B3D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scanBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="canA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F0B45C"/>
+      <stop offset="0.55" stop-color="#B87325"/>
+      <stop offset="1" stop-color="#7D4A13"/>
+    </linearGradient>
+    <linearGradient id="bottleA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ED2E0"/>
+      <stop offset="0.6" stop-color="#2D8190"/>
+      <stop offset="1" stop-color="#1B525C"/>
+    </linearGradient>
+    <linearGradient id="boxA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF906B"/>
+      <stop offset="1" stop-color="#B93C16"/>
+    </linearGradient>
+    <linearGradient id="bottleB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B9E08B"/>
+      <stop offset="0.6" stop-color="#6C9B45"/>
+      <stop offset="1" stop-color="#45652A"/>
+    </linearGradient>
+    <pattern id="sgrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#F4F1EA" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <filter id="sglowF" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1.4px; }
+      .scan { animation: scanX 4.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+      .hit { animation: hitPulse 2.8s ease-in-out infinite; }
+      .hit-d2 { animation: hitPulse 2.8s ease-in-out 0.8s infinite; }
+      .hit-d3 { animation: hitPulse 2.8s ease-in-out 1.6s infinite; }
+      .bar { transform-box: fill-box; transform-origin: left center; animation: barGrow 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite alternate; }
+      .bar-d2 { animation-delay: 0.25s; }
+      .bar-d3 { animation-delay: 0.5s; }
+      .dot { animation: dotBlink 1.8s ease-in-out infinite; }
+      @keyframes scanX { from { transform: translateX(0); } to { transform: translateX(500px); } }
+      @keyframes hitPulse { 0%, 100% { opacity: 0.62; } 50% { opacity: 1; } }
+      @keyframes barGrow { from { transform: scaleX(0.55); } to { transform: scaleX(1); } }
+      @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      @media (prefers-reduced-motion: reduce) {
+        .scan, .hit, .hit-d2, .hit-d3, .bar, .bar-d2, .bar-d3, .dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="880" height="420" fill="url(#sbg)"/>
+  <rect width="880" height="420" fill="url(#sgrid)"/>
+  <circle cx="320" cy="200" r="260" fill="url(#sglow)"/>
+
+  <!-- Header -->
+  <g>
+    <circle class="dot" cx="52" cy="40" r="5" fill="#FF6B3D"/>
+    <text class="mono" x="70" y="45" fill="#F4F1EA" fill-opacity="0.7" font-size="13.5">SHELF PERCEPTION · AISLE 02</text>
+    <g transform="translate(686 20)">
+      <rect width="146" height="36" rx="18" fill="#F4F1EA" fill-opacity="0.06" stroke="#F4F1EA" stroke-opacity="0.16"/>
+      <circle class="dot" cx="20" cy="18" r="3.5" fill="#7AD9E8"/>
+      <text class="mono" x="33" y="23" fill="#EAFBFC" font-size="10.5" letter-spacing="1.2">SCANNING LIVE</text>
+    </g>
+  </g>
+
+  <!-- Shelf cabinet -->
+  <rect x="32" y="72" width="572" height="304" rx="18" fill="#0B0F16" stroke="#F4F1EA" stroke-opacity="0.12"/>
+  <rect x="46" y="86" width="544" height="276" rx="12" fill="#0D121A" stroke="#F4F1EA" stroke-opacity="0.08"/>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="68" y="210" width="500" height="6" rx="3" fill="#F4F1EA" fill-opacity="0.13"/>
+    <!-- cans -->
+    <rect x="84" y="158" width="26" height="52" rx="6" fill="url(#canA)"/>
+    <rect x="87" y="164" width="20" height="3" rx="1.5" fill="#FFF" fill-opacity="0.32"/>
+    <rect x="118" y="158" width="26" height="52" rx="6" fill="url(#canA)"/>
+    <rect x="121" y="164" width="20" height="3" rx="1.5" fill="#FFF" fill-opacity="0.32"/>
+    <!-- bottle tracked -->
+    <g>
+      <rect x="162" y="100" width="12" height="12" rx="3" fill="#DDF2F5" fill-opacity="0.8"/>
+      <rect x="154" y="110" width="28" height="100" rx="10" fill="url(#bottleA)"/>
+      <rect x="160" y="136" width="16" height="34" rx="4" fill="#F4F1EA" fill-opacity="0.16"/>
+    </g>
+    <!-- box -->
+    <rect x="198" y="156" width="46" height="54" rx="5" fill="url(#boxA)"/>
+    <rect x="206" y="170" width="30" height="4" rx="2" fill="#FFF" fill-opacity="0.35"/>
+    <rect x="252" y="158" width="26" height="52" rx="6" fill="url(#canA)"/>
+    <rect x="255" y="164" width="20" height="3" rx="1.5" fill="#FFF" fill-opacity="0.32"/>
+    <g>
+      <rect x="292" y="118" width="12" height="12" rx="3" fill="#DDF2F5" fill-opacity="0.8"/>
+      <rect x="284" y="128" width="28" height="82" rx="10" fill="url(#bottleB)"/>
+      <rect x="290" y="150" width="16" height="30" rx="4" fill="#F4F1EA" fill-opacity="0.16"/>
+    </g>
+    <rect x="328" y="156" width="46" height="54" rx="5" fill="url(#boxA)"/>
+    <rect x="336" y="170" width="30" height="4" rx="2" fill="#FFF" fill-opacity="0.35"/>
+    <rect x="382" y="158" width="26" height="52" rx="6" fill="url(#canA)"/>
+    <rect x="385" y="164" width="20" height="3" rx="1.5" fill="#FFF" fill-opacity="0.32"/>
+    <rect x="416" y="158" width="26" height="52" rx="6" fill="url(#canA)"/>
+    <rect x="419" y="164" width="20" height="3" rx="1.5" fill="#FFF" fill-opacity="0.32"/>
+    <g>
+      <rect x="458" y="118" width="12" height="12" rx="3" fill="#DDF2F5" fill-opacity="0.8"/>
+      <rect x="450" y="128" width="28" height="82" rx="10" fill="url(#bottleA)"/>
+      <rect x="456" y="150" width="16" height="30" rx="4" fill="#F4F1EA" fill-opacity="0.16"/>
+    </g>
+    <!-- gap -->
+    <rect x="492" y="158" width="26" height="52" rx="6" fill="none" stroke="#F4F1EA" stroke-opacity="0.16" stroke-dasharray="4 5"/>
+    <rect x="532" y="156" width="26" height="54" rx="6" fill="url(#boxA)"/>
+  </g>
+
+  <!-- Row 2 -->
+  <g>
+    <rect x="68" y="308" width="500" height="6" rx="3" fill="#F4F1EA" fill-opacity="0.13"/>
+    <rect x="88" y="254" width="44" height="54" rx="5" fill="url(#boxA)"/>
+    <rect x="95" y="268" width="30" height="4" rx="2" fill="#FFF" fill-opacity="0.35"/>
+    <rect x="140" y="256" width="26" height="52" rx="6" fill="url(#canA)"/>
+    <rect x="143" y="262" width="20" height="3" rx="1.5" fill="#FFF" fill-opacity="0.32"/>
+    <g>
+      <rect x="184" y="216" width="12" height="12" rx="3" fill="#DDF2F5" fill-opacity="0.8"/>
+      <rect x="176" y="226" width="28" height="82" rx="10" fill="url(#bottleB)"/>
+      <rect x="182" y="248" width="16" height="30" rx="4" fill="#F4F1EA" fill-opacity="0.16"/>
+    </g>
+    <g>
+      <rect x="226" y="216" width="12" height="12" rx="3" fill="#DDF2F5" fill-opacity="0.8"/>
+      <rect x="218" y="226" width="28" height="82" rx="10" fill="url(#bottleB)"/>
+      <rect x="224" y="248" width="16" height="30" rx="4" fill="#F4F1EA" fill-opacity="0.16"/>
+    </g>
+    <rect x="262" y="254" width="44" height="54" rx="5" fill="url(#boxA)"/>
+    <rect x="269" y="268" width="30" height="4" rx="2" fill="#FFF" fill-opacity="0.35"/>
+    <rect x="324" y="216" width="12" height="12" rx="3" fill="#DDF2F5" fill-opacity="0.8"/>
+    <rect x="316" y="226" width="28" height="82" rx="10" fill="url(#bottleA)"/>
+    <rect x="322" y="248" width="16" height="30" rx="4" fill="#F4F1EA" fill-opacity="0.16"/>
+    <rect x="354" y="256" width="26" height="52" rx="6" fill="url(#canA)"/>
+    <rect x="357" y="262" width="20" height="3" rx="1.5" fill="#FFF" fill-opacity="0.32"/>
+    <rect x="390" y="254" width="44" height="54" rx="5" fill="url(#boxA)"/>
+    <rect x="397" y="268" width="30" height="4" rx="2" fill="#FFF" fill-opacity="0.35"/>
+    <rect x="444" y="256" width="26" height="52" rx="6" fill="url(#canA)"/>
+    <rect x="447" y="262" width="20" height="3" rx="1.5" fill="#FFF" fill-opacity="0.32"/>
+    <rect x="500" y="216" width="12" height="12" rx="3" fill="#DDF2F5" fill-opacity="0.8"/>
+    <rect x="492" y="226" width="28" height="82" rx="10" fill="url(#bottleB)"/>
+    <rect x="498" y="248" width="16" height="30" rx="4" fill="#F4F1EA" fill-opacity="0.16"/>
+    <rect x="534" y="254" width="24" height="54" rx="5" fill="url(#boxA)"/>
+  </g>
+
+  <!-- Row 3 -->
+  <g>
+    <rect x="68" y="398" width="500" height="4" rx="2" fill="#F4F1EA" fill-opacity="0.1"/>
+    <rect x="90" y="346" width="26" height="52" rx="6" fill="url(#canA)"/>
+    <rect x="130" y="344" width="44" height="54" rx="5" fill="url(#boxA)"/>
+    <rect x="188" y="348" width="28" height="50" rx="10" fill="url(#bottleA)"/>
+    <rect x="226" y="346" width="26" height="52" rx="6" fill="url(#canA)"/>
+    <rect x="270" y="348" width="28" height="50" rx="10" fill="url(#bottleB)"/>
+    <rect x="310" y="344" width="44" height="54" rx="5" fill="url(#boxA)"/>
+    <rect x="368" y="348" width="28" height="50" rx="10" fill="url(#bottleA)"/>
+    <rect x="410" y="346" width="26" height="52" rx="6" fill="url(#canA)"/>
+    <rect x="452" y="348" width="28" height="50" rx="10" fill="url(#bottleB)"/>
+    <rect x="496" y="344" width="44" height="54" rx="5" fill="url(#boxA)"/>
+    <rect x="552" y="344" width="22" height="54" rx="5" fill="none" stroke="#F4F1EA" stroke-opacity="0.14" stroke-dasharray="4 5"/>
+  </g>
+
+  <!-- Scan beam -->
+  <g class="scan">
+    <rect x="0" y="86" width="90" height="276" fill="url(#scanBeam)"/>
+    <rect x="88" y="86" width="2" height="276" fill="#7AD9E8" filter="url(#sglowF)"/>
+  </g>
+
+  <!-- Detection boxes -->
+  <g>
+    <g class="hit">
+      <rect x="146" y="92" width="44" height="124" rx="6" fill="none" stroke="#FF8A61" stroke-width="1.8"/>
+      <path d="M146 104v-12h12M178 92h12v12M190 204v12h-12M158 216h-12v-12" fill="none" stroke="#FF8A61" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="146" y="70" width="130" height="20" rx="4" fill="#FF6B3D"/>
+      <text class="mono" x="153" y="84" fill="#1A0A04" font-size="9.5" letter-spacing="0.8">SKU 042 · 0.98</text>
+    </g>
+    <g class="hit-d2">
+      <rect x="486" y="210" width="44" height="104" rx="6" fill="none" stroke="#FF8A61" stroke-width="1.8"/>
+      <path d="M486 222v-12h12M518 210h12v12M530 302v12h-12M498 314h-12v-12" fill="none" stroke="#FF8A61" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="486" y="188" width="86" height="20" rx="4" fill="#FF6B3D"/>
+      <text class="mono" x="493" y="202" fill="#1A0A04" font-size="9.5" letter-spacing="0.8">MISPLACED</text>
+    </g>
+    <g class="hit-d3">
+      <rect x="484" y="342" width="48" height="58" rx="6" fill="none" stroke="#FF8A61" stroke-width="1.8"/>
+      <path d="M484 354v-12h12M520 342h12v12M532 388v12h-12M496 400h-12v-12" fill="none" stroke="#FF8A61" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="472" y="320" width="74" height="20" rx="4" fill="#FF6B3D"/>
+      <text class="mono" x="479" y="334" fill="#1A0A04" font-size="9.5" letter-spacing="0.8">LOW STOCK</text>
+    </g>
+  </g>
+
+  <!-- HUD panel -->
+  <g transform="translate(626 72)">
+    <rect width="222" height="304" rx="16" fill="#10151D" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <text class="mono" x="18" y="30" fill="#F4F1EA" fill-opacity="0.46" font-size="10.5" letter-spacing="1.6">VISION STACK</text>
+
+    <g transform="translate(18 50)">
+      <text class="mono" x="0" y="12" fill="#FFB59B" font-size="11">CLASSIFY</text>
+      <text class="mono" x="186" y="12" text-anchor="end" fill="#F4F1EA" fill-opacity="0.7" font-size="10.5">0.98</text>
+      <rect x="0" y="22" width="186" height="6" rx="3" fill="#F4F1EA" fill-opacity="0.08"/>
+      <rect class="bar" x="0" y="22" width="182" height="6" rx="3" fill="#7AD9E8"/>
+
+      <text class="mono" x="0" y="62" fill="#FFB59B" font-size="11">DETECT</text>
+      <text class="mono" x="186" y="62" text-anchor="end" fill="#F4F1EA" fill-opacity="0.7" font-size="10.5">0.97</text>
+      <rect x="0" y="72" width="186" height="6" rx="3" fill="#F4F1EA" fill-opacity="0.08"/>
+      <rect class="bar bar-d2" x="0" y="72" width="180" height="6" rx="3" fill="#FF8A61"/>
+
+      <text class="mono" x="0" y="112" fill="#FFB59B" font-size="11">RETRIEVE</text>
+      <text class="mono" x="186" y="112" text-anchor="end" fill="#F4F1EA" fill-opacity="0.7" font-size="10.5">0.94</text>
+      <rect x="0" y="122" width="186" height="6" rx="3" fill="#F4F1EA" fill-opacity="0.08"/>
+      <rect class="bar bar-d3" x="0" y="122" width="175" height="6" rx="3" fill="#B9E08B"/>
+    </g>
+
+    <path d="M18 228h186" stroke="#F4F1EA" stroke-opacity="0.1"/>
+    <g transform="translate(18 244)">
+      <circle class="dot" cx="5" cy="5" r="3" fill="#FF6B3D"/>
+      <text class="mono" x="16" y="9" fill="#F4F1EA" fill-opacity="0.62" font-size="9.5">COLLECT → QC → FEEDBACK</text>
+      <text class="mono" x="0" y="34" fill="#F4F1EA" fill-opacity="0.38" font-size="9">ONE PRODUCTION STACK</text>
+    </g>
+  </g>
+
+  <text class="mono" x="32" y="402" fill="#F4F1EA" fill-opacity="0.38" font-size="10.5" letter-spacing="1.8">PRODUCT-SHELF MAP · SKU · FACINGS · MATCH</text>
+</svg>

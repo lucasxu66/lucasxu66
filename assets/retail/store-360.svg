@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" role="img" aria-labelledby="storeTitle storeDesc">
+  <title id="storeTitle">360-degree vision across a convenience store</title>
+  <desc id="storeDesc">A top-down store floorplan showing shelf, cooler and checkout zones connected to a central 360-degree vision hub that feeds digitization, decision and execution.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A24"/>
+      <stop offset="0.55" stop-color="#0B0F16"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <radialGradient id="glowOrange" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FF6B3D" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#FF6B3D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shelfFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#24303F"/>
+      <stop offset="1" stop-color="#18212D"/>
+    </linearGradient>
+    <linearGradient id="counterFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A1B16"/>
+      <stop offset="1" stop-color="#1B1210"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#F4F1EA" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#FF8A61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#7AD9E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1.6px; }
+      .sans { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
+      .flow { stroke-dasharray: 7 9; animation: dash 2.4s linear infinite; }
+      .flow-slow { stroke-dasharray: 5 11; animation: dash 3.6s linear infinite; }
+      .pulse { animation: pulse 2.6s ease-in-out infinite; }
+      .pulse-delay { animation: pulse 2.6s ease-in-out 0.9s infinite; }
+      .pulse-delay-2 { animation: pulse 2.6s ease-in-out 1.7s infinite; }
+      .ping { transform-box: fill-box; transform-origin: center; animation: ping 3s ease-out infinite; }
+      .ping-delay { transform-box: fill-box; transform-origin: center; animation: ping 3s ease-out 1.5s infinite; }
+      .live-dot { animation: blink 1.8s ease-in-out infinite; }
+      @keyframes dash { to { stroke-dashoffset: -32; } }
+      @keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @keyframes ping { 0% { transform: scale(0.55); opacity: 0.55; } 100% { transform: scale(1.35); opacity: 0; } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .flow-slow, .pulse, .pulse-delay, .pulse-delay-2, .ping, .ping-delay, .live-dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" fill="url(#bg)"/>
+  <rect width="1100" height="720" fill="url(#grid)"/>
+  <circle cx="520" cy="370" r="360" fill="url(#glowCyan)"/>
+  <circle cx="900" cy="120" r="280" fill="url(#glowOrange)"/>
+
+  <!-- Top HUD -->
+  <g>
+    <circle class="live-dot" cx="74" cy="58" r="6" fill="#FF6B3D"/>
+    <circle cx="74" cy="58" r="12" fill="none" stroke="#FF6B3D" stroke-opacity="0.25" stroke-width="1.5"/>
+    <text class="mono" x="98" y="64" fill="#F4F1EA" fill-opacity="0.72" font-size="17">STORE 042 · LIVE DIGITAL STATE</text>
+    <g transform="translate(858 34)">
+      <rect width="196" height="46" rx="23" fill="#F4F1EA" fill-opacity="0.06" stroke="#F4F1EA" stroke-opacity="0.16"/>
+      <text class="mono" x="98" y="29" text-anchor="middle" fill="#FFB59B" font-size="15" letter-spacing="2.2">360° VISION</text>
+    </g>
+  </g>
+
+  <!-- Store shell -->
+  <g>
+    <rect x="70" y="118" width="960" height="534" rx="28" fill="#F4F1EA" fill-opacity="0.018" stroke="#F4F1EA" stroke-opacity="0.26" stroke-width="2"/>
+    <!-- entrance gap -->
+    <rect x="470" y="645" width="140" height="16" fill="#0B0F16"/>
+    <path d="M470 642v18M610 642v18" stroke="#FF8A61" stroke-width="3" stroke-linecap="round"/>
+    <path d="M500 640a48 48 0 0 1 92 0" fill="none" stroke="#FF8A61" stroke-opacity="0.4" stroke-width="1.6" stroke-dasharray="5 6"/>
+    <text class="mono" x="540" y="622" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.48" font-size="15">ENTRANCE</text>
+  </g>
+
+  <!-- Back wall cold cabinets -->
+  <g>
+    <rect x="112" y="144" width="410" height="52" rx="10" fill="#17313A" stroke="#7AD9E8" stroke-opacity="0.34"/>
+    <g stroke="#7AD9E8" stroke-opacity="0.28" stroke-width="1.4">
+      <path d="M194 144v52M276 144v52M358 144v52M440 144v52"/>
+    </g>
+    <text class="mono" x="128" y="176" fill="#9FE4EE" font-size="15">COLD ZONES</text>
+    <g transform="translate(536 146)">
+      <rect width="176" height="44" rx="22" fill="#7AD9E8" fill-opacity="0.1" stroke="#7AD9E8" stroke-opacity="0.35"/>
+      <circle cx="22" cy="22" r="4" fill="#7AD9E8"/>
+      <text class="mono" x="38" y="27" fill="#BFEFF6" font-size="13">ALL UNITS NORMAL</text>
+    </g>
+  </g>
+
+  <!-- Checkout counter -->
+  <g>
+    <rect x="704" y="470" width="268" height="106" rx="16" fill="url(#counterFill)" stroke="#FF8A61" stroke-opacity="0.3"/>
+    <rect x="726" y="492" width="92" height="62" rx="9" fill="#FF6B3D" fill-opacity="0.14" stroke="#FF8A61" stroke-opacity="0.42"/>
+    <rect x="846" y="492" width="102" height="26" rx="7" fill="#F4F1EA" fill-opacity="0.07" stroke="#F4F1EA" stroke-opacity="0.2"/>
+    <rect x="846" y="528" width="102" height="26" rx="7" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.13"/>
+    <text class="mono" x="772" y="528" text-anchor="middle" fill="#FFB59B" font-size="14">CHECKOUT</text>
+  </g>
+
+  <!-- Shelf gondolas -->
+  <g>
+    <!-- aisle 01 -->
+    <rect x="124" y="246" width="180" height="310" rx="14" fill="url(#shelfFill)" stroke="#F4F1EA" stroke-opacity="0.22"/>
+    <rect x="142" y="266" width="144" height="44" rx="6" fill="#F4F1EA" fill-opacity="0.07"/>
+    <rect x="142" y="322" width="144" height="44" rx="6" fill="#F4F1EA" fill-opacity="0.07"/>
+    <rect x="142" y="378" width="144" height="44" rx="6" fill="#F4F1EA" fill-opacity="0.07"/>
+    <rect x="142" y="434" width="144" height="44" rx="6" fill="#F4F1EA" fill-opacity="0.07"/>
+    <rect x="142" y="490" width="144" height="44" rx="6" fill="#F4F1EA" fill-opacity="0.07"/>
+    <text class="mono" x="214" y="592" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.48" font-size="15">AISLE 01</text>
+
+    <!-- aisle 02 (active) -->
+    <rect x="356" y="246" width="180" height="310" rx="14" fill="url(#shelfFill)" stroke="#FF8A61" stroke-opacity="0.75" stroke-width="2"/>
+    <g fill="#FF6B3D" fill-opacity="0.18" stroke="#FF8A61" stroke-opacity="0.45">
+      <rect x="374" y="266" width="144" height="44" rx="6"/>
+      <rect x="374" y="322" width="144" height="44" rx="6"/>
+      <rect x="374" y="378" width="144" height="44" rx="6"/>
+      <rect x="374" y="434" width="144" height="44" rx="6"/>
+      <rect x="374" y="490" width="144" height="44" rx="6"/>
+    </g>
+    <text class="mono" x="446" y="592" text-anchor="middle" fill="#FFB59B" font-size="15">AISLE 02</text>
+
+    <!-- aisle 03 -->
+    <rect x="588" y="246" width="180" height="190" rx="14" fill="url(#shelfFill)" stroke="#F4F1EA" stroke-opacity="0.22"/>
+    <rect x="606" y="266" width="144" height="44" rx="6" fill="#F4F1EA" fill-opacity="0.07"/>
+    <rect x="606" y="322" width="144" height="44" rx="6" fill="#F4F1EA" fill-opacity="0.07"/>
+    <rect x="606" y="378" width="144" height="40" rx="6" fill="#F4F1EA" fill-opacity="0.07"/>
+    <text class="mono" x="678" y="464" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.48" font-size="15">AISLE 03</text>
+  </g>
+
+  <!-- Vision cones from ceiling sensors -->
+  <g opacity="0.85">
+    <path d="M124 246 264 140 344 246Z" fill="#7AD9E8" fill-opacity="0.07"/>
+    <path d="M356 246 506 140 536 246Z" fill="#FF6B3D" fill-opacity="0.08"/>
+    <path d="M588 436 748 436 768 560 588 560Z" fill="#7AD9E8" fill-opacity="0.06"/>
+  </g>
+
+  <!-- Detection brackets on aisle 02 -->
+  <g stroke="#FF8A61" stroke-width="2.4" fill="none" stroke-linecap="round">
+    <path d="M362 252h26M362 252v26"/>
+    <path d="M530 252h-26M530 252v26"/>
+    <path d="M362 550h26M362 550v-26"/>
+    <path d="M530 550h-26M530 550v-26"/>
+  </g>
+
+  <!-- 360 hub -->
+  <g>
+    <circle cx="862" cy="262" r="118" fill="none" stroke="#F4F1EA" stroke-opacity="0.08"/>
+    <circle cx="862" cy="262" r="86" fill="none" stroke="#F4F1EA" stroke-opacity="0.14" stroke-dasharray="4 8"/>
+    <circle cx="862" cy="262" r="50" fill="#0E131B" stroke="#7AD9E8" stroke-opacity="0.45" stroke-width="2"/>
+    <circle class="ping" cx="862" cy="262" r="50" fill="none" stroke="#7AD9E8" stroke-opacity="0.35"/>
+    <circle class="ping-delay" cx="862" cy="262" r="50" fill="none" stroke="#FF8A61" stroke-opacity="0.3"/>
+    <circle cx="862" cy="262" r="8" fill="#FF6B3D" filter="url(#softGlow)"/>
+    <text class="mono" x="862" y="334" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.68" font-size="11.5">VISION HUB</text>
+
+    <g>
+      <path d="M862 262 754 176 A128 128 0 0 1 946 156 Z" fill="url(#sweep)" opacity="0.85">
+        <animateTransform attributeName="transform" type="rotate" from="0 862 262" to="360 862 262" dur="8s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+
+  <!-- Data flow paths -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path class="flow" d="M536 360C630 380 720 350 786 304" stroke="#7AD9E8" stroke-opacity="0.7" marker-end="url(#arrowCyan)"/>
+    <path class="flow-slow" d="M862 374C862 414 846 442 828 466" stroke="#FF8A61" stroke-opacity="0.6" marker-end="url(#arrowOrange)"/>
+    <path class="flow" d="M700 440C760 420 800 394 832 366" stroke="#7AD9E8" stroke-opacity="0.5" marker-end="url(#arrowCyan)"/>
+  </g>
+  <g>
+    <circle r="5" fill="#7AD9E8" filter="url(#softGlow)">
+      <animateMotion dur="4.2s" repeatCount="indefinite" path="M536 360C630 380 720 350 786 304"/>
+    </circle>
+    <circle r="4.5" fill="#FF8A61" filter="url(#softGlow)">
+      <animateMotion dur="4.6s" repeatCount="indefinite" path="M862 374C862 414 846 442 828 466"/>
+    </circle>
+    <circle r="4" fill="#7AD9E8" filter="url(#softGlow)">
+      <animateMotion dur="5s" repeatCount="indefinite" path="M700 440C760 420 800 394 832 366"/>
+    </circle>
+  </g>
+
+  <!-- Callout pills -->
+  <g class="pulse">
+    <g transform="translate(90 198)">
+      <rect width="196" height="38" rx="19" fill="#0B0F16" stroke="#7AD9E8" stroke-opacity="0.34"/>
+      <circle cx="20" cy="19" r="4" fill="#7AD9E8"/>
+      <text class="mono" x="34" y="24" fill="#BFEFF6" font-size="12.5">ALL ZONES COVERED</text>
+    </g>
+  </g>
+  <g class="pulse-delay">
+    <g transform="translate(340 198)">
+      <rect width="212" height="38" rx="19" fill="#1B100B" stroke="#FF8A61" stroke-opacity="0.48"/>
+      <circle cx="20" cy="19" r="4" fill="#FF8A61"/>
+      <text class="mono" x="34" y="24" fill="#FFC4AF" font-size="12.5">AISLE 02 · FACING CHECK</text>
+    </g>
+  </g>
+  <g class="pulse-delay-2">
+    <g transform="translate(764 398)">
+      <rect width="184" height="38" rx="19" fill="#0B0F16" stroke="#F4F1EA" stroke-opacity="0.18"/>
+      <circle cx="20" cy="19" r="4" fill="#B9E08B"/>
+      <text class="mono" x="34" y="24" fill="#D8EFC4" font-size="12.5">DECISION · READY</text>
+    </g>
+  </g>
+
+  <!-- Bottom flow strip -->
+  <g transform="translate(70 664)">
+    <text class="mono" x="0" y="6" fill="#F4F1EA" fill-opacity="0.42" font-size="13" letter-spacing="1.8">FROM DIGITIZATION TO EXECUTION</text>
+    <g transform="translate(420 0)">
+      <text class="mono" x="0" y="6" fill="#F4F1EA" fill-opacity="0.78" font-size="13">DIGITIZE</text>
+      <path d="M86 -1h22m0 0-6-5m6 5-6 5" fill="none" stroke="#FF8A61" stroke-width="1.5" stroke-linecap="round"/>
+      <text class="mono" x="120" y="6" fill="#F4F1EA" fill-opacity="0.78" font-size="13">DECIDE</text>
+      <path d="M196 -1h22m0 0-6-5m6 5-6 5" fill="none" stroke="#FF8A61" stroke-width="1.5" stroke-linecap="round"/>
+      <text class="mono" x="230" y="6" fill="#FFB59B" font-size="13">EXECUTE</text>
+    </g>
+  </g>
+</svg>

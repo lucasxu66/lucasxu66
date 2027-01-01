@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 380" role="img" aria-labelledby="loopTitle loopDesc">
+  <title id="loopTitle">Collect, QC and feedback data loop</title>
+  <desc id="loopDesc">A data flywheel where production inputs are collected, quality controlled and fed back into training, lifting effective data collection from 35% to 87% and saving 275 manual reviews per day.</desc>
+  <defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A24"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <radialGradient id="lglow" cx="50%" cy="20%" r="70%">
+      <stop offset="0" stop-color="#FF6B3D" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FF6B3D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lglow2" cx="50%" cy="100%" r="60%">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="loopArrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#FF8A61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="loopArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#7AD9E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <pattern id="lgrid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#F4F1EA" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <filter id="lglowF" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1.4px; }
+      .sans { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
+      .dash { stroke-dasharray: 8 10; animation: dashMove 2.2s linear infinite; }
+      .dash-slow { stroke-dasharray: 7 11; animation: dashMove 3.2s linear infinite; }
+      .pulse { animation: softPulse 2.6s ease-in-out infinite; }
+      .pulse-d2 { animation: softPulse 2.6s ease-in-out 0.8s infinite; }
+      .pulse-d3 { animation: softPulse 2.6s ease-in-out 1.6s infinite; }
+      .dot { animation: blink 1.8s ease-in-out infinite; }
+      @keyframes dashMove { to { stroke-dashoffset: -36; } }
+      @keyframes softPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .dash, .dash-slow, .pulse, .pulse-d2, .pulse-d3, .dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="850" height="380" fill="url(#lbg)"/>
+  <rect width="850" height="380" fill="url(#lgrid)"/>
+  <circle cx="425" cy="60" r="280" fill="url(#lglow)"/>
+  <circle cx="425" cy="380" r="250" fill="url(#lglow2)"/>
+
+  <!-- Header -->
+  <g>
+    <circle class="dot" cx="46" cy="34" r="5" fill="#FF6B3D"/>
+    <text class="mono" x="62" y="39" fill="#F4F1EA" fill-opacity="0.68" font-size="13">DATA FEEDBACK LOOP</text>
+    <text class="mono" x="804" y="39" text-anchor="end" fill="#F4F1EA" fill-opacity="0.36" font-size="10.5">EXECUTION CHECK → TRAINING</text>
+  </g>
+
+  <!-- Cards -->
+  <g>
+    <g class="pulse">
+      <rect x="42" y="58" width="216" height="112" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#F4F1EA" stroke-opacity="0.14"/>
+    </g>
+    <rect x="60" y="76" width="34" height="34" rx="10" fill="#FF6B3D" fill-opacity="0.14" stroke="#FF8A61" stroke-opacity="0.4"/>
+    <path d="M69 96h16m0 0-6-6m6 6-6 6" fill="none" stroke="#FFB59B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="mono" x="108" y="88" fill="#FFB59B" font-size="10.5">STEP 01</text>
+    <text class="sans" x="108" y="107" font-size="17" font-weight="700" fill="#F4F1EA">Collect</text>
+    <text class="sans" x="60" y="136" font-size="11.5" fill="#F4F1EA" fill-opacity="0.55">Route shelf-state and planogram</text>
+    <text class="sans" x="60" y="153" font-size="11.5" fill="#F4F1EA" fill-opacity="0.55">mismatches into training data.</text>
+
+    <g class="pulse-d2">
+      <rect x="317" y="58" width="216" height="112" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#F4F1EA" stroke-opacity="0.14"/>
+    </g>
+    <rect x="335" y="76" width="34" height="34" rx="10" fill="#7AD9E8" fill-opacity="0.14" stroke="#7AD9E8" stroke-opacity="0.4"/>
+    <path d="m345 93 5 5 9-11" fill="none" stroke="#B8EFF7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="mono" x="383" y="88" fill="#FFB59B" font-size="10.5">STEP 02</text>
+    <text class="sans" x="383" y="107" font-size="17" font-weight="700" fill="#F4F1EA">QC</text>
+    <text class="sans" x="335" y="136" font-size="11.5" fill="#F4F1EA" fill-opacity="0.55">Filter and review samples so</text>
+    <text class="sans" x="335" y="153" font-size="11.5" fill="#F4F1EA" fill-opacity="0.55">only effective data enters.</text>
+
+    <g class="pulse-d3">
+      <rect x="592" y="58" width="216" height="112" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#F4F1EA" stroke-opacity="0.14"/>
+    </g>
+    <rect x="610" y="76" width="34" height="34" rx="10" fill="#B9E08B" fill-opacity="0.14" stroke="#B9E08B" stroke-opacity="0.38"/>
+    <path d="M620 98a8 8 0 0 1 13.5-5.5M634 86v6.5h-6.5M634 94a8 8 0 0 1-13.5 5.5M620 106v-6.5h6.5" fill="none" stroke="#D8EFC4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="mono" x="658" y="88" fill="#FFB59B" font-size="10.5">STEP 03</text>
+    <text class="sans" x="658" y="107" font-size="17" font-weight="700" fill="#F4F1EA">Feedback</text>
+    <text class="sans" x="610" y="136" font-size="11.5" fill="#F4F1EA" fill-opacity="0.55">Feed corrections into the next</text>
+    <text class="sans" x="610" y="153" font-size="11.5" fill="#F4F1EA" fill-opacity="0.55">perception &amp; decision cycle.</text>
+  </g>
+
+  <!-- Forward arrows -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path class="dash" d="M266 114h36" stroke="#FF8A61" stroke-opacity="0.85" marker-end="url(#loopArrowOrange)"/>
+    <path class="dash" d="M542 114h36" stroke="#FF8A61" stroke-opacity="0.85" marker-end="url(#loopArrowOrange)"/>
+    <circle r="4" fill="#FF8A61" filter="url(#lglowF)">
+      <animateMotion dur="2.2s" repeatCount="indefinite" path="M266 114h36"/>
+    </circle>
+    <circle r="4" fill="#FF8A61" filter="url(#lglowF)">
+      <animateMotion dur="2.2s" begin="0.9s" repeatCount="indefinite" path="M542 114h36"/>
+    </circle>
+  </g>
+
+  <!-- Loop back -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path class="dash-slow" d="M700 170C700 224 632 244 536 244H302C206 244 154 222 154 170" stroke="#7AD9E8" stroke-opacity="0.68" marker-end="url(#loopArrowCyan)"/>
+    <circle r="4.5" fill="#7AD9E8" filter="url(#lglowF)">
+      <animateMotion dur="4.4s" repeatCount="indefinite" path="M700 170C700 224 632 244 536 244H302C206 244 154 222 154 170"/>
+    </circle>
+    <text class="mono" x="425" y="266" text-anchor="middle" fill="#9FE4EE" fill-opacity="0.72" font-size="10.5" letter-spacing="1.6">FEEDBACK INTO THE NEXT TRAINING CYCLE</text>
+  </g>
+
+  <!-- Metrics strip -->
+  <g transform="translate(42 300)">
+    <rect width="766" height="58" rx="14" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.1"/>
+    <text class="mono" x="22" y="23" fill="#F4F1EA" fill-opacity="0.42" font-size="9.5">EFFECTIVE DATA COLLECTION</text>
+    <text class="sans" x="22" y="46" font-size="18" font-weight="700" fill="#F4F1EA">35% <tspan fill="#FF8A61">→</tspan> 87%</text>
+    <path d="M382 14v30" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <text class="mono" x="408" y="23" fill="#F4F1EA" fill-opacity="0.42" font-size="9.5">MANUAL REVIEWS SAVED</text>
+    <text class="sans" x="408" y="46" font-size="18" font-weight="700" fill="#F4F1EA">275<tspan fill="#FF8A61" font-size="12.5"> / day</tspan></text>
+    <path d="M620 14v30" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <text class="mono" x="646" y="23" fill="#F4F1EA" fill-opacity="0.42" font-size="9.5">PLATFORM</text>
+    <text class="sans" x="646" y="46" font-size="18" font-weight="700" fill="#F4F1EA">0→1</text>
+  </g>
+</svg>

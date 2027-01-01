@@ -16,6 +16,7 @@ An English personal homepage for **Lucas** — Senior R&D Engineer at Baidu work
 ├── 404.html            # Custom GitHub Pages 404 page
 ├── styles.css          # Design system, layout, responsive rules, animations
 ├── retail-case.css     # Case study page styles (AI for Retail Intelligence)
+├── retail-case.js      # Case study reveal, counters, tilt, parallax, hero canvas
 ├── script.js           # Scrollspy, mobile menu, reveal animations, hero canvas, copy email
 ├── robots.txt          # Search engine directives + sitemap URL
 ├── sitemap.xml         # Sitemap for https://lucasxu66.github.io/
@@ -27,8 +28,14 @@ An English personal homepage for **Lucas** — Senior R&D Engineer at Baidu work
     │   ├── alibaba.svg
     │   ├── bianlifeng.png
     │   └── didi.png
-    ├── slides/         # Talk slide decks
-    │   └── SLIDES_Vision_Language_Action_Model_for_End2End_Autonomous_Driving.pdf
+    ├── retail/         # Animated SVG illustrations for the retail case study
+    │   ├── store-360.svg
+    │   ├── shelf-vision.svg
+    │   ├── decision-engine.svg
+    │   └── data-loop.svg
+    ├── slides/         # Talk slide decks and reference decks
+    │   ├── SLIDES_Vision_Language_Action_Model_for_End2End_Autonomous_Driving.pdf
+    │   └── From Digitization, Decision to Execution The Role of 360 Vision in Brick and Mortar Convenience Retail Operation.pdf
     ├── wechat.jpg      # WeChat QR code shown in the Contact modal
     ├── favicon.svg     # Site icon
     └── og-cover.png    # 1200×630 social sharing cover

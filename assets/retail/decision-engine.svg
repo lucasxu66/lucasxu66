@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="decisionTitle decisionDesc">
+  <title id="decisionTitle">Assortment and shelf-space decision engine</title>
+  <desc id="decisionDesc">An exogenous demand model combines base demand, out-of-assortment substitution, out-of-stock substitution and shelf facing effects. A joint optimization maximizes GMV under facing and shelf-width constraints to produce a customized planogram per store, validated by a 5 to 10 percent GMV increase in in-store A/B tests.</desc>
+  <defs>
+    <linearGradient id="dbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A24"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <radialGradient id="dglow" cx="50%" cy="30%" r="65%">
+      <stop offset="0" stop-color="#FF6B3D" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FF6B3D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dglow2" cx="80%" cy="90%" r="50%">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dgrid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#F4F1EA" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="dArrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#FF8A61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="dArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#7AD9E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="dglowF" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1.4px; }
+      .sans { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
+      .dash { stroke-dasharray: 8 10; animation: dashMove 2.2s linear infinite; }
+      .dash-slow { stroke-dasharray: 6 10; animation: dashMove 3.2s linear infinite; }
+      .pulse { animation: softPulse 2.8s ease-in-out infinite; }
+      .pulse-d2 { animation: softPulse 2.8s ease-in-out 0.9s infinite; }
+      .dot { animation: blink 1.8s ease-in-out infinite; }
+      .bar { transform-box: fill-box; transform-origin: left center; animation: barGrow 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite alternate; }
+      .bar-d2 { animation-delay: 0.3s; }
+      .bar-d3 { animation-delay: 0.6s; }
+      @keyframes dashMove { to { stroke-dashoffset: -36; } }
+      @keyframes softPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @keyframes barGrow { from { transform: scaleX(0.62); } to { transform: scaleX(1); } }
+      @media (prefers-reduced-motion: reduce) {
+        .dash, .dash-slow, .pulse, .pulse-d2, .dot, .bar, .bar-d2, .bar-d3 { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="420" fill="url(#dbg)"/>
+  <rect width="900" height="420" fill="url(#dgrid)"/>
+  <circle cx="430" cy="120" r="300" fill="url(#dglow)"/>
+  <circle cx="760" cy="390" r="240" fill="url(#dglow2)"/>
+
+  <!-- Header -->
+  <g>
+    <circle class="dot" cx="46" cy="34" r="5" fill="#FF6B3D"/>
+    <text class="mono" x="62" y="39" fill="#F4F1EA" fill-opacity="0.68" font-size="13">DECISION ENGINE · ASSORTMENT &amp; FACINGS</text>
+    <text class="mono" x="864" y="39" text-anchor="end" fill="#F4F1EA" fill-opacity="0.36" font-size="10.5">PER-STORE PLANNING</text>
+  </g>
+
+  <!-- Demand model card -->
+  <g>
+    <g class="pulse">
+      <rect x="34" y="62" width="388" height="202" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#F4F1EA" stroke-opacity="0.14"/>
+    </g>
+    <text class="mono" x="54" y="88" fill="#FFB59B" font-size="10.5">01 · DEMAND MODEL</text>
+    <text class="sans" x="54" y="110" font-size="15.5" font-weight="700" fill="#F4F1EA">Exogenous demand per SKU</text>
+
+    <text class="mono" x="54" y="140" fill="#F4F1EA" fill-opacity="0.86" font-size="11.5">
+      D<tspan baseline-shift="sub" font-size="8">i</tspan>(k<tspan baseline-shift="sub" font-size="8">i</tspan>)
+      = D<tspan baseline-shift="sub" font-size="8">i</tspan><tspan baseline-shift="super" font-size="8">P</tspan>(k<tspan baseline-shift="sub" font-size="8">i</tspan>)
+      + D<tspan baseline-shift="sub" font-size="8">i</tspan><tspan baseline-shift="super" font-size="8">OA</tspan>
+      + D<tspan baseline-shift="sub" font-size="8">i</tspan><tspan baseline-shift="super" font-size="8">OOS</tspan>
+    </text>
+
+    <circle cx="60" cy="163" r="3.5" fill="#7AD9E8"/>
+    <text class="sans" x="72" y="167" font-size="11.5" fill="#F4F1EA" fill-opacity="0.68">Planogram &amp; space-elasticity demand from facing count k<tspan baseline-shift="sub" font-size="8">i</tspan></text>
+    <circle cx="60" cy="187" r="3.5" fill="#FF8A61"/>
+    <text class="sans" x="72" y="191" font-size="11.5" fill="#F4F1EA" fill-opacity="0.68">Out-of-assortment substitution</text>
+    <circle cx="60" cy="211" r="3.5" fill="#B9E08B"/>
+    <text class="sans" x="72" y="215" font-size="11.5" fill="#F4F1EA" fill-opacity="0.68">Out-of-stock substitution</text>
+    <text class="mono" x="54" y="245" fill="#F4F1EA" fill-opacity="0.4" font-size="9">FITTED FROM HISTORICAL DEMAND &amp; FACINGS · NON-LINEAR LEAST SQUARES</text>
+  </g>
+
+  <!-- Optimisation card -->
+  <g>
+    <g class="pulse-d2">
+      <rect x="478" y="62" width="388" height="202" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#FF8A61" stroke-opacity="0.24"/>
+    </g>
+    <text class="mono" x="498" y="88" fill="#FFB59B" font-size="10.5">02 · JOINT OPTIMIZATION</text>
+    <text class="sans" x="498" y="110" font-size="15.5" font-weight="700" fill="#F4F1EA">Assortment &amp; facings per store</text>
+
+    <rect x="498" y="124" width="348" height="32" rx="8" fill="#FF6B3D" fill-opacity="0.11" stroke="#FF8A61" stroke-opacity="0.3"/>
+    <text class="mono" x="512" y="145" fill="#FFC4AF" font-size="12">max GMV = Σ D<tspan baseline-shift="sub" font-size="8">i</tspan>(k<tspan baseline-shift="sub" font-size="8">i</tspan>) · p<tspan baseline-shift="sub" font-size="8">i</tspan></text>
+
+    <text class="sans" x="498" y="180" font-size="11.5" fill="#F4F1EA" fill-opacity="0.68">
+      <tspan class="mono" font-size="10.5" fill="#F4F1EA" fill-opacity="0.84">0 ≤ k<tspan baseline-shift="sub" font-size="7.5">i</tspan> ≤ K<tspan baseline-shift="sub" font-size="7.5">i</tspan></tspan>
+      <tspan dx="18">facing cap per SKU</tspan>
+    </text>
+    <text class="sans" x="498" y="202" font-size="11.5" fill="#F4F1EA" fill-opacity="0.68">
+      <tspan class="mono" font-size="10.5" fill="#F4F1EA" fill-opacity="0.84">Σ w<tspan baseline-shift="sub" font-size="7.5">i</tspan> · k<tspan baseline-shift="sub" font-size="7.5">i</tspan> ≤ W<tspan baseline-shift="sub" font-size="7.5">total</tspan></tspan>
+      <tspan dx="18">total shelf width</tspan>
+    </text>
+    <text class="sans" x="498" y="225" font-size="11.5" fill="#F4F1EA" fill-opacity="0.55">
+      k<tspan baseline-shift="sub" font-size="8">i</tspan> = 0 → SKU i is not selected; otherwise k<tspan baseline-shift="sub" font-size="8">i</tspan> is its facing count.
+    </text>
+    <text class="mono" x="498" y="248" fill="#F4F1EA" fill-opacity="0.4" font-size="9">THOUSANDS OF STORES · EACH WITH A UNIQUE PLANOGRAM</text>
+  </g>
+
+  <!-- Flow arrows -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path class="dash" d="M426 164h44" stroke="#FF8A61" stroke-opacity="0.85" marker-end="url(#dArrowOrange)"/>
+    <circle r="4" fill="#FF8A61" filter="url(#dglowF)">
+      <animateMotion dur="1.8s" repeatCount="indefinite" path="M426 164h44"/>
+    </circle>
+    <path class="dash-slow" d="M672 264C672 272 654 278 624 282" stroke="#7AD9E8" stroke-opacity="0.7" marker-end="url(#dArrowCyan)"/>
+    <circle r="4" fill="#7AD9E8" filter="url(#dglowF)">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M672 264C672 272 654 278 624 282"/>
+    </circle>
+  </g>
+
+  <!-- Bottom: per-store planogram -->
+  <g>
+    <rect x="34" y="286" width="508" height="104" rx="16" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.11"/>
+    <text class="mono" x="54" y="310" fill="#FFB59B" font-size="10">03 · CUSTOMIZED PLANOGRAM</text>
+    <text class="sans" x="54" y="330" font-size="12.5" font-weight="600" fill="#F4F1EA" fill-opacity="0.9">SKU selection + facings → a shelf layout for this store</text>
+
+    <!-- tiny shelf map -->
+    <g transform="translate(54 344)">
+      <rect x="0" y="0" width="468" height="34" rx="8" fill="#080B10" stroke="#F4F1EA" stroke-opacity="0.12"/>
+      <rect class="bar" x="10" y="8" width="62" height="18" rx="4" fill="#FF8A61" fill-opacity="0.78"/>
+      <rect class="bar bar-d2" x="78" y="8" width="42" height="18" rx="4" fill="#7AD9E8" fill-opacity="0.7"/>
+      <rect class="bar bar-d3" x="126" y="8" width="82" height="18" rx="4" fill="#B9E08B" fill-opacity="0.65"/>
+      <rect class="bar bar-d2" x="214" y="8" width="48" height="18" rx="4" fill="#FF8A61" fill-opacity="0.55"/>
+      <rect class="bar bar-d3" x="268" y="8" width="70" height="18" rx="4" fill="#7AD9E8" fill-opacity="0.55"/>
+      <rect class="bar" x="344" y="8" width="56" height="18" rx="4" fill="#F4F1EA" fill-opacity="0.35"/>
+      <rect class="bar bar-d2" x="406" y="8" width="50" height="18" rx="4" fill="#FF8A61" fill-opacity="0.66"/>
+    </g>
+  </g>
+
+  <!-- Bottom right: outcome -->
+  <g class="pulse">
+    <rect x="560" y="286" width="306" height="104" rx="16" fill="#FF6B3D" fill-opacity="0.09" stroke="#FF8A61" stroke-opacity="0.34"/>
+    <text class="mono" x="580" y="310" fill="#FFB59B" font-size="10">VALIDATED IN STORES</text>
+    <text class="sans" x="580" y="346" font-size="27" font-weight="800" fill="#FFB59B">+5–10%</text>
+    <text class="sans" x="580" y="366" font-size="11.5" fill="#F4F1EA" fill-opacity="0.72">GMV increase in in-store A/B tests</text>
+    <text class="mono" x="580" y="381" fill="#F4F1EA" fill-opacity="0.42" font-size="8.5">ON TESTED SKU CATEGORIES</text>
+  </g>
+</svg>
