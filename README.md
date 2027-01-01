@@ -12,8 +12,10 @@ An English personal homepage for **Lucas** — Senior R&D Engineer at Baidu work
 ```text
 .
 ├── index.html          # Main single-page site (all content lives here)
+├── ai-in-new-retail.html # Bianlifeng smart-retail case study page
 ├── 404.html            # Custom GitHub Pages 404 page
 ├── styles.css          # Design system, layout, responsive rules, animations
+├── retail-case.css     # Case study page styles (AI for Retail Intelligence)
 ├── script.js           # Scrollspy, mobile menu, reveal animations, hero canvas, copy email
 ├── robots.txt          # Search engine directives + sitemap URL
 ├── sitemap.xml         # Sitemap for https://lucasxu66.github.io/
