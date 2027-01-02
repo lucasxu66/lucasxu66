@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="topoTitle topoDesc">
+  <title id="topoTitle">Online road topology at a hard intersection</title>
+  <desc id="topoDesc">A map-free intersection reconstructed as a directed lane-level topology graph. Spatial geometry and semantic features are fused by RoadTopoFormer, with CSRA and asymmetric loss resolving travel-direction imbalance; MapTRv2, EHPV2 and StreamMapNet provide road-element and temporal features.</desc>
+  <defs>
+    <linearGradient id="rtbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A24"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <linearGradient id="rtroad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141C26"/>
+      <stop offset="1" stop-color="#0E141C"/>
+    </linearGradient>
+    <linearGradient id="rtcar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF9A74"/>
+      <stop offset="1" stop-color="#E04B1B"/>
+    </linearGradient>
+    <radialGradient id="rtglow" cx="50%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rtglow2" cx="80%" cy="70%" r="55%">
+      <stop offset="0" stop-color="#FF6B3D" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#FF6B3D" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="rtgrid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#F4F1EA" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="rtArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#7AD9E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="rtArrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#FF8A61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="rtglowF" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1.4px; }
+      .sans { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
+      .dash { stroke-dasharray: 7 9; animation: dashMove 2.4s linear infinite; }
+      .dash-slow { stroke-dasharray: 4 8; animation: dashMove 4.6s linear infinite; }
+      .pulse { animation: softPulse 2.8s ease-in-out infinite; }
+      .pulse-d2 { animation: softPulse 2.8s ease-in-out 0.9s infinite; }
+      .pulse-d3 { animation: softPulse 2.8s ease-in-out 1.7s infinite; }
+      .dot { animation: blink 1.8s ease-in-out infinite; }
+      @keyframes dashMove { to { stroke-dashoffset: -32; } }
+      @keyframes softPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .dash, .dash-slow, .pulse, .pulse-d2, .pulse-d3, .dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="420" fill="url(#rtbg)"/>
+  <rect width="900" height="420" fill="url(#rtgrid)"/>
+  <circle cx="250" cy="210" r="280" fill="url(#rtglow)"/>
+  <circle cx="730" cy="280" r="240" fill="url(#rtglow2)"/>
+
+  <!-- Header -->
+  <g>
+    <circle class="dot" cx="40" cy="34" r="5" fill="#FF6B3D"/>
+    <text class="mono" x="56" y="39" fill="#F4F1EA" fill-opacity="0.68" font-size="13">ROAD TOPOLOGY · MAP-FREE INTERSECTION</text>
+    <text class="mono" x="858" y="39" text-anchor="end" fill="#F4F1EA" fill-opacity="0.36" font-size="10.5">ONLINE LANE GRAPH · ROADTOPOFORMER</text>
+  </g>
+
+  <!-- Intersection viewport -->
+  <g>
+    <rect x="34" y="72" width="560" height="276" rx="16" fill="#0A0E15" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <clipPath id="rtclip">
+      <rect x="48" y="86" width="532" height="248" rx="11"/>
+    </clipPath>
+    <g clip-path="url(#rtclip)">
+      <rect x="48" y="86" width="532" height="248" fill="#0A0F16"/>
+      <!-- corner blocks -->
+      <rect x="48" y="86" width="150" height="62" fill="#0C121A" stroke="#F4F1EA" stroke-opacity="0.05"/>
+      <rect x="398" y="86" width="182" height="62" fill="#0C121A" stroke="#F4F1EA" stroke-opacity="0.05"/>
+      <rect x="48" y="266" width="150" height="68" fill="#0C121A" stroke="#F4F1EA" stroke-opacity="0.05"/>
+      <rect x="398" y="266" width="182" height="68" fill="#0C121A" stroke="#F4F1EA" stroke-opacity="0.05"/>
+      <!-- roads -->
+      <rect x="214" y="86" width="168" height="248" fill="url(#rtroad)"/>
+      <rect x="48" y="148" width="532" height="118" fill="url(#rtroad)"/>
+      <!-- curbs -->
+      <g stroke="#F4F1EA" stroke-opacity="0.14" stroke-width="1.4">
+        <path d="M214 86v62M382 86v62M214 266v68M382 266v68"/>
+        <path d="M48 148h166M398 148h182M48 266h166M398 266h182"/>
+      </g>
+      <!-- lane markings -->
+      <g stroke="#F4F1EA" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="12 12">
+        <path d="M298 86v54M298 274v60M48 207h148M416 207h150"/>
+      </g>
+      <!-- stop lines -->
+      <path d="M232 142h48M356 276h-56M206 169v72M406 244v-72" stroke="#F4F1EA" stroke-opacity="0.35" stroke-width="1.8"/>
+      <!-- crosswalks -->
+      <g fill="#F4F1EA" fill-opacity="0.18">
+        <rect x="224" y="132" width="7" height="10" rx="1"/><rect x="237" y="132" width="7" height="10" rx="1"/><rect x="250" y="132" width="7" height="10" rx="1"/><rect x="263" y="132" width="7" height="10" rx="1"/><rect x="276" y="132" width="7" height="10" rx="1"/><rect x="289" y="132" width="7" height="10" rx="1"/><rect x="302" y="132" width="7" height="10" rx="1"/><rect x="315" y="132" width="7" height="10" rx="1"/><rect x="328" y="132" width="7" height="10" rx="1"/><rect x="341" y="132" width="7" height="10" rx="1"/>
+        <rect x="230" y="274" width="7" height="10" rx="1"/><rect x="243" y="274" width="7" height="10" rx="1"/><rect x="256" y="274" width="7" height="10" rx="1"/><rect x="269" y="274" width="7" height="10" rx="1"/><rect x="282" y="274" width="7" height="10" rx="1"/><rect x="295" y="274" width="7" height="10" rx="1"/><rect x="308" y="274" width="7" height="10" rx="1"/><rect x="321" y="274" width="7" height="10" rx="1"/><rect x="334" y="274" width="7" height="10" rx="1"/><rect x="347" y="274" width="7" height="10" rx="1"/>
+      </g>
+
+      <!-- topology graph -->
+      <g fill="none" stroke="#7AD9E8" stroke-linecap="round">
+        <path class="dash-slow" d="M298 92V156Q298 176 318 176H338" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#rtArrowCyan)"/>
+        <path class="dash-slow" d="M112 178H258Q278 178 278 198V206" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#rtArrowCyan)"/>
+        <path class="dash" d="M298 232V266Q298 282 318 282H352Q372 282 372 262V206" stroke-opacity="0.85" stroke-width="2.2" marker-end="url(#rtArrowCyan)"/>
+        <path class="dash" d="M500 232H372Q356 232 356 212V196" stroke-opacity="0.75" stroke-width="2" marker-end="url(#rtArrowCyan)"/>
+        <!-- guide / turn arcs -->
+        <path class="dash-slow" d="M298 228Q298 196 336 196H358Q376 196 376 216V238" stroke="#FF8A61" stroke-opacity="0.65" stroke-width="1.8" marker-end="url(#rtArrowOrange)"/>
+        <path class="dash-slow" d="M270 184Q246 184 246 208V246" stroke="#FF8A61" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#rtArrowOrange)"/>
+      </g>
+      <!-- topology nodes -->
+      <g fill="#7AD9E8" filter="url(#rtglowF)">
+        <circle class="pulse" cx="298" cy="156" r="3.6"/>
+        <circle class="pulse-d2" cx="258" cy="178" r="3.6"/>
+        <circle class="pulse-d3" cx="372" cy="206" r="3.6"/>
+        <circle class="pulse" cx="356" cy="196" r="3.2"/>
+        <circle class="pulse-d2" cx="246" cy="208" r="3.2"/>
+        <circle class="pulse-d3" cx="376" cy="216" r="3.2"/>
+      </g>
+
+      <!-- vehicles -->
+      <g class="pulse">
+        <rect x="122" y="184" width="38" height="22" rx="5" fill="#FF6B3D" fill-opacity="0.18" stroke="#FF8A61" stroke-opacity="0.55"/>
+        <rect x="130" y="189" width="12" height="12" rx="3" fill="#FFB59B" fill-opacity="0.5"/>
+      </g>
+      <g class="pulse-d2">
+        <rect x="286" y="104" width="22" height="34" rx="5" fill="#FF6B3D" fill-opacity="0.14" stroke="#FF8A61" stroke-opacity="0.5"/>
+        <rect x="291" y="111" width="12" height="10" rx="3" fill="#FFB59B" fill-opacity="0.45"/>
+      </g>
+      <!-- ego car -->
+      <g>
+        <circle cx="298" cy="300" r="34" fill="url(#rtglow)"/>
+        <rect x="284" y="284" width="28" height="40" rx="8" fill="url(#rtcar)" stroke="#FFD0BF" stroke-opacity="0.5" filter="url(#rtglowF)"/>
+        <rect x="289" y="292" width="18" height="11" rx="3" fill="#1B0B06" fill-opacity="0.5"/>
+        <circle cx="298" cy="288" r="3" fill="#9FE4EE"/>
+      </g>
+
+      <!-- labels -->
+      <text class="mono" x="64" y="106" fill="#F4F1EA" fill-opacity="0.48" font-size="8.5">ONLINE LANE GRAPH</text>
+      <text class="mono" x="564" y="106" text-anchor="end" fill="#9FE4EE" fill-opacity="0.72" font-size="8.5">DIRECTED TOPOLOGY</text>
+      <text class="mono" x="64" y="326" fill="#F4F1EA" fill-opacity="0.38" font-size="8">GROUND ELEMENTS · GUIDES · DIRECTION</text>
+    </g>
+  </g>
+
+  <!-- Right panel -->
+  <g>
+    <rect x="612" y="72" width="254" height="276" rx="16" fill="#10151D" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <text class="mono" x="630" y="98" fill="#FFB59B" font-size="9.5">ROADTOPOFORMER</text>
+
+    <rect x="630" y="112" width="218" height="42" rx="10" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <text class="mono" x="644" y="129" fill="#7AD9E8" font-size="8">SPATIAL GEOMETRY</text>
+    <text class="sans" x="644" y="144" font-size="10.5" fill="#F4F1EA" fill-opacity="0.68">BEV positions &amp; lane shapes</text>
+
+    <rect x="630" y="162" width="218" height="42" rx="10" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <text class="mono" x="644" y="179" fill="#FFB59B" font-size="8">SEMANTIC FEATURES</text>
+    <text class="sans" x="644" y="194" font-size="10.5" fill="#F4F1EA" fill-opacity="0.68">Lanes, boundaries, markers, guides</text>
+
+    <path d="M739 204v14m0 0-5-5m5 5 5-5" fill="none" stroke="#FF8A61" stroke-width="1.5" stroke-linecap="round"/>
+
+    <rect x="630" y="222" width="218" height="46" rx="10" fill="#FF6B3D" fill-opacity="0.1" stroke="#FF8A61" stroke-opacity="0.34"/>
+    <text class="mono" x="644" y="240" fill="#FFB59B" font-size="8.5">TRANSFORMER FUSION</text>
+    <text class="sans" x="644" y="256" font-size="11" font-weight="600" fill="#F4F1EA">Lane-level topology reasoning</text>
+
+    <g transform="translate(630 280)">
+      <rect width="68" height="22" rx="11" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.14"/>
+      <text class="mono" x="34" y="15" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.64" font-size="8">CSRA</text>
+      <rect x="76" width="142" height="22" rx="11" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.14"/>
+      <text class="mono" x="147" y="15" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.64" font-size="8">ASYMMETRIC LOSS</text>
+    </g>
+    <text class="sans" x="630" y="324" font-size="10" fill="#F4F1EA" fill-opacity="0.48">Resolves travel-direction imbalance</text>
+    <text class="sans" x="630" y="338" font-size="10" fill="#F4F1EA" fill-opacity="0.48">at hard intersections.</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(34 360)">
+    <rect width="832" height="40" rx="12" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.1"/>
+    <text class="mono" x="16" y="25" fill="#F4F1EA" fill-opacity="0.6" font-size="9">STREAMMAPNET + MAPTRV2 + EHPV2 → ROADTOPOFORMER → ONLINE LANE GRAPH</text>
+    <text class="mono" x="816" y="25" text-anchor="end" fill="#FFB59B" font-size="8.5">MAP-FREE URBAN NOA · AD MAX</text>
+  </g>
+</svg>

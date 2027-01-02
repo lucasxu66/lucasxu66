@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI for Autonomous Driving — From Mapless NOA to VLA | Lucas</title>
+    <meta
+      name="description"
+      content="A Li Auto AD Max case study: BEVFusion perception, RoadTopoFormer online topology, E2E + VLM driving, and OneModel release engineering across 16 agile vehicle iterations — on the road to a VLA driver model."
+    />
+    <meta name="author" content="Lucas" />
+    <meta name="theme-color" content="#0B0E14" />
+    <link
+      rel="canonical"
+      href="https://lucasxu66.github.io/ai-for-autonomous-driving.html"
+    />
+
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://lucasxu66.github.io/ai-for-autonomous-driving.html"
+    />
+    <meta
+      property="og:title"
+      content="AI for Autonomous Driving — From Mapless NOA to VLA"
+    />
+    <meta
+      property="og:description"
+      content="How multimodal perception, online road topology, E2E + VLM driving, and OneModel release engineering reached mass production on Li Auto AD Max — and point toward a VLA driver model."
+    />
+    <meta
+      property="og:image"
+      content="https://lucasxu66.github.io/assets/og-cover.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI for Autonomous Driving — From Mapless NOA to VLA"
+    />
+    <meta
+      name="twitter:description"
+      content="A Li Auto AD Max case study on mapless urban NOA, road-topology reasoning, E2E + VLM mass production, and VLA."
+    />
+    <meta
+      name="twitter:image"
+      content="https://lucasxu66.github.io/assets/og-cover.png"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="retail-case.css" />
+    <link rel="stylesheet" href="driving-case.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="case-progress" aria-hidden="true"><i></i></div>
+
+    <header class="case-header">
+      <div class="container case-header__inner">
+        <a
+          class="case-header__brand"
+          href="index.html"
+          aria-label="Lucas — back to homepage"
+        >
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">L</span>
+          <span class="case-header__name">Lucas</span>
+          <span class="case-header__slash" aria-hidden="true">/</span>
+          <span class="mono case-header__label">Case Study</span>
+        </a>
+        <a class="case-header__back" href="index.html#experience">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M13 8H3M7 4 3 8l4 4" />
+          </svg>
+          Back to Experience
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="case-hero">
+        <div class="case-hero__bg" aria-hidden="true">
+          <canvas class="case-hero__canvas" id="drivingHeroCanvas"></canvas>
+          <div class="case-hero__grid"></div>
+          <div class="case-hero__glow case-hero__glow--a"></div>
+          <div class="case-hero__glow case-hero__glow--b"></div>
+        </div>
+
+        <div class="container">
+          <div class="case-hero__inner">
+            <div class="case-hero__copy">
+              <p class="eyebrow eyebrow--light">
+                <span>AI for Autonomous Driving</span> Li Auto · 2023 — 2024
+              </p>
+              <h1>
+                From mapless NOA to
+                <em>VLA driving.</em>
+              </h1>
+              <p class="case-hero__lead">
+                Model release interface owner for OneModel across 16
+                high-frequency agile iterations — leading road-topology and
+                ground-element detection for mapless urban NOA and E2E + VLM
+                mass production, on the road toward a vision-language-action
+                driver model.
+              </p>
+
+              <div class="case-hero__meta">
+                <div>
+                  <span class="mono">Role</span>
+                  <strong>Senior Algorithm Engineer · AD Max</strong>
+                </div>
+                <div>
+                  <span class="mono">Company</span>
+                  <strong class="case-company">
+                    <img
+                      src="assets/logos/li-auto.png"
+                      alt=""
+                      width="22"
+                      height="22"
+                    />
+                    Li Auto
+                  </strong>
+                </div>
+                <div>
+                  <span class="mono">Timeline</span>
+                  <strong>2023 — 2024</strong>
+                </div>
+                <div>
+                  <span class="mono">Scope</span>
+                  <strong>OneModel · Mapless NOA · E2E + VLM</strong>
+                </div>
+              </div>
+
+              <div class="case-hero__actions">
+                <a class="btn btn--primary btn--lg" href="#system">
+                  Explore the stack
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 3v10M4 9l4 4 4-4" />
+                  </svg>
+                </a>
+                <a class="btn btn--ghost btn--lg" href="#impact">
+                  See the impact
+                </a>
+              </div>
+            </div>
+
+            <figure class="drive-panel reveal tilt">
+              <img
+                src="assets/driving/vla-cockpit.svg"
+                alt="VLA driver model cockpit: a mapless urban intersection with online lane topology and a planned right-turn trajectory, paired with a chain of reasoning across spatial understanding, intent reasoning, task decomposition, decision, and action."
+                width="760"
+                height="640"
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+          </div>
+
+          <dl class="hero-stats">
+            <div class="hero-stat">
+              <dt class="mono">OneModel agile releases</dt>
+              <dd><span data-count="16">16</span></dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="mono">Production F1 · SWA + QAT</dt>
+              <dd>
+                <span data-count="3" data-prefix="+" data-suffix="%">+3%</span>
+              </dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="mono">Driving-boundary accuracy</dt>
+              <dd><span data-count="95" data-suffix="%">95%</span></dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="mono">Mass production</dt>
+              <dd>E2E + VLM</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ 01 PROBLEM ============ -->
+      <section class="retail-section" id="problem">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>01</span> The scaling problem</p>
+            <h2>
+              Maps don't scale.
+              <em>Driving has to.</em>
+            </h2>
+            <p class="retail-head__lead">
+              Urban NOA cannot wait for high-definition maps to cover every road
+              and every change. AD Max needed to understand roads online, act
+              end-to-end, and release improvements continuously — the path from
+              mapless NOA to a VLA driver model.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">01</span>
+              <h3>HD maps don't scale</h3>
+              <p>
+                Cities change constantly. Mapless urban NOA has to infer lanes,
+                boundaries, junctions, and guide lines from sensors in real
+                time.
+              </p>
+            </article>
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">02</span>
+              <h3>Detection is not topology</h3>
+              <p>
+                Seeing road elements is not enough. The planner needs a directed
+                lane graph that captures how lanes connect through hard
+                intersections.
+              </p>
+            </article>
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">03</span>
+              <h3>Production is a moving target</h3>
+              <p>
+                Sixteen high-frequency releases demand quantization-aware
+                training, hardware fallbacks, and a single interface that keeps
+                perception and planning aligned.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 SYSTEM ============ -->
+      <section class="retail-section retail-section--dark" id="system">
+        <div class="container">
+          <div class="retail-head retail-head--split reveal">
+            <div>
+              <p class="eyebrow eyebrow--light">
+                <span>02</span> System design
+              </p>
+              <h2>From pixels to action, <em>one release interface.</em></h2>
+            </div>
+            <p class="retail-head__lead">
+              OneModel connected multimodal perception, road-topology reasoning,
+              end-to-end driving, and continuous releases into one loop. Li
+              Auto's VLA direction extends the same arc with explicit spatial,
+              language, and behavior reasoning.
+            </p>
+          </div>
+
+          <div class="loop-diagram">
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Stage 01</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 15a8 8 0 0 1 16 0M7 15a5 5 0 0 1 10 0M10 15a2 2 0 0 1 4 0"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                    <circle cx="12" cy="17.5" r="1.2" fill="currentColor" />
+                  </svg>
+                </span>
+              </div>
+              <h3>Multimodal perception</h3>
+              <p>
+                LiDAR and camera features fused in BEV with BEVFusion, plus
+                long-horizon temporal fusion via StreamMapNet and road-element
+                detection with MapTRv2 + EHPV2.
+              </p>
+              <div class="loop-layer__chips">
+                <span>LiDAR + Camera</span>
+                <span>BEVFusion</span>
+                <span>StreamMapNet</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Stage 02</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle
+                      cx="6"
+                      cy="6"
+                      r="2.2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <circle
+                      cx="18"
+                      cy="7"
+                      r="2.2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <circle
+                      cx="8"
+                      cy="18"
+                      r="2.2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <circle
+                      cx="17"
+                      cy="17"
+                      r="2.2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M8 7.2 15.6 8M7 8.2l1 7.6M10 17.2l4.8-.6M16.4 9.1l.5 5.7"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>Online road topology</h3>
+              <p>
+                RoadTopoFormer fuses spatial geometry and semantic features for
+                lane-level topology reasoning; CSRA and Asymmetric Loss resolve
+                direction imbalance at hard intersections.
+              </p>
+              <div class="loop-layer__chips">
+                <span>RoadTopoFormer</span>
+                <span>CSRA</span>
+                <span>Asymmetric loss</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Stage 03</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M5 19c3-1 4-4 5-8s3-6 9-6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                    <circle
+                      cx="5"
+                      cy="19"
+                      r="2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="m16 3 4 2-3.2 2.6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>E2E + VLM driving</h3>
+              <p>
+                TrajAug brings mapless driving-boundary prediction to 95%
+                accuracy, narrowing the planning search space; MachMap cleans
+                annotation noise for complex roads.
+              </p>
+              <div class="loop-layer__chips">
+                <span>TrajAug</span>
+                <span>MachMap</span>
+                <span>E2E + VLM</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Stage 04</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 3.5 19 6v5.6c0 4.2-2.8 7.3-7 8.9-4.2-1.6-7-4.7-7-8.9V6l7-2.5Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M12 8.2v4.2M12 15.2h.01"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>VLA driver model</h3>
+              <p>
+                The next step on Li Auto's AD Max arc: 3D spatial understanding,
+                multimodal thinking, unified behavior generation, closed-loop
+                reinforcement learning, and hardware-software co-design.
+              </p>
+              <div class="loop-layer__chips">
+                <span>Spatial</span>
+                <span>Language</span>
+                <span>Behavior</span>
+              </div>
+            </article>
+          </div>
+
+          <figure class="drive-figure reveal tilt">
+            <img
+              src="assets/driving/vla-architecture.svg"
+              alt="VLA autonomous driving architecture: multimodal perception with BEVFusion and StreamMapNet, RoadTopoFormer topology reasoning, E2E + VLM driving with TrajAug and MachMap, and the VLA driver model, connected by closed-loop data and sixteen agile vehicle releases."
+              width="900"
+              height="420"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <p class="drive-source reveal">
+            <span class="mono">Reference</span>
+            <a
+              href="https://www.lixiang.com/tech/autodrive"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Li Auto — AD Max &amp; VLA driver model technology page ↗</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 03 PILLARS ============ -->
+      <section class="retail-section" id="pillars">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>03</span> Algorithm pillars</p>
+            <h2>Perceive the road. <em>Reason in topology.</em></h2>
+            <p class="retail-head__lead">
+              Four capabilities carried mapless urban NOA and E2E + VLM from
+              benchmarks to production vehicles — and laid the foundation for
+              VLA reasoning.
+            </p>
+          </div>
+
+          <div class="case-pillars">
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">01</span>
+              <div class="case-pillar__body">
+                <h3>Perceive the road in 3D</h3>
+                <p>
+                  LiDAR and camera streams were fused into a shared BEV
+                  representation, with temporal history and dense road-element
+                  detection giving OneModel a consistent view of lanes,
+                  boundaries, markers, and junctions.
+                </p>
+                <div class="vision-grid">
+                  <div class="vision-card tilt">
+                    <span class="mono">BEVFusion</span>
+                    <strong>Fuse modalities in BEV</strong>
+                    <p>
+                      Combine LiDAR geometry with camera semantics in a unified
+                      bird's-eye-view representation.
+                    </p>
+                  </div>
+                  <div class="vision-card tilt">
+                    <span class="mono">StreamMapNet</span>
+                    <strong>Add long-horizon memory</strong>
+                    <p>
+                      Temporal fusion stabilizes lane, boundary, and marker
+                      detection across frames.
+                    </p>
+                  </div>
+                  <div class="vision-card tilt">
+                    <span class="mono">MapTRv2 + EHPV2</span>
+                    <strong>Map dense road elements</strong>
+                    <p>
+                      Detect lanes, boundaries, markers, and junctions — with
+                      EHPV2 handling complex intersection guide lines.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">02</span>
+              <div class="case-pillar__body">
+                <h3>Reason in topology: RoadTopoFormer</h3>
+                <p>
+                  Lane-level topology is where map-free driving gets hard.
+                  RoadTopoFormer is a Transformer that fuses spatial geometry
+                  with semantic features to infer how lanes connect and travel
+                  through complex intersections. CSRA paired with Asymmetric
+                  Loss resolves the travel-direction imbalance that dominates
+                  hard junctions.
+                </p>
+                <figure class="pillar-media">
+                  <img
+                    src="assets/driving/road-topology.svg"
+                    alt="Map-free intersection reconstructed as a directed lane-level topology graph: RoadTopoFormer fuses spatial geometry and semantic features, with CSRA and Asymmetric Loss resolving travel-direction imbalance."
+                    width="900"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+            </article>
+
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">03</span>
+              <div class="case-pillar__body">
+                <h3>Drive end-to-end with VLM</h3>
+                <p>
+                  With the road represented online, the driving stack moved from
+                  modular perception toward end-to-end prediction and
+                  vision-language reasoning. Mapless driving-boundary prediction
+                  narrowed the planning search space, while cleaner supervision
+                  made complex-road training more reliable.
+                </p>
+                <div class="vision-grid">
+                  <div class="vision-card tilt">
+                    <span class="mono">TrajAug</span>
+                    <strong>Predict driving boundaries</strong>
+                    <p>
+                      Mapless E2E driving-boundary prediction reached 95%
+                      accuracy, narrowing the planning search space.
+                    </p>
+                  </div>
+                  <div class="vision-card tilt">
+                    <span class="mono">MachMap</span>
+                    <strong>Clean supervision</strong>
+                    <p>
+                      Cut annotation noise, lifting complex-road Recall +1.34%
+                      while reducing Error 12%.
+                    </p>
+                  </div>
+                  <div class="vision-card tilt">
+                    <span class="mono">E2E + VLM</span>
+                    <strong>Toward VLA</strong>
+                    <p>
+                      End-to-end driving plus vision-language understanding
+                      connects perception to reasoning — the bridge toward a VLA
+                      driver model.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">04</span>
+              <div class="case-pillar__body">
+                <h3>Ship every iteration: release engineering</h3>
+                <p>
+                  A model only matters when it reaches the fleet. As OneModel
+                  release interface owner across 16 high-frequency agile
+                  iterations, I helped align model interfaces, compression, and
+                  fallbacks so every release shipped reliably. SWA weight
+                  smoothing with QAT lifted production-model F1, MetaBEV became
+                  the LiDAR-failure fallback, and a ViTPose decoder with TopKL2
+                  improved split / merge keypoint F1.
+                </p>
+                <div class="case-pillar__stats">
+                  <div>
+                    <strong><span data-count="16">16</span></strong>
+                    <span>agile vehicle releases</span>
+                  </div>
+                  <div>
+                    <strong
+                      ><span data-count="3" data-prefix="+" data-suffix="%"
+                        >+3%</span
+                      ></strong
+                    >
+                    <span>production F1 · SWA + QAT</span>
+                  </div>
+                  <div>
+                    <strong
+                      ><span
+                        data-count="2.4"
+                        data-prefix="+"
+                        data-suffix="%"
+                        data-decimals="1"
+                        >+2.4%</span
+                      ></strong
+                    >
+                    <span>split / merge keypoint F1 · ViTPose + TopKL2</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 RELEASE LOOP ============ -->
+      <section class="retail-section retail-section--sand" id="loop">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>04</span> From benchmark to fleet</p>
+            <h2>Ship every <em>agile iteration.</em></h2>
+            <p class="retail-head__lead">
+              Mapless urban NOA and E2E + VLM reached mass production by turning
+              research into a repeatable release loop.
+            </p>
+          </div>
+
+          <ol class="playbook">
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 01</span>
+              <h3>Fuse perception</h3>
+              <p>
+                Combine LiDAR and camera features with BEVFusion, add temporal
+                fusion via StreamMapNet, and map lanes, boundaries, markers, and
+                junctions with MapTRv2 + EHPV2.
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 02</span>
+              <h3>Reason on topology</h3>
+              <p>
+                Fuse geometry and semantics in RoadTopoFormer for lane-level
+                topology; pair CSRA with Asymmetric Loss for direction
+                imbalance.
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 03</span>
+              <h3>Drive end-to-end</h3>
+              <p>
+                Reach 95% mapless driving-boundary accuracy with TrajAug, cut
+                annotation noise with MachMap, and bring E2E + VLM to mass
+                production.
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 04</span>
+              <h3>Release to the fleet</h3>
+              <p>
+                Run OneModel as one release interface across 16 agile iterations
+                — with SWA + QAT, MetaBEV fallback, and ViTPose + TopKL2.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 05 IMPACT ============ -->
+      <section
+        class="retail-section retail-section--dark case-impact"
+        id="impact"
+      >
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow eyebrow--light"><span>05</span> Impact</p>
+            <h2>Research that reached <em>the road.</em></h2>
+          </div>
+
+          <dl class="impact-grid">
+            <div class="impact-cell reveal">
+              <dt class="mono">Production-model F1</dt>
+              <dd>
+                <span data-count="3" data-prefix="+" data-suffix="%">+3%</span>
+              </dd>
+              <p>
+                SWA weight smoothing with quantization-aware training lifted
+                production-model F1.
+              </p>
+            </div>
+            <div class="impact-cell reveal">
+              <dt class="mono">Driving-boundary accuracy</dt>
+              <dd><span data-count="95" data-suffix="%">95%</span></dd>
+              <p>
+                Mapless E2E boundary prediction with TrajAug narrowed the
+                planning search space.
+              </p>
+            </div>
+            <div class="impact-cell reveal">
+              <dt class="mono">Complex-road recall</dt>
+              <dd>
+                <span
+                  data-count="1.34"
+                  data-prefix="+"
+                  data-suffix="%"
+                  data-decimals="2"
+                  >+1.34%</span
+                >
+              </dd>
+              <p>MachMap cut annotation noise and reduced Error by 12%.</p>
+            </div>
+            <div class="impact-cell reveal">
+              <dt class="mono">Agile vehicle releases</dt>
+              <dd><span data-count="16">16</span></dd>
+              <p>
+                OneModel release interface across high-frequency iterations.
+              </p>
+            </div>
+          </dl>
+
+          <div class="impact-highlight drive-highlight reveal">
+            <div class="impact-highlight__value">
+              <span class="mono">Mass production milestone</span>
+              <strong>E2E + VLM</strong>
+            </div>
+            <p>
+              Mapless urban NOA and E2E + VLM reached mass production on AD Max
+              — the foundation for Li Auto's VLA driver model, where spatial
+              understanding, language reasoning, and behavior generation meet in
+              one model.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 TAKEAWAYS ============ -->
+      <section class="retail-section" id="takeaways">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>06</span> What stayed with me</p>
+            <h2>Production is <em>the model.</em></h2>
+          </div>
+
+          <div class="takeaways">
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">01</span>
+              <h3>Topology is the missing layer.</h3>
+              <p>
+                Mapless NOA isn't just object detection. RoadTopoFormer and
+                ground-element perception turned pixels into a road graph the
+                planner could trust.
+              </p>
+            </article>
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">02</span>
+              <h3>Compression is part of modeling.</h3>
+              <p>
+                SWA, QAT, the MetaBEV fallback, and the ViTPose decoder showed
+                that production F1 comes from co-designing accuracy, robustness,
+                and deployment.
+              </p>
+            </article>
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">03</span>
+              <h3>From seeing to acting.</h3>
+              <p>
+                E2E + VLM and the VLA direction point to one model that
+                understands space, reasons about intent, and generates behavior
+                — closer to how a human drives.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="case-cta">
+        <div class="container case-cta__inner reveal">
+          <div>
+            <p class="eyebrow case-cta__eyebrow">
+              <span>Next</span> Back to the portfolio
+            </p>
+            <h2>More systems built for <em>the physical world.</em></h2>
+          </div>
+          <div class="case-cta__actions">
+            <a class="btn btn--dark btn--lg" href="index.html#experience">
+              See all experience
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 12 12 4M5.5 4H12v6.5" />
+              </svg>
+            </a>
+            <a class="btn btn--outline-dark btn--lg" href="index.html#contact">
+              Get in touch
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">L</span>
+          <span>© 2026 Lucas. Case study — AI for Autonomous Driving.</span>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#research">Research</a>
+        </nav>
+        <a class="site-footer__top" href="#main">
+          Back to top
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 13.5v-10M4 7.5l4-4 4 4" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <script src="retail-case.js" defer></script>
+  </body>
+</html>
