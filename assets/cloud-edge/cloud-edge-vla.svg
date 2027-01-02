@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" role="img" aria-labelledby="ceTitle ceDesc">
+  <title id="ceTitle">Baidu Apollo cloud-edge VLM and VLA system</title>
+  <desc id="ceDesc">A cloud-edge autonomous driving stack: in the cloud, TrafficVLM 32B and 8B models, 50K synthesized long-tail frames, a CrewAI data agent, and 100M plus ApollOME omni-modal assets; distilled into an on-device vehicle VLA with MobileCLIP, hybrid fast and slow reasoning, Meta-Action E2E control, 95.4 percent CoT-to-Action pass rate, 87 percent on-device accuracy, and planning error reduced from 2.64 to 0.69 metres, with hard cases flowing back to the cloud.</desc>
+  <defs>
+    <linearGradient id="cebg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A24"/>
+      <stop offset="0.6" stop-color="#0B0F16"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <linearGradient id="ceroad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141C26"/>
+      <stop offset="1" stop-color="#0D1219"/>
+    </linearGradient>
+    <linearGradient id="cecar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF9A74"/>
+      <stop offset="1" stop-color="#E04B1B"/>
+    </linearGradient>
+    <radialGradient id="ceglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ceglow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FF6B3D" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FF6B3D" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="cegrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V38" fill="none" stroke="#F4F1EA" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <pattern id="cestripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="5" height="10" fill="#FF6B3D" fill-opacity="0.55"/>
+      <rect x="5" width="5" height="10" fill="#1B100B"/>
+    </pattern>
+    <marker id="ceArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#7AD9E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ceArrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#FF8A61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="ceglowF" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1.3px; }
+      .sans { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
+      .pulse { animation: softPulse 2.8s ease-in-out infinite; }
+      .pulse-d2 { animation: softPulse 2.8s ease-in-out 0.7s infinite; }
+      .pulse-d3 { animation: softPulse 2.8s ease-in-out 1.4s infinite; }
+      .pulse-d4 { animation: softPulse 2.8s ease-in-out 2.1s infinite; }
+      .dash { stroke-dasharray: 6 8; animation: dashMove 2.2s linear infinite; }
+      .dot { animation: blink 1.8s ease-in-out infinite; }
+      @keyframes softPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes dashMove { to { stroke-dashoffset: -28; } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse, .pulse-d2, .pulse-d3, .pulse-d4, .dash, .dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="760" height="640" fill="url(#cebg)"/>
+  <rect width="760" height="640" fill="url(#cegrid)"/>
+  <circle cx="180" cy="160" r="230" fill="url(#ceglow)"/>
+  <circle cx="600" cy="470" r="240" fill="url(#ceglow2)"/>
+
+  <!-- Header -->
+  <g>
+    <circle class="dot" cx="46" cy="40" r="5" fill="#FF6B3D"/>
+    <text class="mono" x="62" y="45" fill="#F4F1EA" fill-opacity="0.72" font-size="13">APOLLO · CLOUD-EDGE VLA</text>
+    <g transform="translate(586 22)">
+      <rect width="138" height="36" rx="18" fill="#F4F1EA" fill-opacity="0.06" stroke="#F4F1EA" stroke-opacity="0.16"/>
+      <circle class="dot" cx="20" cy="18" r="3.5" fill="#7AD9E8"/>
+      <text class="mono" x="33" y="23" fill="#BFEFF6" font-size="10" letter-spacing="1.2">CLOUD + EDGE</text>
+    </g>
+  </g>
+
+  <!-- Cloud panel -->
+  <g>
+    <rect x="36" y="80" width="688" height="184" rx="20" fill="#10151D" stroke="#7AD9E8" stroke-opacity="0.24"/>
+    <text class="mono" x="54" y="104" fill="#9FE4EE" font-size="9.5">CLOUD · TRAFFICVLM + DATA ENGINE + APOLLOME</text>
+
+    <!-- Card 1: TrafficVLM -->
+    <g class="pulse">
+      <rect x="52" y="118" width="154" height="128" rx="12" fill="#7AD9E8" fill-opacity="0.07" stroke="#7AD9E8" stroke-opacity="0.3"/>
+    </g>
+    <text class="mono" x="66" y="139" fill="#FFB59B" font-size="8">TRAFFICVLM</text>
+    <text class="sans" x="66" y="165" font-size="19" font-weight="800" fill="#F4F1EA">32B / 8B</text>
+    <text class="sans" x="66" y="182" font-size="9.5" fill="#F4F1EA" fill-opacity="0.55">driving VLM</text>
+    <text class="mono" x="66" y="204" fill="#9FE4EE" fill-opacity="0.8" font-size="7.5">MID → POST → TTS</text>
+    <text class="mono" x="66" y="224" fill="#F4F1EA" fill-opacity="0.42" font-size="7.5">4M+ SAMPLES · SSL4RL</text>
+
+    <!-- Card 2: SynthData -->
+    <g class="pulse-d2">
+      <rect x="218" y="118" width="154" height="128" rx="12" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    </g>
+    <text class="mono" x="232" y="139" fill="#FFB59B" font-size="8">SYNTHDATA</text>
+    <text class="sans" x="232" y="165" font-size="19" font-weight="800" fill="#F4F1EA">50K</text>
+    <text class="sans" x="232" y="182" font-size="9.5" fill="#F4F1EA" fill-opacity="0.55">long-tail frames</text>
+    <text class="mono" x="232" y="204" fill="#FFB59B" fill-opacity="0.8" font-size="7.5">QWEN-IMAGE-EDIT</text>
+    <text class="mono" x="232" y="224" fill="#F4F1EA" fill-opacity="0.42" font-size="7.5">+4.5% DOWNSTREAM</text>
+
+    <!-- Card 3: Data Agent -->
+    <g class="pulse-d3">
+      <rect x="384" y="118" width="154" height="128" rx="12" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    </g>
+    <text class="mono" x="398" y="139" fill="#FFB59B" font-size="8">DATA AGENT</text>
+    <text class="sans" x="398" y="165" font-size="19" font-weight="800" fill="#F4F1EA">22%</text>
+    <text class="sans" x="398" y="182" font-size="9.5" fill="#F4F1EA" fill-opacity="0.55">higher triage accuracy</text>
+    <text class="mono" x="398" y="204" fill="#9FE4EE" fill-opacity="0.8" font-size="7.5">CREWAI · TRIAGE</text>
+    <text class="mono" x="398" y="224" fill="#F4F1EA" fill-opacity="0.42" font-size="7.5">ROOT CAUSE → DATA</text>
+
+    <!-- Card 4: ApollOME -->
+    <g class="pulse-d4">
+      <rect x="550" y="118" width="154" height="128" rx="12" fill="#FF6B3D" fill-opacity="0.06" stroke="#FF8A61" stroke-opacity="0.26"/>
+    </g>
+    <text class="mono" x="564" y="139" fill="#FFB59B" font-size="8">APOLLOME</text>
+    <text class="sans" x="564" y="165" font-size="19" font-weight="800" fill="#F4F1EA">100M+</text>
+    <text class="sans" x="564" y="182" font-size="9.5" fill="#F4F1EA" fill-opacity="0.55">omni-modal assets</text>
+    <text class="mono" x="564" y="204" fill="#FFB59B" fill-opacity="0.8" font-size="7.5">OMNIRETRIEVAL</text>
+    <text class="mono" x="564" y="224" fill="#F4F1EA" fill-opacity="0.42" font-size="7.5">+27% VS SOTA</text>
+  </g>
+
+  <!-- Bridge: distill down / feedback up -->
+  <g>
+    <path class="dash" d="M150 270v58" fill="none" stroke="#7AD9E8" stroke-opacity="0.75" stroke-width="2" marker-end="url(#ceArrowCyan)"/>
+    <circle r="4" fill="#7AD9E8" filter="url(#ceglowF)">
+      <animateMotion dur="2.2s" repeatCount="indefinite" path="M150 270v58"/>
+    </circle>
+    <text class="mono" x="54" y="298" fill="#9FE4EE" font-size="8.5">DISTILL → DEPLOY</text>
+    <text class="mono" x="54" y="314" fill="#F4F1EA" fill-opacity="0.4" font-size="7.5">CLOUD TO VEHICLE</text>
+
+    <rect x="252" y="282" width="256" height="44" rx="22" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <text class="mono" x="380" y="300" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.65" font-size="8.5">1.2M + 400K FRAMES · MOBILECLIP</text>
+    <text class="mono" x="380" y="315" text-anchor="middle" fill="#FFB59B" font-size="8">ON-POLICY DISTILLATION TO VEHICLE</text>
+
+    <path class="dash" d="M610 330v-58" fill="none" stroke="#FF8A61" stroke-opacity="0.75" stroke-width="2" marker-end="url(#ceArrowOrange)"/>
+    <circle r="4" fill="#FF8A61" filter="url(#ceglowF)">
+      <animateMotion dur="2.6s" repeatCount="indefinite" path="M610 330v-58"/>
+    </circle>
+    <text class="mono" x="628" y="298" fill="#FFB59B" font-size="8.5">HARD CASES</text>
+    <text class="mono" x="628" y="314" fill="#F4F1EA" fill-opacity="0.45" font-size="7.5">→ DATA FEEDBACK</text>
+  </g>
+
+  <!-- Edge panel -->
+  <g>
+    <rect x="36" y="348" width="688" height="194" rx="20" fill="#10151D" stroke="#FF8A61" stroke-opacity="0.24"/>
+    <text class="mono" x="54" y="372" fill="#FFB59B" font-size="9.5">EDGE · VEHICLE VLA · HYBRID REASONING</text>
+
+    <!-- road scene -->
+    <g>
+      <rect x="52" y="384" width="272" height="144" rx="12" fill="#080C12" stroke="#F4F1EA" stroke-opacity="0.1"/>
+      <clipPath id="ceroadclip">
+        <rect x="52" y="384" width="272" height="144" rx="12"/>
+      </clipPath>
+      <g clip-path="url(#ceroadclip)">
+        <rect x="52" y="384" width="272" height="144" fill="#0A0F16"/>
+        <path d="M188 384C188 430 170 462 130 528" fill="none" stroke="url(#ceroad)" stroke-width="96"/>
+        <path d="M188 384C188 430 170 462 130 528" fill="none" stroke="#F4F1EA" stroke-opacity="0.1" stroke-width="104"/>
+        <path d="M188 384C188 430 170 462 130 528" fill="none" stroke="#141C26" stroke-width="94"/>
+        <path class="dash" d="M188 384C188 430 170 462 130 528" fill="none" stroke="#7AD9E8" stroke-opacity="0.65" stroke-width="1.6"/>
+        <path d="M140 412C140 448 126 472 96 498" fill="none" stroke="#F4F1EA" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="8 9"/>
+        <!-- construction obstacle -->
+        <g class="pulse">
+          <rect x="196" y="424" width="72" height="26" rx="4" fill="url(#cestripe)" stroke="#FF8A61" stroke-opacity="0.7"/>
+          <rect x="196" y="424" width="72" height="26" rx="4" fill="none" stroke="#FF8A61" stroke-opacity="0.5" stroke-width="1.4"/>
+        </g>
+        <g fill="#FF8A61">
+          <circle cx="202" cy="456" r="2.6"/><circle cx="218" cy="456" r="2.6"/><circle cx="234" cy="456" r="2.6"/><circle cx="250" cy="456" r="2.6"/><circle cx="266" cy="456" r="2.6"/>
+        </g>
+        <!-- ego car -->
+        <g>
+          <circle cx="152" cy="498" r="30" fill="url(#ceglow)"/>
+          <rect x="139" y="480" width="26" height="38" rx="8" fill="url(#cecar)" stroke="#FFD0BF" stroke-opacity="0.5" filter="url(#ceglowF)"/>
+          <rect x="144" y="488" width="16" height="10" rx="3" fill="#1B0B06" fill-opacity="0.5"/>
+          <circle cx="152" cy="484" r="3" fill="#9FE4EE"/>
+        </g>
+        <!-- planned path -->
+        <path d="M148 476C148 448 136 430 108 408" fill="none" stroke="#FF8A61" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ceArrowOrange)"/>
+        <rect x="64" y="396" width="56" height="18" rx="4" fill="#0E131B" stroke="#7AD9E8" stroke-opacity="0.4"/>
+        <text class="mono" x="70" y="409" fill="#9FE4EE" font-size="7.5">FAST ↔ SLOW</text>
+        <text class="mono" x="66" y="518" fill="#F4F1EA" fill-opacity="0.42" font-size="7.5">CONSTRUCTION · RECOVERY</text>
+      </g>
+    </g>
+
+    <!-- Metrics cards -->
+    <g class="pulse">
+      <rect x="336" y="384" width="180" height="68" rx="10" fill="#7AD9E8" fill-opacity="0.07" stroke="#7AD9E8" stroke-opacity="0.28"/>
+    </g>
+    <text class="mono" x="350" y="403" fill="#9FE4EE" font-size="7.5">COT-TO-ACTION PASS RATE</text>
+    <text class="sans" x="350" y="424" font-size="19" font-weight="800" fill="#F4F1EA">95.4%</text>
+    <text class="sans" x="350" y="439" font-size="8.5" fill="#F4F1EA" fill-opacity="0.48">hallucination suppression</text>
+
+    <g class="pulse-d2">
+      <rect x="528" y="384" width="180" height="68" rx="10" fill="#B9E08B" fill-opacity="0.06" stroke="#B9E08B" stroke-opacity="0.26"/>
+    </g>
+    <text class="mono" x="542" y="403" fill="#D8EFC4" font-size="7.5">ON-DEVICE VLA ACCURACY</text>
+    <text class="sans" x="542" y="424" font-size="19" font-weight="800" fill="#F4F1EA">87% <tspan fill="#B9E08B" font-size="11">+3 pts</tspan></text>
+    <text class="sans" x="542" y="439" font-size="8.5" fill="#F4F1EA" fill-opacity="0.48">zero-shot open vocab</text>
+
+    <g class="pulse-d3">
+      <rect x="336" y="460" width="180" height="68" rx="10" fill="#FF6B3D" fill-opacity="0.07" stroke="#FF8A61" stroke-opacity="0.28"/>
+    </g>
+    <text class="mono" x="350" y="479" fill="#FFB59B" font-size="7.5">PLANNING ERROR · DIST(L2)</text>
+    <text class="sans" x="350" y="500" font-size="19" font-weight="800" fill="#F4F1EA">0.69 m</text>
+    <text class="sans" x="350" y="515" font-size="8.5" fill="#F4F1EA" fill-opacity="0.48">down from 2.64 m</text>
+
+    <g class="pulse-d4">
+      <rect x="528" y="460" width="180" height="68" rx="10" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    </g>
+    <text class="mono" x="542" y="479" fill="#FFB59B" font-size="7.5">ON-DEVICE MODEL</text>
+    <text class="sans" x="542" y="500" font-size="15" font-weight="800" fill="#F4F1EA">MobileCLIP</text>
+    <text class="sans" x="542" y="515" font-size="8.5" fill="#F4F1EA" fill-opacity="0.48">1.2M + 400K frames distilled</text>
+  </g>
+
+  <!-- Footer strip -->
+  <g transform="translate(36 562)">
+    <rect width="688" height="46" rx="14" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.1"/>
+    <text class="mono" x="18" y="28" fill="#F4F1EA" fill-opacity="0.62" font-size="9.5">CLOUD TRAINING → DISTILLATION → VEHICLE DEPLOYMENT</text>
+    <text class="mono" x="672" y="28" text-anchor="end" fill="#FFB59B" font-size="8.5">FEEDBACK → NEXT ITERATION</text>
+  </g>
+</svg>

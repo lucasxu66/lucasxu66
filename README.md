@@ -16,12 +16,14 @@ An English personal homepage for **Lucas** — Senior R&D Engineer at Baidu work
 ├── ai-for-mobility-trust.html # DiDi driver verification & liveness case study page
 ├── ai-for-autonomous-driving.html # Li Auto AD Max / VLA autonomous driving case study page
 ├── ai-for-map-intelligence.html # Alibaba Amap map production case study page
+├── ai-for-cloud-edge-vla.html # Baidu cloud-edge VLM/VLA case study page
 ├── 404.html            # Custom GitHub Pages 404 page
 ├── styles.css          # Design system, layout, responsive rules, animations
 ├── retail-case.css     # Shared case-study styles (all case pages)
 ├── mobility-case.css   # DiDi case-study page additions
 ├── driving-case.css    # Li Auto case-study page additions
 ├── mapping-case.css    # Alibaba/Amap case-study page additions
+├── vla-cloud-case.css  # Baidu cloud-edge VLA case-study page additions
 ├── retail-case.js      # Case-study reveal, counters, tilt, parallax, hero canvas
 ├── script.js           # Scrollspy, mobile menu, reveal animations, hero canvas, copy email
 ├── robots.txt          # Search engine directives + sitemap URL
@@ -51,6 +53,11 @@ An English personal homepage for **Lucas** — Senior R&D Engineer at Baidu work
     │   ├── map-production.svg
     │   ├── hd-automation.svg
     │   └── hd-sd-matching.svg
+    ├── cloud-edge/     # Animated SVG illustrations for the cloud-edge VLA case study
+    │   ├── cloud-edge-vla.svg
+    │   ├── cloud-data-loop.svg
+    │   ├── apollome.svg
+    │   └── edge-vla.svg
     ├── slides/         # Talk slide decks and reference decks
     │   ├── SLIDES_Vision_Language_Action_Model_for_End2End_Autonomous_Driving.pdf
     │   └── From Digitization, Decision to Execution The Role of 360 Vision in Brick and Mortar Convenience Retail Operation.pdf

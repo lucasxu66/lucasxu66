@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI for Cloud-Edge VLA — Baidu Autonomous Driving | Lucas</title>
+    <meta
+      name="description"
+      content="A Baidu IDG Autonomous Driving case study: TrafficVLM 32B / 8B cloud VLM training, ApollOME 100M+ omni-modal retrieval, on-device Hybrid Reasoning VLA with MobileCLIP distillation, and an agentic data feedback loop from cloud to vehicle."
+    />
+    <meta name="author" content="Lucas" />
+    <meta name="theme-color" content="#0B0E14" />
+    <link
+      rel="canonical"
+      href="https://lucasxu66.github.io/ai-for-cloud-edge-vla.html"
+    />
+
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://lucasxu66.github.io/ai-for-cloud-edge-vla.html"
+    />
+    <meta
+      property="og:title"
+      content="AI for Cloud-Edge VLA — Baidu Autonomous Driving"
+    />
+    <meta
+      property="og:description"
+      content="How cloud VLM and omni-modal retrieval models are distilled into an on-vehicle VLA, and how failure data flows back to the next training iteration."
+    />
+    <meta
+      property="og:image"
+      content="https://lucasxu66.github.io/assets/og-cover.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI for Cloud-Edge VLA — Baidu Autonomous Driving"
+    />
+    <meta
+      name="twitter:description"
+      content="A Baidu case study on TrafficVLM, ApollOME, on-device Hybrid Reasoning VLA, and agentic data feedback."
+    />
+    <meta
+      name="twitter:image"
+      content="https://lucasxu66.github.io/assets/og-cover.png"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="retail-case.css" />
+    <link rel="stylesheet" href="vla-cloud-case.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="case-progress" aria-hidden="true"><i></i></div>
+
+    <header class="case-header">
+      <div class="container case-header__inner">
+        <a
+          class="case-header__brand"
+          href="index.html"
+          aria-label="Lucas — back to homepage"
+        >
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">L</span>
+          <span class="case-header__name">Lucas</span>
+          <span class="case-header__slash" aria-hidden="true">/</span>
+          <span class="mono case-header__label">Case Study</span>
+        </a>
+        <a class="case-header__back" href="index.html#experience">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M13 8H3M7 4 3 8l4 4" />
+          </svg>
+          Back to Experience
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="case-hero">
+        <div class="case-hero__bg" aria-hidden="true">
+          <canvas class="case-hero__canvas" id="cloudHeroCanvas"></canvas>
+          <div class="case-hero__grid"></div>
+          <div class="case-hero__glow case-hero__glow--a"></div>
+          <div class="case-hero__glow case-hero__glow--b"></div>
+        </div>
+
+        <div class="container">
+          <div class="case-hero__inner">
+            <div class="case-hero__copy">
+              <p class="eyebrow eyebrow--light">
+                <span>AI for Cloud-Edge VLA</span> Baidu · IDG Autonomous
+                Driving · 2024 — Present
+              </p>
+              <h1>
+                One driving brain,
+                <em>cloud to edge.</em>
+              </h1>
+              <p class="case-hero__lead">
+                Set technical roadmaps and led 4-person algorithm teams across
+                three flagship AI tracks — TrafficVLM, ApollOME, and Hybrid
+                Reasoning VLA — owning the path from pretraining and
+                post-training to agentic data feedback and vehicle deployment.
+              </p>
+
+              <div class="case-hero__meta">
+                <div>
+                  <span class="mono">Role</span>
+                  <strong
+                    >Senior R&amp;D Engineer · IDG Autonomous Driving</strong
+                  >
+                </div>
+                <div>
+                  <span class="mono">Company</span>
+                  <strong class="case-company">
+                    <img
+                      src="assets/logos/baidu.svg"
+                      alt=""
+                      width="22"
+                      height="22"
+                    />
+                    Baidu
+                  </strong>
+                </div>
+                <div>
+                  <span class="mono">Timeline</span>
+                  <strong>2024 — Present</strong>
+                </div>
+                <div>
+                  <span class="mono">Scope</span>
+                  <strong>TrafficVLM · ApollOME · Cloud-edge VLA</strong>
+                </div>
+              </div>
+
+              <div class="case-hero__actions">
+                <a class="btn btn--primary btn--lg" href="#system">
+                  Explore the loop
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 3v10M4 9l4 4 4-4" />
+                  </svg>
+                </a>
+                <a class="btn btn--ghost btn--lg" href="#impact">
+                  See the impact
+                </a>
+              </div>
+            </div>
+
+            <figure class="vla-panel reveal tilt">
+              <img
+                src="assets/cloud-edge/cloud-edge-vla.svg"
+                alt="Cloud-edge VLA system: TrafficVLM 32B and 8B, SynthData 50K frames, CrewAI data agent, and ApollOME 100M+ assets in the cloud; MobileCLIP distillation to an on-vehicle hybrid fast/slow reasoning VLA with Meta-Action E2E control, 95.4% CoT-to-Action pass rate, 87% on-device accuracy, and planning error down from 2.64 to 0.69 metres, with hard cases flowing back to the cloud."
+                width="760"
+                height="640"
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+          </div>
+
+          <dl class="hero-stats">
+            <div class="hero-stat">
+              <dt class="mono">Cloud VLM · TrafficVLM</dt>
+              <dd>
+                <span data-count="32" data-suffix="B">32B</span>
+                <em>/</em>
+                <span data-count="8" data-suffix="B">8B</span>
+              </dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="mono">CoT-to-Action pass rate</dt>
+              <dd>
+                <span data-count="95.4" data-suffix="%" data-decimals="1"
+                  >95.4%</span
+                >
+              </dd>
+            </div>
+            <div class="hero-stat hero-stat--wide">
+              <dt class="mono">Planning error · dist(L2)</dt>
+              <dd>
+                <span data-count="2.64" data-suffix=" m" data-decimals="2"
+                  >2.64 m</span
+                >
+                <em>→</em>
+                <span data-count="0.69" data-suffix=" m" data-decimals="2"
+                  >0.69 m</span
+                >
+              </dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="mono">On-device VLA accuracy</dt>
+              <dd><span data-count="87" data-suffix="%">87%</span></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ 01 PROBLEM ============ -->
+      <section class="retail-section" id="problem">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>01</span> The cloud-edge gap</p>
+            <h2>
+              Frontier models live in the cloud.
+              <em>Vehicles live in the real world.</em>
+            </h2>
+            <p class="retail-head__lead">
+              Autonomous driving needs both: cloud-scale VLM/VLA reasoning to
+              understand rare scenes, and on-vehicle models that act within
+              tight compute and latency budgets. The loop only works when data,
+              distillation, and deployment are designed together.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">01</span>
+              <h3>Long-tail reasoning needs scale</h3>
+              <p>
+                Rare construction zones and accident scenes exceed hand-written
+                rules. Cloud-scale VLMs need data engines, post-training, and
+                test-time reasoning to generalize.
+              </p>
+            </article>
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">02</span>
+              <h3>Edge compute is constrained</h3>
+              <p>
+                A vehicle cannot run a 32B model casually. On-device VLA models
+                must be distilled into compact encoders with zero-shot
+                generalization.
+              </p>
+            </article>
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">03</span>
+              <h3>Failure data must close the loop</h3>
+              <p>
+                Bad cases trapped on vehicles or in evaluation logs are wasted.
+                Agentic triage and hard-case mining have to turn failures into
+                the next training iteration.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 SYSTEM ============ -->
+      <section class="retail-section retail-section--dark" id="system">
+        <div class="container">
+          <div class="retail-head retail-head--split reveal">
+            <div>
+              <p class="eyebrow eyebrow--light">
+                <span>02</span> System design
+              </p>
+              <h2>Cloud trains. <em>Edge acts. Data returns.</em></h2>
+            </div>
+            <p class="retail-head__lead">
+              Four loops connect Baidu's autonomous driving VLM/VLA stack —
+              cloud VLM training, omni-modal retrieval, distillation and vehicle
+              deployment, and an agentic data feedback loop.
+            </p>
+          </div>
+
+          <div class="loop-diagram">
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Loop 01</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M6 18a4 4 0 0 1 .6-7.95A5.5 5.5 0 0 1 17.2 9a4.5 4.5 0 0 1 1 8.9H6Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9 13h6M12 10v6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>Cloud · TrafficVLM</h3>
+              <p>
+                A 32B / 8B driving VLM trained through Mid-train → Post-train →
+                Test-time Scaling → Data Agent; 4M+ samples and SSL4RL lift
+                targeted benchmarks +6%.
+              </p>
+              <div class="loop-layer__chips">
+                <span>32B / 8B</span>
+                <span>SSL4RL</span>
+                <span>Data Agent</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Loop 02</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="2.4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="9"
+                      ry="4"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                    />
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="4"
+                      ry="9"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>Cloud · ApollOME</h3>
+              <p>
+                An omni-modal embedding foundation model with 100M+
+                OmniRetrieval assets and a 10M-sample engine across images,
+                frames, clips, and video.
+              </p>
+              <div class="loop-layer__chips">
+                <span>OmniRetrieval</span>
+                <span>100M+</span>
+                <span>Data-RSI</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Loop 03</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 3v10m0 0-3.5-3.5M12 13l3.5-3.5M5 17v2.5h14V17"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>Bridge · Distill &amp; deploy</h3>
+              <p>
+                Cloud capability moves to the vehicle via MobileCLIP
+                distillation on 1.2M samples + 400K SynthVLM long-tail frames —
+                87% accuracy with zero-shot open-vocabulary generalization.
+              </p>
+              <div class="loop-layer__chips">
+                <span>MobileCLIP</span>
+                <span>1.2M + 400K</span>
+                <span>Zero-shot</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Loop 04</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M8 12h8M12 8v8"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>Edge · Hybrid VLA</h3>
+              <p>
+                On-vehicle hybrid fast / slow reasoning and Meta-Action E2E
+                align scene understanding with low-level control; planning error
+                falls from 2.64 m to 0.69 m in complex scenarios.
+              </p>
+              <div class="loop-layer__chips">
+                <span>Fast / Slow</span>
+                <span>Meta-Action E2E</span>
+                <span>L4 recovery</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 PILLARS ============ -->
+      <section class="retail-section" id="pillars">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>03</span> Algorithm pillars</p>
+            <h2>Three tracks, <em>one cloud-edge loop.</em></h2>
+            <p class="retail-head__lead">
+              Each track solved one side of the problem — cloud reasoning, cloud
+              retrieval, and on-vehicle action.
+            </p>
+          </div>
+
+          <div class="case-pillars">
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">01</span>
+              <div class="case-pillar__body">
+                <h3>Cloud reasoning: TrafficVLM</h3>
+                <p>
+                  Led a 4-person team from technical roadmap to production,
+                  designing a full Mid-train → Post-train → Test-time Scaling →
+                  Data Agent loop for semantic understanding, long-tail mining,
+                  and synthetic data. SynthData fine-tuned Qwen-Image-Edit into
+                  a generator of 50K controllable long-tail frames, adding +4.5%
+                  downstream; a CrewAI multi-agent bad-case system turned
+                  failures into data feedback with 22% higher triage accuracy
+                  than DeepSeek.
+                </p>
+                <figure class="pillar-media">
+                  <img
+                    src="assets/cloud-edge/cloud-data-loop.svg"
+                    alt="TrafficVLM cloud loop: mid-training on 4M+ multimodal samples with SSL4RL, unified SFT and RL post-training, Least-to-Most with Self-Consistency test-time scaling, and a CrewAI data agent, with 50K synthesized frames adding 4.5% downstream."
+                    width="900"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <div class="case-pillar__stats">
+                  <div>
+                    <strong
+                      ><span data-count="4" data-suffix="M+">4M+</span></strong
+                    >
+                    <span>mid-train samples</span>
+                  </div>
+                  <div>
+                    <strong
+                      ><span data-count="10" data-prefix="+" data-suffix="%"
+                        >+10%</span
+                      ></strong
+                    >
+                    <span>downstream recall</span>
+                  </div>
+                  <div>
+                    <strong
+                      ><span data-count="7" data-prefix="+" data-suffix="%"
+                        >+7%</span
+                      ></strong
+                    >
+                    <span>long-tail recall</span>
+                  </div>
+                  <div>
+                    <strong
+                      ><span data-count="22" data-suffix="%">22%</span></strong
+                    >
+                    <span>higher triage accuracy</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">02</span>
+              <div class="case-pillar__body">
+                <h3>Cloud retrieval: ApollOME</h3>
+                <p>
+                  Led a 4-person team to build OmniRetrieval over 100M-scale
+                  multimodal data and a 10M-sample, multi-granularity training
+                  engine spanning images, frames, clips, and video. Visual
+                  contrastive decoding, semantic clustering, and VLM-as-a-Judge
+                  cleaned hallucinations and low-quality samples; Contrastive
+                  SFT, GRPO, and MOPED trained and distilled the embedding
+                  model, while Data-RSI turned hard-case mining into verified
+                  training records.
+                </p>
+                <figure class="pillar-media">
+                  <img
+                    src="assets/cloud-edge/apollome.svg"
+                    alt="ApollOME pipeline: data filtering with VLM-as-a-Judge into a 10M-sample corpus across four granularities, 100M-scale OmniRetrieval, Contrastive SFT, GRPO and MOPED distillation, gaining 14, 27 and 9 percent over open-source SOTA embeddings."
+                    width="900"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <div class="case-pillar__stats">
+                  <div>
+                    <strong
+                      ><span data-count="100" data-suffix="M+"
+                        >100M+</span
+                      ></strong
+                    >
+                    <span>multimodal assets</span>
+                  </div>
+                  <div>
+                    <strong
+                      ><span data-count="27" data-prefix="+" data-suffix="%"
+                        >+27%</span
+                      ></strong
+                    >
+                    <span>vs. Nemotron-3.5-Embed</span>
+                  </div>
+                  <div>
+                    <strong
+                      ><span data-count="14" data-prefix="+" data-suffix="%"
+                        >+14%</span
+                      ></strong
+                    >
+                    <span>vs. Qwen3-VL-Embedding</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">03</span>
+              <div class="case-pillar__body">
+                <h3>Edge intelligence: Hybrid Reasoning VLA</h3>
+                <p>
+                  Directed VLA technical strategy, data flywheel, and
+                  post-training to support Apollo Go's L4 driverless fleet in
+                  recovering autonomously from long-tail extreme conditions. A
+                  scene understanding → causal analysis → driving decision
+                  pipeline with VCD, perception cross-validation, and LLM
+                  rewriting suppressed VLM hallucination to a 95.4%
+                  CoT-to-Action pass rate. Hybrid CoT SFT → Hybrid GRPO enabled
+                  adaptive fast / slow reasoning, while a Meta-Action E2E
+                  network aligned instructions with low-level control, cutting
+                  planning error from 2.64 m to 0.69 m in complex construction
+                  and accident scenarios. On-device, lightweight MobileCLIP
+                  distilled 1.2M samples plus 400K SynthVLM long-tail frames for
+                  87% accuracy (+3 pts) and zero-shot open-vocabulary
+                  generalization.
+                </p>
+                <figure class="pillar-media">
+                  <img
+                    src="assets/cloud-edge/edge-vla.svg"
+                    alt="Hybrid Reasoning VLA loop: scene-to-cause-to-decision data flywheel reaching 95.4% CoT-to-Action, Hybrid CoT SFT and GRPO for fast/slow reasoning plus Meta-Action E2E, planning error reduced from 2.64 to 0.69 metres, and MobileCLIP distilled on 1.2M plus 400K frames reaching 87% on-device accuracy."
+                    width="900"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <div class="case-pillar__stats">
+                  <div>
+                    <strong
+                      ><span data-count="95.4" data-suffix="%" data-decimals="1"
+                        >95.4%</span
+                      ></strong
+                    >
+                    <span>CoT-to-Action pass rate</span>
+                  </div>
+                  <div>
+                    <strong
+                      ><span data-count="87" data-suffix="%">87%</span></strong
+                    >
+                    <span>on-device VLA accuracy</span>
+                  </div>
+                  <div>
+                    <strong
+                      ><span
+                        data-count="0.69"
+                        data-suffix=" m"
+                        data-decimals="2"
+                        >0.69 m</span
+                      ></strong
+                    >
+                    <span>planning error · dist(L2)</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 CLOUD-EDGE LOOP ============ -->
+      <section class="retail-section retail-section--sand" id="loop">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>04</span> From cloud to vehicle</p>
+            <h2>One model loop, <em>two compute worlds.</em></h2>
+            <p class="retail-head__lead">
+              The full stack ran as a repeating loop between cloud training and
+              on-vehicle deployment.
+            </p>
+          </div>
+
+          <ol class="playbook">
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 01</span>
+              <h3>Pretrain &amp; mid-train</h3>
+              <p>
+                Build 4M+ multimodal samples and apply SSL4RL self-supervised
+                reinforcement pretraining, lifting targeted benchmarks +6% vs.
+                Qwen2.5-VL.
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 02</span>
+              <h3>Post-train &amp; scale reasoning</h3>
+              <p>
+                Unify SFT and RL (+10% downstream Recall), add Least-to-Most
+                with Self-Consistency (+7% long-tail Recall), and train Hybrid
+                CoT SFT → GRPO for adaptive fast / slow reasoning.
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 03</span>
+              <h3>Distill &amp; deploy on vehicle</h3>
+              <p>
+                Distill MobileCLIP on 1.2M + 400K frames to 87% accuracy (+3
+                pts) with zero-shot open vocabulary; align Meta-Action E2E with
+                low-level control (2.64 m → 0.69 m).
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 04</span>
+              <h3>Close the agentic data loop</h3>
+              <p>
+                CrewAI data agents run triage → root cause → data feedback,
+                while SynthData and Data-RSI hard-case mining turn failures into
+                the next training iteration.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 05 IMPACT ============ -->
+      <section
+        class="retail-section retail-section--dark case-impact"
+        id="impact"
+      >
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow eyebrow--light"><span>05</span> Impact</p>
+            <h2>Intelligence that moves <em>from cloud to road.</em></h2>
+          </div>
+
+          <dl class="impact-grid">
+            <div class="impact-cell reveal">
+              <dt class="mono">Planning error · dist(L2)</dt>
+              <dd>
+                <span data-count="0.69" data-suffix=" m" data-decimals="2"
+                  >0.69 m</span
+                >
+              </dd>
+              <p>
+                Down from 2.64 m in complex construction and accident scenarios.
+              </p>
+            </div>
+            <div class="impact-cell reveal">
+              <dt class="mono">On-device VLA accuracy</dt>
+              <dd><span data-count="87" data-suffix="%">87%</span></dd>
+              <p>
+                MobileCLIP distilled from 1.2M + 400K frames with zero-shot open
+                vocabulary (+3 pts).
+              </p>
+            </div>
+            <div class="impact-cell reveal">
+              <dt class="mono">CoT-to-Action pass rate</dt>
+              <dd>
+                <span data-count="95.4" data-suffix="%" data-decimals="1"
+                  >95.4%</span
+                >
+              </dd>
+              <p>
+                Hallucination suppression through VCD, perception
+                cross-validation, and LLM rewriting.
+              </p>
+            </div>
+            <div class="impact-cell reveal">
+              <dt class="mono">Omni-retrieval gain</dt>
+              <dd>
+                <span data-count="27" data-prefix="+" data-suffix="%"
+                  >+27%</span
+                >
+              </dd>
+              <p>
+                ApollOME vs. Nemotron-3.5-Embed; +14% vs. Qwen3-VL-Embedding and
+                +9% vs. WeMM-Embedding.
+              </p>
+            </div>
+          </dl>
+
+          <div class="impact-highlight reveal">
+            <div class="impact-highlight__value">
+              <span class="mono">Cloud foundation models</span>
+              <strong>32B / 8B</strong>
+            </div>
+            <p>
+              TrafficVLM cloud reasoning, ApollOME 100M+ omni-modal retrieval,
+              and on-device VLA deployment form one cloud-edge loop — recognized
+              with 🏆 2026 Q1 Individual Award and 🏆 2025 Q3 Team Project
+              Award.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 TAKEAWAYS ============ -->
+      <section class="retail-section" id="takeaways">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>06</span> What stayed with me</p>
+            <h2>Cloud scale. <em>Edge discipline.</em></h2>
+          </div>
+
+          <div class="takeaways">
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">01</span>
+              <h3>Design both sides together.</h3>
+              <p>
+                A 32B cloud model and an 87% on-device VLA are one system.
+                Distillation targets and vehicle constraints must shape cloud
+                training from day one.
+              </p>
+            </article>
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">02</span>
+              <h3>Data agents close the loop.</h3>
+              <p>
+                CrewAI bad-case triage, Data-RSI hard-case mining, and SynthData
+                turned failures into verified training records and lower manual
+                review cost.
+              </p>
+            </article>
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">03</span>
+              <h3>Reasoning must adapt.</h3>
+              <p>
+                Hybrid fast / slow reasoning and Meta-Action E2E aligned
+                cognition with low-level control, cutting planning error in
+                complex scenarios.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="case-cta">
+        <div class="container case-cta__inner reveal">
+          <div>
+            <p class="eyebrow case-cta__eyebrow">
+              <span>Next</span> Back to the portfolio
+            </p>
+            <h2>More systems from cloud <em>to the road.</em></h2>
+          </div>
+          <div class="case-cta__actions">
+            <a class="btn btn--dark btn--lg" href="index.html#experience">
+              See all experience
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 12 12 4M5.5 4H12v6.5" />
+              </svg>
+            </a>
+            <a class="btn btn--outline-dark btn--lg" href="index.html#contact">
+              Get in touch
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">L</span>
+          <span>© 2026 Lucas. Case study — AI for Cloud-Edge VLA.</span>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#research">Research</a>
+        </nav>
+        <a class="site-footer__top" href="#main">
+          Back to top
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 13.5v-10M4 7.5l4-4 4 4" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <script src="retail-case.js" defer></script>
+  </body>
+</html>
