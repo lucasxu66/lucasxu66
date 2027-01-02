@@ -24,6 +24,7 @@ An English personal homepage for **Lucas** — Senior R&D Engineer at Baidu work
 ├── driving-case.css    # Li Auto case-study page additions
 ├── mapping-case.css    # Alibaba/Amap case-study page additions
 ├── vla-cloud-case.css  # Baidu cloud-edge VLA case-study page additions
+├── analytics.js        # Baidu Tongji visitor analytics loader (ID placeholder)
 ├── retail-case.js      # Case-study reveal, counters, tilt, parallax, hero canvas
 ├── script.js           # Scrollspy, mobile menu, reveal animations, hero canvas, copy email
 ├── robots.txt          # Search engine directives + sitemap URL
@@ -77,6 +78,24 @@ python3 -m http.server 8765
 Then open: http://localhost:8765
 
 To verify the 404 page locally, visit: http://localhost:8765/404.html
+
+## Visitor Analytics
+
+The site uses **百度统计 (Baidu Tongji)** for private, dashboard-only visitor analytics — PV, UV, visitor region / IP attribution distribution, traffic sources, and real-time visitors. No analytics UI is exposed to visitors.
+
+1. Sign in at https://tongji.baidu.com and add `lucasxu66.github.io` as a site.
+2. Copy the hash after `hm.js?` from the generated tracking code.
+3. Open `analytics.js` and set:
+
+   ```js
+   var BAIDU_TONGJI_ID = "your_hash_here";
+   ```
+
+4. Commit and push. The loader is included on `index.html` and all case-study pages.
+
+While `BAIDU_TONGJI_ID` is empty, `analytics.js` exits immediately and makes **no third-party requests**. Baidu Tongji only exposes aggregated IP / region attribution in its dashboard (raw visitor IPs are not published on the site).
+
+> Prefer **51.LA**? The same single-file loader can be pointed at its script instead — replace the URL in `analytics.js` with your 51.LA tracking code.
 
 ## Deploy to GitHub Pages
 
