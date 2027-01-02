@@ -1,0 +1,219 @@
+/* ==========================================================================
+   AI for Mobility Trust — DiDi case study
+   Page-specific additions on top of styles.css + retail-case.css
+   ========================================================================== */
+
+.biometric-panel {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 460px;
+  padding: 14px;
+  border-radius: 26px;
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  background:
+    radial-gradient(120% 90% at 82% 6%, rgba(255, 107, 61, 0.16), transparent 55%),
+    linear-gradient(160deg, #131923, #0A0D13);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.biometric-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+/* Hero facts strip -------------------------------------------------------- */
+.hero-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(42px, 5vw, 64px) 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(244, 241, 234, 0.12);
+  border-radius: 20px;
+  background: rgba(244, 241, 234, 0.035);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.hero-fact {
+  padding: 20px 24px;
+  border-left: 1px solid rgba(244, 241, 234, 0.09);
+}
+
+.hero-fact:first-child {
+  border-left: 0;
+}
+
+.hero-fact dt {
+  font-size: 9.5px;
+  color: rgba(244, 241, 234, 0.45);
+}
+
+.hero-fact dd {
+  margin: 10px 0 0;
+  font-size: clamp(1.05rem, 1.55vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+  text-wrap: balance;
+}
+
+/* Wide figure in dark system section -------------------------------------- */
+.mobility-figure {
+  max-width: 100%;
+  margin: 26px 0 0;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(244, 241, 234, 0.12);
+  background: #080B10;
+  box-shadow: 0 34px 70px -42px rgba(0, 0, 0, 0.8);
+}
+
+.mobility-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Outcomes in dark safety section ----------------------------------------- */
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.outcome {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 26px;
+  border-radius: 20px;
+  border: 1px solid rgba(244, 241, 234, 0.11);
+  background: linear-gradient(160deg, rgba(244, 241, 234, 0.06), rgba(244, 241, 234, 0.025));
+}
+
+.outcome.tilt > * {
+  position: relative;
+  z-index: 1;
+}
+
+.outcome__num {
+  font-size: 9.5px;
+  color: var(--orange-light);
+}
+
+.outcome h3 {
+  margin-top: 14px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  color: var(--bone);
+}
+
+.outcome p {
+  margin-top: 10px;
+  font-size: 13.6px;
+  line-height: 1.68;
+  color: rgba(244, 241, 234, 0.58);
+}
+
+.outcome.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 107, 61, 0.15),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.outcome.tilt:hover::after {
+  opacity: 1;
+}
+
+/* Quote-style highlight --------------------------------------------------- */
+.impact-highlight--quote .impact-highlight__value strong {
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  white-space: normal;
+}
+
+/* Responsive -------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .biometric-panel {
+    justify-self: start;
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 960px) {
+  .outcomes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-fact {
+    border-left: 0;
+    border-top: 1px solid rgba(244, 241, 234, 0.09);
+  }
+
+  .hero-fact:nth-child(even) {
+    border-left: 1px solid rgba(244, 241, 234, 0.09);
+  }
+
+  .hero-fact:nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  .mobility-figure {
+    margin-top: 18px;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .biometric-panel {
+    padding: 9px;
+    border-radius: 20px;
+  }
+
+  .biometric-panel img {
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-fact,
+  .hero-fact:nth-child(even) {
+    border-left: 0;
+  }
+
+  .hero-fact {
+    border-top: 1px solid rgba(244, 241, 234, 0.09);
+  }
+
+  .hero-fact:first-child {
+    border-top: 0;
+  }
+}

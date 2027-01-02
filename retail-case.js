@@ -242,7 +242,7 @@
   /* ---------------------------------------------------------------------
      6. Hero data-flow canvas
      --------------------------------------------------------------------- */
-  const heroCanvas = $("#retailHeroCanvas");
+  const heroCanvas = $(".case-hero__canvas");
 
   if (heroCanvas) {
     const ctx = heroCanvas.getContext("2d");

@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      AI for Mobility Trust — Driver Verification &amp; Liveness | Lucas
+    </title>
+    <meta
+      name="description"
+      content="A DiDi case study: 1:1 driver face recognition, liveness detection, anti-spoofing, and risk signals designed to protect ride-hailing identity, platform integrity, and driver-passenger safety."
+    />
+    <meta name="author" content="Lucas" />
+    <meta name="theme-color" content="#0B0E14" />
+    <link
+      rel="canonical"
+      href="https://lucasxu66.github.io/ai-for-mobility-trust.html"
+    />
+
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://lucasxu66.github.io/ai-for-mobility-trust.html"
+    />
+    <meta
+      property="og:title"
+      content="AI for Mobility Trust — Driver Verification &amp; Liveness"
+    />
+    <meta
+      property="og:description"
+      content="How driver face matching, anti-spoofing, liveness detection, and risk signals work together to verify identity and protect every trip."
+    />
+    <meta
+      property="og:image"
+      content="https://lucasxu66.github.io/assets/og-cover.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI for Mobility Trust — Driver Verification &amp; Liveness"
+    />
+    <meta
+      name="twitter:description"
+      content="A DiDi case study on face recognition, anti-spoofing, and liveness detection for ride-hailing safety."
+    />
+    <meta
+      name="twitter:image"
+      content="https://lucasxu66.github.io/assets/og-cover.png"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="retail-case.css" />
+    <link rel="stylesheet" href="mobility-case.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="case-progress" aria-hidden="true"><i></i></div>
+
+    <header class="case-header">
+      <div class="container case-header__inner">
+        <a
+          class="case-header__brand"
+          href="index.html"
+          aria-label="Lucas — back to homepage"
+        >
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">L</span>
+          <span class="case-header__name">Lucas</span>
+          <span class="case-header__slash" aria-hidden="true">/</span>
+          <span class="mono case-header__label">Case Study</span>
+        </a>
+        <a class="case-header__back" href="index.html#experience">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M13 8H3M7 4 3 8l4 4" />
+          </svg>
+          Back to Experience
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="case-hero">
+        <div class="case-hero__bg" aria-hidden="true">
+          <canvas class="case-hero__canvas" id="mobilityHeroCanvas"></canvas>
+          <div class="case-hero__grid"></div>
+          <div class="case-hero__glow case-hero__glow--a"></div>
+          <div class="case-hero__glow case-hero__glow--b"></div>
+        </div>
+
+        <div class="container">
+          <div class="case-hero__inner">
+            <div class="case-hero__copy">
+              <p class="eyebrow eyebrow--light">
+                <span>AI for Mobility Trust</span> DiDi · 2018 — 2019
+              </p>
+              <h1>
+                Trust starts with
+                <em>the face at the wheel.</em>
+              </h1>
+              <p class="case-hero__lead">
+                Driver face comparison, liveness detection, and anti-spoofing
+                for ride-hailing — biometric checks designed to confirm the
+                right driver is behind the wheel, block presentation attacks,
+                and protect drivers and passengers.
+              </p>
+
+              <div class="case-hero__meta">
+                <div>
+                  <span class="mono">Role</span>
+                  <strong>Algorithm Engineer</strong>
+                </div>
+                <div>
+                  <span class="mono">Company</span>
+                  <strong class="case-company">
+                    <img
+                      src="assets/logos/didi.png"
+                      alt=""
+                      width="22"
+                      height="22"
+                    />
+                    DiDi
+                  </strong>
+                </div>
+                <div>
+                  <span class="mono">Timeline</span>
+                  <strong>2018 — 2019</strong>
+                </div>
+                <div>
+                  <span class="mono">Scope</span>
+                  <strong>Face recognition · Anti-spoofing · Liveness</strong>
+                </div>
+              </div>
+
+              <div class="case-hero__actions">
+                <a class="btn btn--primary btn--lg" href="#system">
+                  Explore the system
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 3v10M4 9l4 4 4-4" />
+                  </svg>
+                </a>
+                <a class="btn btn--ghost btn--lg" href="#safety">
+                  See what it protects
+                </a>
+              </div>
+            </div>
+
+            <figure class="biometric-panel reveal tilt">
+              <img
+                src="assets/mobility/liveness-scan.svg"
+                alt="Driver verification dashboard: a live face scan with facial landmarks, a 1:1 face match against the enrolled driver, liveness checks that pass a live face and block printed photos and screen replays, and combined risk signals."
+                width="760"
+                height="640"
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+          </div>
+
+          <dl class="hero-facts reveal">
+            <div class="hero-fact">
+              <dt class="mono">Driver verification</dt>
+              <dd>1:1 face match</dd>
+            </div>
+            <div class="hero-fact">
+              <dt class="mono">Anti-spoofing</dt>
+              <dd>Liveness &amp; attack defense</dd>
+            </div>
+            <div class="hero-fact">
+              <dt class="mono">Anti-cheat</dt>
+              <dd>Risk signals beyond a frame</dd>
+            </div>
+            <div class="hero-fact">
+              <dt class="mono">Safety loop</dt>
+              <dd>Review → retrain → re-verify</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ 01 PROBLEM ============ -->
+      <section class="retail-section" id="problem">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>01</span> The trust problem</p>
+            <h2>
+              A ride begins with
+              <em>a verified identity.</em>
+            </h2>
+            <p class="retail-head__lead">
+              On a ride-hailing platform, the driver behind the wheel is the
+              first line of physical safety. Identity fraud, account misuse, and
+              spoofing attacks make biometric verification an adversarial
+              problem — not just a recognition benchmark.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">01</span>
+              <h3>Real-world capture is messy</h3>
+              <p>
+                Lighting, pose, accessories, aging, and device differences
+                change how a face looks. Verification has to work across all of
+                them without turning every trip into friction.
+              </p>
+            </article>
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">02</span>
+              <h3>Spoofing is adversarial</h3>
+              <p>
+                A selfie is not proof of presence. Printed photos, replayed
+                screens, and other presentation attacks are designed to fool a
+                naive face matcher.
+              </p>
+            </article>
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">03</span>
+              <h3>Fraud adapts</h3>
+              <p>
+                Compromised accounts, account sharing, and coordinated abuse
+                don't look like a single bad image. Trust needs signals beyond
+                one frame — and a loop that keeps learning.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 SYSTEM ============ -->
+      <section class="retail-section retail-section--dark" id="system">
+        <div class="container">
+          <div class="retail-head retail-head--split reveal">
+            <div>
+              <p class="eyebrow eyebrow--light">
+                <span>02</span> System design
+              </p>
+              <h2>One trust loop, <em>four stages.</em></h2>
+            </div>
+            <p class="retail-head__lead">
+              Instead of treating face matching as an isolated model, the stack
+              combined live capture, 1:1 verification, anti-spoofing, and risk
+              decisions — with review outcomes feeding the next iteration.
+            </p>
+          </div>
+
+          <div class="loop-diagram">
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Stage 01</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.1-2h6.4l1.1 2h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12.5"
+                      r="3.2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>Capture &amp; quality</h3>
+              <p>
+                Guide a usable live capture and reject frames that cannot
+                support a reliable decision — blur, occlusion, and poor light.
+              </p>
+              <div class="loop-layer__chips">
+                <span>Quality gate</span>
+                <span>Capture guidance</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Stage 02</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                    <circle
+                      cx="12"
+                      cy="10.5"
+                      r="2.6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M7.5 17c.7-2 2.3-3 4.5-3s3.8 1 4.5 3"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>1:1 face matching</h3>
+              <p>
+                Compare the live capture against the enrolled driver template
+                using face-recognition embeddings and an operating threshold.
+              </p>
+              <div class="loop-layer__chips">
+                <span>Face detection</span>
+                <span>1:1 match</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Stage 03</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 3.5 19 6v5.6c0 4.2-2.8 7.3-7 8.9-4.2-1.6-7-4.7-7-8.9V6l7-2.5Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="m8.8 12 2.3 2.3 4.2-4.6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>Liveness &amp; anti-spoofing</h3>
+              <p>
+                Dedicated anti-spoofing models separate a live face from
+                presentation attacks such as printed photos and replayed
+                screens.
+              </p>
+              <div class="loop-layer__chips">
+                <span>Liveness</span>
+                <span>Anti-spoofing</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Stage 04</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M17.8 3.8v3.2h-3.2M6.2 20.2V17h3.2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>Risk decision &amp; feedback</h3>
+              <p>
+                Combine match, liveness, and contextual risk signals; route
+                uncertain cases for review and feed confirmed attacks back into
+                training.
+              </p>
+              <div class="loop-layer__chips">
+                <span>Risk signals</span>
+                <span>Review</span>
+                <span>Feedback</span>
+              </div>
+            </article>
+          </div>
+
+          <figure class="mobility-figure reveal tilt">
+            <img
+              src="assets/mobility/trust-loop.svg"
+              alt="Trust loop diagram: capture, 1:1 face match, liveness and anti-spoofing, and risk decision, with confirmed attacks and review outcomes feeding the next model and threshold update."
+              width="900"
+              height="420"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ 03 PILLARS ============ -->
+      <section class="retail-section" id="pillars">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>03</span> Algorithm pillars</p>
+            <h2>Verify the person. <em>Prove they are live.</em></h2>
+            <p class="retail-head__lead">
+              Three layers protected the identity check from everyday variation
+              and deliberate attacks: face matching, liveness detection, and a
+              broader risk layer that kept learning from what got through.
+            </p>
+          </div>
+
+          <div class="case-pillars">
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">01</span>
+              <div class="case-pillar__body">
+                <h3>Match the driver: 1:1 face recognition</h3>
+                <p>
+                  A driver verification check asks a precise question: does this
+                  live capture match the enrolled driver? The face pipeline
+                  turns raw camera frames into a reliable comparison signal.
+                </p>
+                <div class="vision-grid">
+                  <div class="vision-card tilt">
+                    <span class="mono">Detect &amp; align</span>
+                    <strong>Find the face</strong>
+                    <p>
+                      Locate the face, normalize pose and scale, and reject
+                      captures that are too degraded to judge.
+                    </p>
+                  </div>
+                  <div class="vision-card tilt">
+                    <span class="mono">Represent</span>
+                    <strong>Build a stable embedding</strong>
+                    <p>
+                      Map the aligned face into an embedding that stays stable
+                      across lighting, expression, and device variation.
+                    </p>
+                  </div>
+                  <div class="vision-card tilt">
+                    <span class="mono">Compare 1:1</span>
+                    <strong>Decide with thresholds</strong>
+                    <p>
+                      Score the live capture against the enrolled driver
+                      template, tuning thresholds for the balance between
+                      security and friction.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">02</span>
+              <div class="case-pillar__body">
+                <h3>Prove presence: liveness &amp; anti-spoofing</h3>
+                <p>
+                  A face matcher answers whether two faces look alike; it does
+                  not prove a live person is present. I worked on anti-spoofing
+                  and liveness models that treated presentation attacks — such
+                  as printed photos and replayed screens — as their own
+                  detection problem, separate from identity matching.
+                </p>
+                <figure class="pillar-media">
+                  <img
+                    src="assets/mobility/anti-spoof.svg"
+                    alt="Anti-spoofing comparison: a live face passes liveness checks while a printed photo and screen replay are flagged and blocked before the face match is trusted."
+                    width="900"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+            </article>
+
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">03</span>
+              <div class="case-pillar__body">
+                <h3>Stop misuse: risk signals &amp; a defense loop</h3>
+                <p>
+                  Biometric scores became more useful when combined with
+                  context. The risk layer looked at face match, liveness, and
+                  surrounding signals to flag suspicious sessions — and turned
+                  confirmed attacks into new training data and threshold
+                  updates.
+                </p>
+                <div class="vision-grid">
+                  <div class="vision-card tilt">
+                    <span class="mono">Combine signals</span>
+                    <strong>Beyond a single score</strong>
+                    <p>
+                      Pair biometric confidence with device, behavior, and
+                      session context to surface anomalies.
+                    </p>
+                  </div>
+                  <div class="vision-card tilt">
+                    <span class="mono">Route uncertainty</span>
+                    <strong>Review where it matters</strong>
+                    <p>
+                      Send low-confidence or suspicious cases to additional
+                      checks or manual review instead of forcing a binary
+                      answer.
+                    </p>
+                  </div>
+                  <div class="vision-card tilt">
+                    <span class="mono">Feed the defense</span>
+                    <strong>Learn from attacks</strong>
+                    <p>
+                      Confirmed spoofs and misuse patterns flow back into data,
+                      models, and operating thresholds.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 LIFECYCLE ============ -->
+      <section class="retail-section retail-section--sand" id="lifecycle">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>04</span> Trust lifecycle</p>
+            <h2>Designed around <em>the driver identity.</em></h2>
+            <p class="retail-head__lead">
+              A biometric check is not a one-time gate. The system was
+              structured to protect identity across the moments that matter —
+              from enrollment to the next attack.
+            </p>
+          </div>
+
+          <ol class="playbook">
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 01</span>
+              <h3>Enroll</h3>
+              <p>
+                Anchor the driver's identity to a verified template used for 1:1
+                face comparison on later checks.
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 02</span>
+              <h3>Verify</h3>
+              <p>
+                Match the live capture against the enrolled driver with liveness
+                detection before identity is trusted for a trip.
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 03</span>
+              <h3>Challenge</h3>
+              <p>
+                Use additional checks or review when biometric confidence is low
+                or risk signals look unusual.
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 04</span>
+              <h3>Adapt</h3>
+              <p>
+                Feed confirmed spoof attempts and misuse patterns back into
+                models and operating thresholds.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 05 SAFETY ============ -->
+      <section class="retail-section retail-section--dark" id="safety">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow eyebrow--light">
+              <span>05</span> What it protected
+            </p>
+            <h2>Trust that <em>travels with the trip.</em></h2>
+            <p class="retail-head__lead">
+              The work sat at the intersection of biometrics, adversarial
+              security, and ride-hailing safety — three outcomes had to hold at
+              the same time.
+            </p>
+          </div>
+
+          <div class="outcomes">
+            <article class="outcome reveal tilt">
+              <span class="outcome__num mono">01</span>
+              <h3>Driver identity</h3>
+              <p>
+                1:1 face matching aimed to confirm the enrolled driver is the
+                person behind the wheel — not just any face that looks similar.
+              </p>
+            </article>
+            <article class="outcome reveal tilt">
+              <span class="outcome__num mono">02</span>
+              <h3>Liveness &amp; anti-spoofing</h3>
+              <p>
+                Dedicated liveness checks aimed to block printed photos,
+                replayed screens, and other presentation attacks before a match
+                was trusted.
+              </p>
+            </article>
+            <article class="outcome reveal tilt">
+              <span class="outcome__num mono">03</span>
+              <h3>Platform integrity &amp; safety</h3>
+              <p>
+                Risk signals and review workflows aimed to curb account misuse
+                and reduce fraud risk for both drivers and passengers.
+              </p>
+            </article>
+          </div>
+
+          <div class="impact-highlight impact-highlight--quote reveal">
+            <div class="impact-highlight__value">
+              <span class="mono">Design principle</span>
+              <strong>A match is not enough.</strong>
+            </div>
+            <p>
+              The face must belong to the right driver — and it must be live.
+              Face matching, liveness detection, and risk signals worked
+              together before trust was granted.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 TAKEAWAYS ============ -->
+      <section class="retail-section" id="takeaways">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>06</span> What stayed with me</p>
+            <h2>Biometrics is a <em>security system.</em></h2>
+          </div>
+
+          <div class="takeaways">
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">01</span>
+              <h3>Liveness is part of identity.</h3>
+              <p>
+                A face matcher without anti-spoofing can be defeated by a photo.
+                Liveness had to be treated as a first-class problem, not an
+                afterthought.
+              </p>
+            </article>
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">02</span>
+              <h3>Thresholds are product decisions.</h3>
+              <p>
+                Every operating threshold trades security against friction. Good
+                verification design makes that trade-off explicit and
+                measurable.
+              </p>
+            </article>
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">03</span>
+              <h3>Adversaries don't stand still.</h3>
+              <p>
+                Spoofing techniques evolve. Confirmed attacks, review outcomes,
+                and fresh data have to feed the models and thresholds
+                continuously.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="case-cta">
+        <div class="container case-cta__inner reveal">
+          <div>
+            <p class="eyebrow case-cta__eyebrow">
+              <span>Next</span> Back to the portfolio
+            </p>
+            <h2>More systems built for <em>the real world.</em></h2>
+          </div>
+          <div class="case-cta__actions">
+            <a class="btn btn--dark btn--lg" href="index.html#experience">
+              See all experience
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 12 12 4M5.5 4H12v6.5" />
+              </svg>
+            </a>
+            <a class="btn btn--outline-dark btn--lg" href="index.html#contact">
+              Get in touch
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">L</span>
+          <span>© 2026 Lucas. Case study — AI for Mobility Trust.</span>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#research">Research</a>
+        </nav>
+        <a class="site-footer__top" href="#main">
+          Back to top
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 13.5v-10M4 7.5l4-4 4 4" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <script src="retail-case.js" defer></script>
+  </body>
+</html>

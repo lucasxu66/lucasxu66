@@ -13,10 +13,12 @@ An English personal homepage for **Lucas** — Senior R&D Engineer at Baidu work
 .
 ├── index.html          # Main single-page site (all content lives here)
 ├── ai-in-new-retail.html # Bianlifeng smart-retail case study page
+├── ai-for-mobility-trust.html # DiDi driver verification & liveness case study page
 ├── 404.html            # Custom GitHub Pages 404 page
 ├── styles.css          # Design system, layout, responsive rules, animations
-├── retail-case.css     # Case study page styles (AI for Retail Intelligence)
-├── retail-case.js      # Case study reveal, counters, tilt, parallax, hero canvas
+├── retail-case.css     # Shared case-study styles (retail + mobility pages)
+├── mobility-case.css   # DiDi case-study page additions
+├── retail-case.js      # Case-study reveal, counters, tilt, parallax, hero canvas
 ├── script.js           # Scrollspy, mobile menu, reveal animations, hero canvas, copy email
 ├── robots.txt          # Search engine directives + sitemap URL
 ├── sitemap.xml         # Sitemap for https://lucasxu66.github.io/
@@ -33,6 +35,10 @@ An English personal homepage for **Lucas** — Senior R&D Engineer at Baidu work
     │   ├── shelf-vision.svg
     │   ├── decision-engine.svg
     │   └── data-loop.svg
+    ├── mobility/       # Animated SVG illustrations for the mobility-trust case study
+    │   ├── liveness-scan.svg
+    │   ├── trust-loop.svg
+    │   └── anti-spoof.svg
     ├── slides/         # Talk slide decks and reference decks
     │   ├── SLIDES_Vision_Language_Action_Model_for_End2End_Autonomous_Driving.pdf
     │   └── From Digitization, Decision to Execution The Role of 360 Vision in Brick and Mortar Convenience Retail Operation.pdf

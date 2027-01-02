@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" role="img" aria-labelledby="livenessTitle livenessDesc">
+  <title id="livenessTitle">Driver face match and liveness check</title>
+  <desc id="livenessDesc">A driver verification dashboard showing a live face scan with facial landmarks, a one-to-one face match against the enrolled driver, liveness and anti-spoofing checks that block printed photos and screen replays, and combined risk signals.</desc>
+  <defs>
+    <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A24"/>
+      <stop offset="0.6" stop-color="#0B0F16"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <radialGradient id="lgorange" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FF6B3D" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#FF6B3D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lgcyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lgscan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#7AD9E8" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lgtrail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0.16"/>
+    </linearGradient>
+    <pattern id="lggrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V38" fill="none" stroke="#F4F1EA" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <filter id="lgglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1.4px; }
+      .sans { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
+      .scan { animation: scanY 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+      .dot-pulse { animation: dotPulse 2.4s ease-in-out infinite; }
+      .dot-p2 { animation: dotPulse 2.4s ease-in-out 0.5s infinite; }
+      .dot-p3 { animation: dotPulse 2.4s ease-in-out 1s infinite; }
+      .pulse { animation: softPulse 2.8s ease-in-out infinite; }
+      .pulse-d2 { animation: softPulse 2.8s ease-in-out 0.9s infinite; }
+      .live-dot { animation: blink 1.8s ease-in-out infinite; }
+      .ring { stroke-dasharray: 150 200; animation: ringDraw 3s cubic-bezier(0.22, 0.61, 0.36, 1) infinite alternate; }
+      @keyframes scanY { from { transform: translateY(0); } to { transform: translateY(248px); } }
+      @keyframes dotPulse { 0%, 100% { opacity: 0.3; r: 3; } 50% { opacity: 1; r: 4.5; } }
+      @keyframes softPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @keyframes ringDraw { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .scan, .dot-pulse, .dot-p2, .dot-p3, .pulse, .pulse-d2, .live-dot, .ring { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="760" height="640" fill="url(#lgbg)"/>
+  <rect width="760" height="640" fill="url(#lggrid)"/>
+  <circle cx="250" cy="300" r="280" fill="url(#lgcyan)"/>
+  <circle cx="610" cy="120" r="220" fill="url(#lgorange)"/>
+
+  <!-- Header -->
+  <g>
+    <circle class="live-dot" cx="46" cy="40" r="5" fill="#FF6B3D"/>
+    <text class="mono" x="62" y="45" fill="#F4F1EA" fill-opacity="0.72" font-size="13">IDENTITY CHECK · DRIVER VERIFICATION</text>
+    <g transform="translate(560 22)">
+      <rect width="164" height="36" rx="18" fill="#F4F1EA" fill-opacity="0.06" stroke="#F4F1EA" stroke-opacity="0.16"/>
+      <circle class="live-dot" cx="20" cy="18" r="3.5" fill="#B9E08B"/>
+      <text class="mono" x="33" y="23" fill="#E7F5D8" font-size="10" letter-spacing="1.2">LIVENESS ACTIVE</text>
+    </g>
+  </g>
+
+  <!-- Face viewport -->
+  <g>
+    <rect x="36" y="80" width="420" height="462" rx="20" fill="#0A0E15" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <rect x="52" y="96" width="388" height="430" rx="14" fill="#080C12" stroke="#F4F1EA" stroke-opacity="0.07"/>
+
+    <!-- shoulders / neck -->
+    <path d="M98 512C114 466 164 440 246 440C328 440 378 466 394 512" fill="none" stroke="#F4F1EA" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+    <path d="M214 420V458M278 420V458" fill="none" stroke="#F4F1EA" stroke-opacity="0.16" stroke-width="2"/>
+
+    <!-- head outline -->
+    <path d="M246 118C178 118 136 166 136 232C136 288 156 340 188 370C206 388 224 414 246 424C268 414 286 388 304 370C336 340 356 288 356 232C356 166 314 118 246 118Z" fill="#F4F1EA" fill-opacity="0.025" stroke="#7AD9E8" stroke-opacity="0.52" stroke-width="2"/>
+    <path d="M138 224C142 154 180 114 246 114C312 114 350 154 354 224" fill="none" stroke="#F4F1EA" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="4 7"/>
+
+    <!-- brows & eyes -->
+    <path d="M184 222Q206 214 228 222M264 222Q286 214 308 222" fill="none" stroke="#F4F1EA" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="206" cy="240" rx="17" ry="8" fill="none" stroke="#F4F1EA" stroke-opacity="0.65" stroke-width="1.8"/>
+    <ellipse cx="286" cy="240" rx="17" ry="8" fill="none" stroke="#F4F1EA" stroke-opacity="0.65" stroke-width="1.8"/>
+    <circle cx="206" cy="240" r="3.4" fill="#7AD9E8"/>
+    <circle cx="286" cy="240" r="3.4" fill="#7AD9E8"/>
+
+    <!-- nose & mouth -->
+    <path d="M246 250L242 294Q246 302 255 298" fill="none" stroke="#F4F1EA" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M214 336Q246 350 278 336" fill="none" stroke="#F4F1EA" stroke-opacity="0.5" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- mesh lines -->
+    <g stroke="#7AD9E8" stroke-opacity="0.28" stroke-width="1">
+      <path d="M246 152 162 198 206 240 246 250 286 240 330 198 246 152Z"/>
+      <path d="M206 240 176 300 214 336 246 250 278 336 316 300 286 240"/>
+      <path d="M176 300 246 398 316 300M246 398 246 336M162 198 176 300M330 198 316 300"/>
+    </g>
+
+    <!-- landmarks -->
+    <g fill="#FF8A61" filter="url(#lgglow)">
+      <circle class="dot-pulse" cx="246" cy="152" r="3.8"/>
+      <circle class="dot-p2" cx="162" cy="198" r="3.4"/>
+      <circle class="dot-p3" cx="330" cy="198" r="3.4"/>
+      <circle class="dot-pulse" cx="206" cy="240" r="3.4"/>
+      <circle class="dot-p2" cx="286" cy="240" r="3.4"/>
+      <circle class="dot-p3" cx="246" cy="250" r="3.4"/>
+      <circle class="dot-pulse" cx="176" cy="300" r="3.4"/>
+      <circle class="dot-p2" cx="316" cy="300" r="3.4"/>
+      <circle class="dot-p3" cx="214" cy="336" r="3.4"/>
+      <circle class="dot-pulse" cx="278" cy="336" r="3.4"/>
+      <circle class="dot-p2" cx="246" cy="398" r="3.8"/>
+    </g>
+
+    <!-- bounding brackets -->
+    <g stroke="#FF8A61" stroke-width="2.4" fill="none" stroke-linecap="round">
+      <path d="M118 116h26M118 116v26"/>
+      <path d="M374 116h-26M374 116v26"/>
+      <path d="M118 504h26M118 504v-26"/>
+      <path d="M374 504h-26M374 504v-26"/>
+    </g>
+
+    <!-- scan line -->
+    <g class="scan">
+      <rect x="58" y="128" width="376" height="2" fill="url(#lgscan)" filter="url(#lgglow)"/>
+      <rect x="58" y="66" width="376" height="62" fill="url(#lgtrail)"/>
+    </g>
+
+    <!-- viewport HUD -->
+    <text class="mono" x="68" y="122" fill="#F4F1EA" fill-opacity="0.5" font-size="9">LIVE CAPTURE</text>
+    <text class="mono" x="68" y="512" fill="#F4F1EA" fill-opacity="0.42" font-size="8.5">LANDMARK MESH · QUALITY GATE</text>
+    <text class="mono" x="428" y="512" text-anchor="end" fill="#9FE4EE" fill-opacity="0.72" font-size="8.5">1:1 SCAN</text>
+  </g>
+
+  <!-- Right panel -->
+  <g>
+    <!-- Face match -->
+    <rect x="482" y="80" width="242" height="132" rx="16" fill="#10151D" stroke="#7AD9E8" stroke-opacity="0.24"/>
+    <text class="mono" x="500" y="106" fill="#FFB59B" font-size="9.5">1:1 FACE MATCH</text>
+    <circle cx="540" cy="158" r="26" fill="none" stroke="#F4F1EA" stroke-opacity="0.1" stroke-width="4"/>
+    <circle class="ring" cx="540" cy="158" r="26" fill="none" stroke="#7AD9E8" stroke-width="4" stroke-linecap="round" transform="rotate(-90 540 158)" filter="url(#lgglow)"/>
+    <path d="m530 158 7 7 13-15" fill="none" stroke="#DDF8FC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="sans" x="586" y="152" font-size="16" font-weight="700" fill="#F4F1EA">MATCH</text>
+    <text class="sans" x="586" y="170" font-size="10.5" fill="#F4F1EA" fill-opacity="0.5">Live capture ↔</text>
+    <text class="sans" x="586" y="185" font-size="10.5" fill="#F4F1EA" fill-opacity="0.5">enrolled driver</text>
+    <text class="mono" x="500" y="204" fill="#F4F1EA" fill-opacity="0.35" font-size="8">EMBEDDING COMPARISON · THRESHOLD GATE</text>
+
+    <!-- Liveness -->
+    <rect x="482" y="226" width="242" height="188" rx="16" fill="#10151D" stroke="#FF8A61" stroke-opacity="0.24"/>
+    <text class="mono" x="500" y="252" fill="#FFB59B" font-size="9.5">LIVENESS · ANTI-SPOOFING</text>
+
+    <g class="pulse">
+      <rect x="498" y="266" width="210" height="38" rx="10" fill="#B9E08B" fill-opacity="0.1" stroke="#B9E08B" stroke-opacity="0.32"/>
+    </g>
+    <path d="m512 281 5 5 9-11" fill="none" stroke="#D8EFC4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="sans" x="536" y="291" font-size="12" font-weight="600" fill="#F4F1EA">Live face</text>
+    <rect x="646" y="276" width="52" height="18" rx="9" fill="#B9E08B" fill-opacity="0.18"/>
+    <text class="mono" x="672" y="289" text-anchor="middle" fill="#D8EFC4" font-size="8">LIVE</text>
+
+    <g class="pulse-d2">
+      <rect x="498" y="312" width="210" height="38" rx="10" fill="#FF6B3D" fill-opacity="0.06" stroke="#FF8A61" stroke-opacity="0.2"/>
+    </g>
+    <rect x="512" y="326" width="12" height="11" rx="2" fill="none" stroke="#FFB59B" stroke-opacity="0.8" stroke-width="1.4"/>
+    <circle cx="518" cy="331" r="2.2" fill="#FFB59B" fill-opacity="0.75"/>
+    <text class="sans" x="536" y="337" font-size="12" font-weight="600" fill="#F4F1EA" fill-opacity="0.62">Printed photo</text>
+    <rect x="634" y="322" width="64" height="18" rx="9" fill="#FF6B3D" fill-opacity="0.16"/>
+    <text class="mono" x="666" y="335" text-anchor="middle" fill="#FFB59B" font-size="8">BLOCKED</text>
+
+    <g class="pulse">
+      <rect x="498" y="358" width="210" height="38" rx="10" fill="#FF6B3D" fill-opacity="0.06" stroke="#FF8A61" stroke-opacity="0.2"/>
+    </g>
+    <rect x="512" y="371" width="13" height="12" rx="2" fill="none" stroke="#FFB59B" stroke-opacity="0.8" stroke-width="1.4"/>
+    <path d="m517 374 3 3 4-5" fill="none" stroke="#FFB59B" stroke-opacity="0.8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="sans" x="536" y="383" font-size="12" font-weight="600" fill="#F4F1EA" fill-opacity="0.62">Screen replay</text>
+    <rect x="634" y="368" width="64" height="18" rx="9" fill="#FF6B3D" fill-opacity="0.16"/>
+    <text class="mono" x="666" y="381" text-anchor="middle" fill="#FFB59B" font-size="8">BLOCKED</text>
+
+    <!-- Risk decision -->
+    <rect x="482" y="430" width="242" height="112" rx="16" fill="#10151D" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <text class="mono" x="500" y="454" fill="#FFB59B" font-size="9.5">SIGNALS COMBINED</text>
+    <g transform="translate(500 466)">
+      <rect width="62" height="22" rx="11" fill="#7AD9E8" fill-opacity="0.12" stroke="#7AD9E8" stroke-opacity="0.3"/>
+      <text class="mono" x="31" y="15" text-anchor="middle" fill="#BFEFF6" font-size="8">FACE</text>
+      <rect x="70" width="72" height="22" rx="11" fill="#B9E08B" fill-opacity="0.12" stroke="#B9E08B" stroke-opacity="0.3"/>
+      <text class="mono" x="106" y="15" text-anchor="middle" fill="#D8EFC4" font-size="8">LIVENESS</text>
+      <rect x="150" width="62" height="22" rx="11" fill="#FF6B3D" fill-opacity="0.12" stroke="#FF8A61" stroke-opacity="0.3"/>
+      <text class="mono" x="181" y="15" text-anchor="middle" fill="#FFB59B" font-size="8">RISK</text>
+    </g>
+    <text class="sans" x="500" y="514" font-size="10.5" fill="#F4F1EA" fill-opacity="0.5">Face match + liveness + session context</text>
+    <path d="M676 524h22m0 0-6-5m6 5-6 5" fill="none" stroke="#FF8A61" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Footer strip -->
+  <g transform="translate(36 562)">
+    <rect width="688" height="46" rx="14" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.1"/>
+    <text class="mono" x="18" y="28" fill="#F4F1EA" fill-opacity="0.62" font-size="9.5">VERIFY THE DRIVER</text>
+    <path d="M142 23h22m0 0-6-5m6 5-6 5" fill="none" stroke="#FF8A61" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="mono" x="176" y="28" fill="#F4F1EA" fill-opacity="0.62" font-size="9.5">PROVE LIVENESS</text>
+    <path d="M300 23h22m0 0-6-5m6 5-6 5" fill="none" stroke="#FF8A61" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="mono" x="334" y="28" fill="#FFB59B" font-size="9.5">PROTECT THE TRIP</text>
+    <text class="mono" x="672" y="28" text-anchor="end" fill="#F4F1EA" fill-opacity="0.35" font-size="8.5">1:1 · LIVENESS · ANTI-SPOOFING</text>
+  </g>
+</svg>

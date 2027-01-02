@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="trustTitle trustDesc">
+  <title id="trustTitle">Driver identity trust loop</title>
+  <desc id="trustDesc">A four-stage loop for ride-hailing identity: capture a usable live image, run 1:1 face matching against the enrolled driver, check liveness and anti-spoofing, then combine risk signals into a decision while review outcomes and confirmed attacks feed the next model iteration.</desc>
+  <defs>
+    <linearGradient id="tlbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A24"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <radialGradient id="tlglow" cx="50%" cy="30%" r="65%">
+      <stop offset="0" stop-color="#FF6B3D" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FF6B3D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tlglow2" cx="20%" cy="100%" r="55%">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="tlgrid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#F4F1EA" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="tlArrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#FF8A61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="tlArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#7AD9E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="tlglowF" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1.4px; }
+      .sans { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
+      .dash { stroke-dasharray: 6 8; animation: dashMove 2s linear infinite; }
+      .dash-slow { stroke-dasharray: 7 11; animation: dashMove 3.2s linear infinite; }
+      .pulse { animation: softPulse 2.8s ease-in-out infinite; }
+      .pulse-d2 { animation: softPulse 2.8s ease-in-out 0.7s infinite; }
+      .pulse-d3 { animation: softPulse 2.8s ease-in-out 1.4s infinite; }
+      .pulse-d4 { animation: softPulse 2.8s ease-in-out 2.1s infinite; }
+      .dot { animation: blink 1.8s ease-in-out infinite; }
+      @keyframes dashMove { to { stroke-dashoffset: -28; } }
+      @keyframes softPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .dash, .dash-slow, .pulse, .pulse-d2, .pulse-d3, .pulse-d4, .dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="420" fill="url(#tlbg)"/>
+  <rect width="900" height="420" fill="url(#tlgrid)"/>
+  <circle cx="450" cy="80" r="300" fill="url(#tlglow)"/>
+  <circle cx="160" cy="390" r="260" fill="url(#tlglow2)"/>
+
+  <!-- Header -->
+  <g>
+    <circle class="dot" cx="36" cy="34" r="5" fill="#FF6B3D"/>
+    <text class="mono" x="52" y="39" fill="#F4F1EA" fill-opacity="0.68" font-size="13">TRUST LOOP · DRIVER IDENTITY</text>
+    <text class="mono" x="868" y="39" text-anchor="end" fill="#F4F1EA" fill-opacity="0.36" font-size="10.5">CAPTURE → MATCH → LIVENESS → DECIDE</text>
+  </g>
+
+  <!-- Stage 1 -->
+  <g>
+    <g class="pulse">
+      <rect x="34" y="76" width="194" height="188" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#F4F1EA" stroke-opacity="0.14"/>
+    </g>
+    <rect x="52" y="94" width="34" height="34" rx="10" fill="#FF6B3D" fill-opacity="0.14" stroke="#FF8A61" stroke-opacity="0.4"/>
+    <path d="M60 109h18v5H60zM63 105h12v3H63z" fill="none" stroke="#FFB59B" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="69" cy="111.5" r="2.6" fill="none" stroke="#FFB59B" stroke-width="1.3"/>
+    <text class="mono" x="100" y="106" fill="#FFB59B" font-size="9.5">STAGE 01</text>
+    <text class="sans" x="100" y="123" font-size="15" font-weight="700" fill="#F4F1EA">Capture</text>
+    <text class="sans" x="52" y="152" font-size="10" fill="#F4F1EA" fill-opacity="0.58">Guide a usable live capture</text>
+    <text class="sans" x="52" y="167" font-size="10" fill="#F4F1EA" fill-opacity="0.58">and reject blur, occlusion,</text>
+    <text class="sans" x="52" y="182" font-size="10" fill="#F4F1EA" fill-opacity="0.58">and poor light.</text>
+    <g transform="translate(52 206)">
+      <rect width="76" height="22" rx="11" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.14"/>
+      <text class="mono" x="38" y="15" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.64" font-size="8">QUALITY GATE</text>
+    </g>
+  </g>
+
+  <!-- Stage 2 -->
+  <g>
+    <g class="pulse-d2">
+      <rect x="247" y="76" width="194" height="188" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#F4F1EA" stroke-opacity="0.14"/>
+    </g>
+    <rect x="265" y="94" width="34" height="34" rx="10" fill="#7AD9E8" fill-opacity="0.14" stroke="#7AD9E8" stroke-opacity="0.4"/>
+    <path d="M276 105v12M288 105v12M282 111v12" fill="none" stroke="#B8EFF7" stroke-width="1.4" stroke-linecap="round"/>
+    <text class="mono" x="313" y="106" fill="#FFB59B" font-size="9.5">STAGE 02</text>
+    <text class="sans" x="313" y="123" font-size="15" font-weight="700" fill="#F4F1EA">Face match</text>
+    <text class="sans" x="265" y="152" font-size="10" fill="#F4F1EA" fill-opacity="0.58">Compare the live capture</text>
+    <text class="sans" x="265" y="167" font-size="10" fill="#F4F1EA" fill-opacity="0.58">against the enrolled driver</text>
+    <text class="sans" x="265" y="182" font-size="10" fill="#F4F1EA" fill-opacity="0.58">with a 1:1 embedding match.</text>
+    <g transform="translate(265 206)">
+      <rect width="66" height="22" rx="11" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.14"/>
+      <text class="mono" x="33" y="15" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.64" font-size="8">1:1 MATCH</text>
+      <rect x="74" width="74" height="22" rx="11" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.14"/>
+      <text class="mono" x="111" y="15" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.64" font-size="8">THRESHOLD</text>
+    </g>
+  </g>
+
+  <!-- Stage 3 -->
+  <g>
+    <g class="pulse-d3">
+      <rect x="460" y="76" width="194" height="188" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#FF8A61" stroke-opacity="0.26"/>
+    </g>
+    <rect x="478" y="94" width="34" height="34" rx="10" fill="#B9E08B" fill-opacity="0.13" stroke="#B9E08B" stroke-opacity="0.38"/>
+    <path d="M495 102l9 4v7c0 6-4 10-9 12-5-2-9-6-9-12v-7l9-4Z" fill="none" stroke="#D8EFC4" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="m491 112 3.2 3.2 5.6-6" fill="none" stroke="#D8EFC4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="mono" x="526" y="106" fill="#FFB59B" font-size="9.5">STAGE 03</text>
+    <text class="sans" x="526" y="123" font-size="15" font-weight="700" fill="#F4F1EA">Liveness</text>
+    <text class="sans" x="478" y="152" font-size="10" fill="#F4F1EA" fill-opacity="0.58">Separate live faces from</text>
+    <text class="sans" x="478" y="167" font-size="10" fill="#F4F1EA" fill-opacity="0.58">printed photos, replayed</text>
+    <text class="sans" x="478" y="182" font-size="10" fill="#F4F1EA" fill-opacity="0.58">screens, and spoof artifacts.</text>
+    <g transform="translate(478 206)">
+      <rect width="72" height="22" rx="11" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.14"/>
+      <text class="mono" x="36" y="15" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.64" font-size="8">LIVENESS</text>
+      <rect x="80" width="72" height="22" rx="11" fill="#FF6B3D" fill-opacity="0.08" stroke="#FF8A61" stroke-opacity="0.26"/>
+      <text class="mono" x="116" y="15" text-anchor="middle" fill="#FFB59B" font-size="8">ANTI-SPOOF</text>
+    </g>
+  </g>
+
+  <!-- Stage 4 -->
+  <g>
+    <g class="pulse-d4">
+      <rect x="673" y="76" width="194" height="188" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#F4F1EA" stroke-opacity="0.14"/>
+    </g>
+    <rect x="691" y="94" width="34" height="34" rx="10" fill="#FF6B3D" fill-opacity="0.14" stroke="#FF8A61" stroke-opacity="0.4"/>
+    <path d="M700 114a8 8 0 0 1 13.5-5.5M714 102v6.5h-6.5M714 110a8 8 0 0 1-13.5 5.5M700 122v-6.5h6.5" fill="none" stroke="#FFB59B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="mono" x="739" y="106" fill="#FFB59B" font-size="9.5">STAGE 04</text>
+    <text class="sans" x="739" y="123" font-size="15" font-weight="700" fill="#F4F1EA">Decide</text>
+    <text class="sans" x="691" y="152" font-size="10" fill="#F4F1EA" fill-opacity="0.58">Combine match, liveness,</text>
+    <text class="sans" x="691" y="167" font-size="10" fill="#F4F1EA" fill-opacity="0.58">and risk into a trust decision;</text>
+    <text class="sans" x="691" y="182" font-size="10" fill="#F4F1EA" fill-opacity="0.58">flag unclear cases for review.</text>
+    <g transform="translate(691 206)">
+      <rect width="70" height="22" rx="11" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.14"/>
+      <text class="mono" x="35" y="15" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.64" font-size="8">RISK SIGNALS</text>
+      <rect x="78" width="68" height="22" rx="11" fill="#7AD9E8" fill-opacity="0.08" stroke="#7AD9E8" stroke-opacity="0.26"/>
+      <text class="mono" x="112" y="15" text-anchor="middle" fill="#BFEFF6" font-size="8">FEEDBACK</text>
+    </g>
+  </g>
+
+  <!-- Forward arrows -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path class="dash" d="M230 150h14" stroke="#FF8A61" stroke-opacity="0.85" marker-end="url(#tlArrowOrange)"/>
+    <path class="dash" d="M443 150h14" stroke="#FF8A61" stroke-opacity="0.85" marker-end="url(#tlArrowOrange)"/>
+    <path class="dash" d="M656 150h14" stroke="#FF8A61" stroke-opacity="0.85" marker-end="url(#tlArrowOrange)"/>
+  </g>
+
+  <!-- Loop back -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path class="dash-slow" d="M770 264C770 298 736 308 684 308H216C164 308 130 298 130 264" stroke="#7AD9E8" stroke-opacity="0.68" marker-end="url(#tlArrowCyan)"/>
+    <circle r="4.5" fill="#7AD9E8" filter="url(#tlglowF)">
+      <animateMotion dur="4.6s" repeatCount="indefinite" path="M770 264C770 298 736 308 684 308H216C164 308 130 298 130 264"/>
+    </circle>
+    <text class="mono" x="450" y="331" text-anchor="middle" fill="#9FE4EE" fill-opacity="0.72" font-size="9.5" letter-spacing="1.4">CONFIRMED ATTACKS &amp; REVIEW OUTCOMES FEED THE NEXT MODEL &amp; THRESHOLD UPDATE</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(34 352)">
+    <rect width="832" height="42" rx="12" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.1"/>
+    <text class="mono" x="16" y="26" fill="#F4F1EA" fill-opacity="0.62" font-size="9">FACE MATCH + LIVENESS + RISK → ONE TRUST DECISION</text>
+    <text class="mono" x="816" y="26" text-anchor="end" fill="#FFB59B" font-size="8.5">PROTECT DRIVERS &amp; PASSENGERS</text>
+  </g>
+</svg>

@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="spoofTitle spoofDesc">
+  <title id="spoofTitle">Liveness and anti-spoofing signals</title>
+  <desc id="spoofDesc">A comparison of live-face liveness signals against presentation attacks: printed photos and screen replays are flagged and blocked before a face match is trusted.</desc>
+  <defs>
+    <linearGradient id="asbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A24"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <radialGradient id="asglow" cx="25%" cy="35%" r="55%">
+      <stop offset="0" stop-color="#B9E08B" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#B9E08B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="asglow2" cx="82%" cy="70%" r="55%">
+      <stop offset="0" stop-color="#FF6B3D" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#FF6B3D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="asscan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#7AD9E8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="asgrid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#F4F1EA" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <filter id="asglowF" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1.4px; }
+      .sans { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
+      .pulse { animation: softPulse 2.8s ease-in-out infinite; }
+      .pulse-d2 { animation: softPulse 2.8s ease-in-out 0.8s infinite; }
+      .pulse-d3 { animation: softPulse 2.8s ease-in-out 1.6s infinite; }
+      .scan { animation: scanY 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+      .dot { animation: blink 1.8s ease-in-out infinite; }
+      @keyframes softPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @keyframes scanY { from { transform: translateY(0); } to { transform: translateY(86px); } }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse, .pulse-d2, .pulse-d3, .scan, .dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="420" fill="url(#asbg)"/>
+  <rect width="900" height="420" fill="url(#asgrid)"/>
+  <circle cx="170" cy="200" r="280" fill="url(#asglow)"/>
+  <circle cx="730" cy="280" r="260" fill="url(#asglow2)"/>
+
+  <!-- Header -->
+  <g>
+    <circle class="dot" cx="46" cy="34" r="5" fill="#FF6B3D"/>
+    <text class="mono" x="62" y="39" fill="#F4F1EA" fill-opacity="0.68" font-size="13">LIVENESS · ANTI-SPOOFING</text>
+    <text class="mono" x="864" y="39" text-anchor="end" fill="#F4F1EA" fill-opacity="0.36" font-size="10.5">PRESENTATION ATTACK DEFENSE</text>
+  </g>
+
+  <!-- Panel 1: Live face -->
+  <g>
+    <g class="pulse">
+      <rect x="34" y="72" width="264" height="276" rx="16" fill="#B9E08B" fill-opacity="0.035" stroke="#B9E08B" stroke-opacity="0.34"/>
+    </g>
+    <text class="mono" x="52" y="98" fill="#D8EFC4" font-size="9.5">LIVE CAPTURE</text>
+    <rect x="226" y="83" width="54" height="20" rx="10" fill="#B9E08B" fill-opacity="0.16"/>
+    <text class="mono" x="253" y="97" text-anchor="middle" fill="#D8EFC4" font-size="8">PASS</text>
+
+    <!-- face icon -->
+    <g>
+      <path d="M166 128C136 128 120 148 120 176C120 198 130 218 146 230C153 238 159 246 166 250C173 246 179 238 186 230C202 218 212 198 212 176C212 148 196 128 166 128Z" fill="#F4F1EA" fill-opacity="0.03" stroke="#7AD9E8" stroke-opacity="0.6" stroke-width="1.8"/>
+      <path d="M138 178Q150 172 160 178M172 178Q184 172 194 178" fill="none" stroke="#F4F1EA" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="150" cy="184" r="2.4" fill="#7AD9E8"/>
+      <circle cx="182" cy="184" r="2.4" fill="#7AD9E8"/>
+      <path d="M166 190V208M156 220Q166 226 176 220" fill="none" stroke="#F4F1EA" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round"/>
+      <g stroke="#7AD9E8" stroke-opacity="0.28" stroke-width="1">
+        <path d="M166 140 128 162 150 184 166 190 182 184 204 162 166 140Z"/>
+        <path d="M150 184 138 212 156 220 166 190 176 220 194 212 182 184"/>
+      </g>
+      <g fill="#FF8A61" filter="url(#asglowF)">
+        <circle cx="166" cy="140" r="3"/>
+        <circle cx="128" cy="162" r="2.6"/>
+        <circle cx="204" cy="162" r="2.6"/>
+        <circle cx="150" cy="184" r="2.6"/>
+        <circle cx="182" cy="184" r="2.6"/>
+        <circle cx="166" cy="190" r="2.6"/>
+        <circle cx="138" cy="212" r="2.6"/>
+        <circle cx="194" cy="212" r="2.6"/>
+        <circle cx="166" cy="240" r="3"/>
+      </g>
+      <!-- scan line -->
+      <g class="scan">
+        <rect x="106" y="150" width="120" height="2" fill="url(#asscan)" filter="url(#asglowF)"/>
+      </g>
+    </g>
+
+    <text class="sans" x="52" y="266" font-size="15.5" font-weight="700" fill="#F4F1EA">Live face</text>
+    <text class="sans" x="52" y="286" font-size="10.5" fill="#F4F1EA" fill-opacity="0.58">Spatial, depth, and temporal</text>
+    <text class="sans" x="52" y="301" font-size="10.5" fill="#F4F1EA" fill-opacity="0.58">cues agree with a live person.</text>
+    <g transform="translate(52 318)">
+      <path d="m0 6 4 4 8-9" fill="none" stroke="#D8EFC4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="mono" x="20" y="9" fill="#D8EFC4" fill-opacity="0.78" font-size="8.5">LIVENESS SIGNAL PRESENT</text>
+    </g>
+  </g>
+
+  <!-- Panel 2: Printed photo -->
+  <g>
+    <g class="pulse-d2">
+      <rect x="318" y="72" width="264" height="276" rx="16" fill="#FF6B3D" fill-opacity="0.035" stroke="#FF8A61" stroke-opacity="0.24"/>
+    </g>
+    <text class="mono" x="336" y="98" fill="#FFB59B" font-size="9.5">PRESENTATION ATTACK</text>
+    <rect x="494" y="83" width="70" height="20" rx="10" fill="#FF6B3D" fill-opacity="0.16"/>
+    <text class="mono" x="529" y="97" text-anchor="middle" fill="#FFB59B" font-size="8">BLOCKED</text>
+
+    <!-- printed photo icon -->
+    <g transform="translate(402 116) rotate(-7)">
+      <rect x="0" y="0" width="96" height="112" rx="4" fill="#F4F1EA" fill-opacity="0.08" stroke="#F4F1EA" stroke-opacity="0.36" stroke-width="1.6"/>
+      <rect x="9" y="9" width="78" height="76" rx="2" fill="#0C1118" stroke="#F4F1EA" stroke-opacity="0.16"/>
+      <ellipse cx="48" cy="42" rx="20" ry="24" fill="none" stroke="#FFB59B" stroke-opacity="0.55" stroke-width="1.6"/>
+      <circle cx="41" cy="39" r="2" fill="#FFB59B" fill-opacity="0.7"/>
+      <circle cx="55" cy="39" r="2" fill="#FFB59B" fill-opacity="0.7"/>
+      <path d="M42 53Q48 57 54 53" fill="none" stroke="#FFB59B" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M0 0h22L0 22Z" fill="#F4F1EA" fill-opacity="0.18"/>
+      <text class="mono" x="48" y="102" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.45" font-size="8">PRINT · 2D</text>
+    </g>
+    <!-- caution corners -->
+    <g stroke="#FF8A61" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M398 118h-12v12M520 118h12v12M398 228h-12v-12M520 228h12v-12"/>
+    </g>
+
+    <text class="sans" x="336" y="266" font-size="15.5" font-weight="700" fill="#F4F1EA">Printed photo</text>
+    <text class="sans" x="336" y="286" font-size="10.5" fill="#F4F1EA" fill-opacity="0.58">Flat texture, page edges, and</text>
+    <text class="sans" x="336" y="301" font-size="10.5" fill="#F4F1EA" fill-opacity="0.58">no real depth or motion.</text>
+    <g transform="translate(336 318)">
+      <circle cx="5" cy="5" r="4" fill="#FF6B3D" fill-opacity="0.7"/>
+      <text class="mono" x="20" y="9" fill="#FFB59B" fill-opacity="0.78" font-size="8.5">SPOOF SIGNAL DETECTED</text>
+    </g>
+  </g>
+
+  <!-- Panel 3: Screen replay -->
+  <g>
+    <g class="pulse-d3">
+      <rect x="602" y="72" width="264" height="276" rx="16" fill="#FF6B3D" fill-opacity="0.035" stroke="#FF8A61" stroke-opacity="0.24"/>
+    </g>
+    <text class="mono" x="620" y="98" fill="#FFB59B" font-size="9.5">PRESENTATION ATTACK</text>
+    <rect x="778" y="83" width="70" height="20" rx="10" fill="#FF6B3D" fill-opacity="0.16"/>
+    <text class="mono" x="813" y="97" text-anchor="middle" fill="#FFB59B" font-size="8">BLOCKED</text>
+
+    <!-- replay screen icon -->
+    <g transform="translate(686 106)">
+      <rect x="0" y="0" width="96" height="96" rx="8" fill="#0C1118" stroke="#F4F1EA" stroke-opacity="0.34" stroke-width="1.6"/>
+      <rect x="0" y="78" width="96" height="30" rx="7" fill="none" stroke="#F4F1EA" stroke-opacity="0.22" stroke-width="1.5"/>
+      <circle cx="48" cy="44" r="23" fill="none" stroke="#FFB59B" stroke-opacity="0.45" stroke-width="1.5"/>
+      <ellipse cx="48" cy="39" rx="15" ry="18" fill="none" stroke="#FFB59B" stroke-opacity="0.55" stroke-width="1.5"/>
+      <circle cx="42" cy="36" r="1.8" fill="#FFB59B" fill-opacity="0.7"/>
+      <circle cx="54" cy="36" r="1.8" fill="#FFB59B" fill-opacity="0.7"/>
+      <path d="M42 49Q48 53 54 49" fill="none" stroke="#FFB59B" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round"/>
+      <g stroke="#F4F1EA" stroke-opacity="0.12" stroke-width="1">
+        <path d="M4 14h88M4 24h88M4 34h88M4 44h88M4 54h88M4 64h88"/>
+      </g>
+      <path d="M41 74v12l14-6Z" fill="#FFB59B" fill-opacity="0.75"/>
+    </g>
+    <g stroke="#FF8A61" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M682 118h-12v12M798 118h12v12M682 212h-12v-12M798 212h12v-12"/>
+    </g>
+
+    <text class="sans" x="620" y="266" font-size="15.5" font-weight="700" fill="#F4F1EA">Screen replay</text>
+    <text class="sans" x="620" y="286" font-size="10.5" fill="#F4F1EA" fill-opacity="0.58">Display artifacts, moiré, and</text>
+    <text class="sans" x="620" y="301" font-size="10.5" fill="#F4F1EA" fill-opacity="0.58">playback cues expose the screen.</text>
+    <g transform="translate(620 318)">
+      <circle cx="5" cy="5" r="4" fill="#FF6B3D" fill-opacity="0.7"/>
+      <text class="mono" x="20" y="9" fill="#FFB59B" fill-opacity="0.78" font-size="8.5">SPOOF SIGNAL DETECTED</text>
+    </g>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(34 364)">
+    <rect width="832" height="40" rx="12" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.1"/>
+    <text class="mono" x="16" y="25" fill="#F4F1EA" fill-opacity="0.6" font-size="9">LIVENESS SCORE + FACE MATCH + RISK SIGNALS → TRUST DECISION</text>
+    <text class="mono" x="816" y="25" text-anchor="end" fill="#FFB59B" font-size="8.5">SPOOF ATTEMPTS → REVIEW &amp; RETRAIN</text>
+  </g>
+</svg>
