@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI for Map Intelligence — Automated HD / SD Map Production | Lucas</title>
+    <meta
+      name="description"
+      content="An Alibaba Amap case study: automated HD map extraction and QC with Mask2Former and SimMIM, HD ↔ SD one-map trajectory matching, lane-level construction-event understanding, and a data flywheel serving 1B+ users."
+    />
+    <meta name="author" content="Lucas" />
+    <meta name="theme-color" content="#0B0E14" />
+    <link
+      rel="canonical"
+      href="https://lucasxu66.github.io/ai-for-map-intelligence.html"
+    />
+
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://lucasxu66.github.io/ai-for-map-intelligence.html"
+    />
+    <meta
+      property="og:title"
+      content="AI for Map Intelligence — Automated HD / SD Map Production"
+    />
+    <meta
+      property="og:description"
+      content="How AI compressed Amap's map production loop — HD element extraction and auto QC, HD ↔ SD trajectory matching, and lane-level dynamic construction events for 1B+ users."
+    />
+    <meta
+      property="og:image"
+      content="https://lucasxu66.github.io/assets/og-cover.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI for Map Intelligence — Automated HD / SD Map Production"
+    />
+    <meta
+      name="twitter:description"
+      content="An Alibaba Amap case study on automated HD map QC, HD ↔ SD one-map matching, and real-time construction events."
+    />
+    <meta
+      name="twitter:image"
+      content="https://lucasxu66.github.io/assets/og-cover.png"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="retail-case.css" />
+    <link rel="stylesheet" href="mapping-case.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="case-progress" aria-hidden="true"><i></i></div>
+
+    <header class="case-header">
+      <div class="container case-header__inner">
+        <a
+          class="case-header__brand"
+          href="index.html"
+          aria-label="Lucas — back to homepage"
+        >
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">L</span>
+          <span class="case-header__name">Lucas</span>
+          <span class="case-header__slash" aria-hidden="true">/</span>
+          <span class="mono case-header__label">Case Study</span>
+        </a>
+        <a class="case-header__back" href="index.html#experience">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M13 8H3M7 4 3 8l4 4" />
+          </svg>
+          Back to Experience
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="case-hero">
+        <div class="case-hero__bg" aria-hidden="true">
+          <canvas
+            class="case-hero__canvas"
+            id="mappingHeroCanvas"
+          ></canvas>
+          <div class="case-hero__grid"></div>
+          <div class="case-hero__glow case-hero__glow--a"></div>
+          <div class="case-hero__glow case-hero__glow--b"></div>
+        </div>
+
+        <div class="container">
+          <div class="case-hero__inner">
+            <div class="case-hero__copy">
+              <p class="eyebrow eyebrow--light">
+                <span>AI for Map Intelligence</span> Alibaba · Amap · 2021 — 2023
+              </p>
+              <h1>
+                A living map,
+                <em>built by AI.</em>
+              </h1>
+              <p class="case-hero__lead">
+                Architected a 0→1 lane-level dynamic construction-event system
+                and automated HD map production QC for Amap — combining
+                Mask2Former extraction, HD ↔ SD one-map matching, and a data
+                flywheel to sustain data freshness for 1B+ users and automaker
+                navigation products.
+              </p>
+
+              <div class="case-hero__meta">
+                <div>
+                  <span class="mono">Role</span>
+                  <strong>Senior Algorithm Engineer · Amap</strong>
+                </div>
+                <div>
+                  <span class="mono">Company</span>
+                  <strong class="case-company">
+                    <img
+                      src="assets/logos/alibaba.svg"
+                      alt=""
+                      width="22"
+                      height="22"
+                    />
+                    Alibaba
+                  </strong>
+                </div>
+                <div>
+                  <span class="mono">Timeline</span>
+                  <strong>2021 — 2023</strong>
+                </div>
+                <div>
+                  <span class="mono">Scope</span>
+                  <strong>SD / HD automation · Dynamic events · QC</strong>
+                </div>
+              </div>
+
+              <div class="case-hero__actions">
+                <a class="btn btn--primary btn--lg" href="#system">
+                  Explore the pipeline
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 3v10M4 9l4 4 4-4" />
+                  </svg>
+                </a>
+                <a class="btn btn--ghost btn--lg" href="#impact">
+                  See the impact
+                </a>
+              </div>
+            </div>
+
+            <figure class="map-panel reveal tilt">
+              <img
+                src="assets/mapping/map-production.svg"
+                alt="Amap map production engine: a living city map with HD lane vectors, matched HD and SD points and a construction lane closure, alongside HD extraction and QC, HD to SD matching cascade, and dynamic event panels showing 92% to 99.34% completeness, 99.5% precision, and 98% event accuracy."
+                width="760"
+                height="640"
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+          </div>
+
+          <dl class="hero-stats">
+            <div class="hero-stat hero-stat--wide">
+              <dt class="mono">HD geometric completeness</dt>
+              <dd>
+                <span data-count="92" data-suffix="%">92%</span>
+                <em>→</em>
+                <span
+                  data-count="99.34"
+                  data-suffix="%"
+                  data-decimals="2"
+                  >99.34%</span
+                >
+              </dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="mono">HD ↔ SD match precision</dt>
+              <dd>
+                <span data-count="99.5" data-suffix="%" data-decimals="1"
+                  >99.5%</span
+                >
+              </dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="mono">Event discovery recall</dt>
+              <dd>
+                <span data-count="20" data-prefix="+" data-suffix="%">+20%</span>
+              </dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="mono">Users served</dt>
+              <dd><span data-count="1" data-suffix="B">1B</span><em>+</em></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ 01 PROBLEM ============ -->
+      <section class="retail-section" id="problem">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>01</span> The freshness problem</p>
+            <h2>
+              The world changes faster than
+              <em>the map.</em>
+            </h2>
+            <p class="retail-head__lead">
+              Navigation depends on maps that are accurate, complete, and fresh.
+              In a country-scale road network, manual production and QC cannot
+              keep up with new roads, changing lanes, and temporary construction
+              — AI has to compress the loop from imagery to navigation.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">01</span>
+              <h3>Map production is a bottleneck</h3>
+              <p>
+                Extracting road elements and checking geometric quality across a
+                country-scale HD map is expensive and slow when every step
+                depends on manual review.
+              </p>
+            </article>
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">02</span>
+              <h3>HD and SD maps diverge</h3>
+              <p>
+                HD and SD maps describe the same road network at different
+                levels of detail. Matching them at scale is essential for
+                one-map consistency and in-car navigation.
+              </p>
+            </article>
+            <article class="problem-card reveal tilt">
+              <span class="problem-card__num mono">03</span>
+              <h3>Construction changes daily</h3>
+              <p>
+                Lane closures and temporary construction appear and disappear in
+                hours. Static maps cannot stay fresh without real-time
+                perception, decisions, and dissipation.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 SYSTEM ============ -->
+      <section class="retail-section retail-section--dark" id="system">
+        <div class="container">
+          <div class="retail-head retail-head--split reveal">
+            <div>
+              <p class="eyebrow eyebrow--light">
+                <span>02</span> System design
+              </p>
+              <h2>One map engine, <em>four loops.</em></h2>
+            </div>
+            <p class="retail-head__lead">
+              The platform combined automated HD map extraction and QC, HD ↔ SD
+              trajectory matching, lane-level construction-event understanding,
+              and a data flywheel — compressing the loop from raw imagery to
+              navigation.
+            </p>
+          </div>
+
+          <div class="loop-diagram">
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Loop 01</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 7.5 12 12l8-4.5M12 12v9"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>HD production &amp; QC</h3>
+              <p>
+                Mask2Former and SimMIM extract road elements; cross-modal
+                features score geometric quality automatically instead of
+                relying on manual review.
+              </p>
+              <div class="loop-layer__chips">
+                <span>Mask2Former</span>
+                <span>SimMIM</span>
+                <span>Auto QC</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Loop 02</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 7h7M4 12h10M4 17h16"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                    <circle cx="18" cy="7" r="2.4" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="8" cy="17" r="2.4" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </span>
+              </div>
+              <h3>HD ↔ SD One-Map matching</h3>
+              <p>
+                A coarse-ranking → trajectory-recall → fine-ranking cascade with
+                traj2vec and Residual CAE aligns HD and SD road networks at
+                scale.
+              </p>
+              <div class="loop-layer__chips">
+                <span>traj2vec</span>
+                <span>Residual CAE</span>
+                <span>One-Map</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Loop 03</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M12 8.5V16M9 11l3-2.5 3 2.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>Lane-level dynamic events</h3>
+              <p>
+                Zero-reference low-light perception, Temporal Shift video
+                understanding, and multimodal spatiotemporal decisions track
+                construction events from discovery to dissipation.
+              </p>
+              <div class="loop-layer__chips">
+                <span>Discover</span>
+                <span>Decide</span>
+                <span>Dissipate</span>
+              </div>
+            </article>
+
+            <article class="loop-layer reveal tilt">
+              <div class="loop-layer__top">
+                <span class="loop-layer__num mono">Loop 04</span>
+                <span class="loop-layer__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M17.8 3.8v3.2h-3.2M6.2 20.2V17h3.2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <h3>Data flywheel &amp; release</h3>
+              <p>
+                Active learning, hard-case mining, and semi-automatic annotation
+                feed fresh labels back; validated updates reach 1B+ users and
+                automaker navigation.
+              </p>
+              <div class="loop-layer__chips">
+                <span>Active learning</span>
+                <span>Pseudo-label</span>
+                <span>1B+ users</span>
+              </div>
+            </article>
+          </div>
+
+          <p class="map-source reveal">
+            <span class="mono">Technical write-ups</span>
+            <a
+              href="https://ata.alibaba-inc.com/articles/252366"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Visual Algorithms for Automated Construction-Event Production in
+              Amap ↗</a
+            >
+            <span class="map-source__sep" aria-hidden="true">·</span>
+            <a
+              href="https://ata.alibaba-inc.com/articles/267967"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Multimodal Trajectory Matching for HD–SD One-Map Mapping ↗</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 03 PILLARS ============ -->
+      <section class="retail-section" id="pillars">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>03</span> Algorithm pillars</p>
+            <h2>From pixels to <em>a trusted map.</em></h2>
+            <p class="retail-head__lead">
+              Three connected systems kept SD and HD map data accurate, complete,
+              and fresh — from automated production QC to real-time events.
+            </p>
+          </div>
+
+          <div class="case-pillars">
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">01</span>
+              <div class="case-pillar__body">
+                <h3>Automate HD map production &amp; QC</h3>
+                <p>
+                  Manual road-element extraction and geometric review cannot
+                  keep pace with a country-scale road network. The automated HD
+                  pipeline combined self-supervised pretraining, dense
+                  road-element extraction, and cross-modal quality scoring — so
+                  map completeness improved from 92% to 99.34% without slowing
+                  production.
+                </p>
+                <figure class="pillar-media">
+                  <img
+                    src="assets/mapping/hd-automation.svg"
+                    alt="Automated HD map pipeline: SimMIM pretraining, Mask2Former road-element extraction, cross-modal automatic quality scoring, and geometric completeness rising from 92% to 99.34%."
+                    width="900"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+            </article>
+
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">02</span>
+              <div class="case-pillar__body">
+                <h3>Match HD ↔ SD into one map</h3>
+                <p>
+                  HD and SD representations describe the same roads at different
+                  levels of detail. I designed a coarse-ranking →
+                  trajectory-recall → fine-ranking cascade with traj2vec and
+                  Residual CAE, resolving matches at city scale and delivering
+                  them in Amap's in-car navigation with 99.5% precision and 60%
+                  recall.
+                </p>
+                <figure class="pillar-media">
+                  <img
+                    src="assets/mapping/hd-sd-matching.svg"
+                    alt="HD and SD one-map matching cascade: traj2vec coarse ranking, Residual CAE trajectory recall, and fine ranking, delivering 99.5% precision and 60% recall in Amap in-car navigation."
+                    width="900"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+            </article>
+
+            <article class="case-pillar reveal">
+              <span class="case-pillar__num mono">03</span>
+              <div class="case-pillar__body">
+                <h3>Track construction events in real time</h3>
+                <p>
+                  Temporary construction is where map freshness breaks first. I
+                  architected a 0→1 lane-level dynamic event system connecting
+                  night-time perception, video understanding, learning-based
+                  decisions, and a self-reinforcing data loop.
+                </p>
+                <div class="vision-grid">
+                  <div class="vision-card tilt">
+                    <span class="mono">Perceive in the dark</span>
+                    <strong>Low-light enhancement</strong>
+                    <p>
+                      Zero-reference low-light enhancement and denoising lifted
+                      night obstacle and lane perception +3%; the
+                      classification / detection / segmentation matrix was
+                      compressed with knowledge distillation.
+                    </p>
+                  </div>
+                  <div class="vision-card tilt">
+                    <span class="mono">Video understanding</span>
+                    <strong>Temporal Shift Transformer</strong>
+                    <p>
+                      A Temporal Shift + multi-granularity feature aggregation
+                      Transformer raised event-discovery Recall +20% and solved
+                      frame-by-frame error accumulation.
+                    </p>
+                  </div>
+                  <div class="vision-card tilt">
+                    <span class="mono">Learning-based decisions</span>
+                    <strong>Multimodal spatiotemporal model</strong>
+                    <p>
+                      Replacing rule-based strategies with a multimodal
+                      spatiotemporal decision model lifted event-dissipation
+                      Recall from 72% to 79%, reaching 98% event accuracy.
+                    </p>
+                  </div>
+                </div>
+                <p>
+                  Active learning, hard-case mining, and semi-automatic
+                  annotation closed the loop with pseudo-label feedback for
+                  low-cost, high-frequency iteration.
+                </p>
+                <div class="case-pillar__stats">
+                  <div>
+                    <strong
+                      ><span data-count="20" data-prefix="+" data-suffix="%"
+                        >+20%</span
+                      ></strong
+                    >
+                    <span>event-discovery recall</span>
+                  </div>
+                  <div>
+                    <strong
+                      ><span data-count="72" data-suffix="%">72%</span>
+                      <span aria-hidden="true">→</span>
+                      <span data-count="79" data-suffix="%">79%</span></strong
+                    >
+                    <span>event-dissipation recall</span>
+                  </div>
+                  <div>
+                    <strong
+                      ><span data-count="98" data-suffix="%">98%</span></strong
+                    >
+                    <span>event accuracy</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 RELEASE LOOP ============ -->
+      <section class="retail-section retail-section--sand" id="loop">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>04</span> From imagery to navigation</p>
+            <h2>Fresh data, <em>shipped continuously.</em></h2>
+            <p class="retail-head__lead">
+              Each stage removed a bottleneck between raw imagery and the map
+              people navigate with.
+            </p>
+          </div>
+
+          <ol class="playbook">
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 01</span>
+              <h3>Extract road elements</h3>
+              <p>
+                Mask2Former and SimMIM extract lanes, boundaries, markings, and
+                junctions; cross-modal auto QC scores quality and lifts geometric
+                completeness from 92% to 99.34%.
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 02</span>
+              <h3>Match HD ↔ SD</h3>
+              <p>
+                Run traj2vec coarse ranking, Residual CAE trajectory recall, and
+                fine ranking to deliver one-map consistency in Amap's in-car
+                navigation.
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 03</span>
+              <h3>Track dynamic events</h3>
+              <p>
+                Combine low-light perception, Temporal Shift video
+                understanding, and spatiotemporal decisions across discovery,
+                decisions, and dissipation.
+              </p>
+            </li>
+            <li class="reveal tilt">
+              <span class="playbook__phase mono">Phase 04</span>
+              <h3>Close the data flywheel</h3>
+              <p>
+                Feed hard cases and pseudo-labels through active learning and
+                semi-automatic annotation; release validated updates to 1B+ users
+                and automaker navigation.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 05 IMPACT ============ -->
+      <section
+        class="retail-section retail-section--dark case-impact"
+        id="impact"
+      >
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow eyebrow--light"><span>05</span> Impact</p>
+            <h2>Maps that stay <em>as fresh as the road.</em></h2>
+          </div>
+
+          <dl class="impact-grid">
+            <div class="impact-cell reveal">
+              <dt class="mono">HD geometric completeness</dt>
+              <dd>
+                <span data-count="99.34" data-suffix="%" data-decimals="2"
+                  >99.34%</span
+                >
+              </dd>
+              <p>
+                Up from 92% through Mask2Former + SimMIM extraction and
+                cross-modal auto QC.
+              </p>
+            </div>
+            <div class="impact-cell reveal">
+              <dt class="mono">HD ↔ SD match precision</dt>
+              <dd>
+                <span data-count="99.5" data-suffix="%" data-decimals="1"
+                  >99.5%</span
+                >
+              </dd>
+              <p>
+                Delivered in Amap's in-car navigation with 60% recall.
+              </p>
+            </div>
+            <div class="impact-cell reveal">
+              <dt class="mono">Event discovery recall</dt>
+              <dd>
+                <span data-count="20" data-prefix="+" data-suffix="%">+20%</span>
+              </dd>
+              <p>
+                Temporal Shift + multi-granularity feature aggregation video
+                Transformer.
+              </p>
+            </div>
+            <div class="impact-cell reveal">
+              <dt class="mono">Users served</dt>
+              <dd><span data-count="1" data-suffix="B">1B</span><em>+</em></dd>
+              <p>
+                Industry-leading data freshness for users and automaker
+                navigation products.
+              </p>
+            </div>
+          </dl>
+
+          <div class="impact-highlight reveal">
+            <div class="impact-highlight__value">
+              <span class="mono">Event accuracy · full loop</span>
+              <strong>98%</strong>
+            </div>
+            <p>
+              Lane-level dynamic construction-event accuracy across discovery,
+              decisions, and dissipation — recognized with the 🏆 Xingyi Project
+              Award.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 TAKEAWAYS ============ -->
+      <section class="retail-section" id="takeaways">
+        <div class="container">
+          <div class="retail-head reveal">
+            <p class="eyebrow"><span>06</span> What stayed with me</p>
+            <h2>Freshness is <em>a system.</em></h2>
+          </div>
+
+          <div class="takeaways">
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">01</span>
+              <h3>Automation needs confidence.</h3>
+              <p>
+                Automatic QC made HD production faster than manual review
+                without trading away geometric completeness.
+              </p>
+            </article>
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">02</span>
+              <h3>HD and SD are one map.</h3>
+              <p>
+                Trajectory-based cascade matching connected two representations
+                at scale — and carried the result into in-car navigation.
+              </p>
+            </article>
+            <article class="takeaway reveal tilt">
+              <span class="takeaway__num mono">03</span>
+              <h3>Events have a lifecycle.</h3>
+              <p>
+                Construction zones are discovered, decided, and dissipated.
+                Modeling the lifecycle kept the live map accurate, not just a
+                single frame.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="case-cta">
+        <div class="container case-cta__inner reveal">
+          <div>
+            <p class="eyebrow case-cta__eyebrow">
+              <span>Next</span> Back to the portfolio
+            </p>
+            <h2>More systems built at <em>map scale.</em></h2>
+          </div>
+          <div class="case-cta__actions">
+            <a class="btn btn--dark btn--lg" href="index.html#experience">
+              See all experience
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 12 12 4M5.5 4H12v6.5" />
+              </svg>
+            </a>
+            <a class="btn btn--outline-dark btn--lg" href="index.html#contact">
+              Get in touch
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">L</span>
+          <span>© 2026 Lucas. Case study — AI for Map Intelligence.</span>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#research">Research</a>
+        </nav>
+        <a class="site-footer__top" href="#main">
+          Back to top
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 13.5v-10M4 7.5l4-4 4 4" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <script src="retail-case.js" defer></script>
+  </body>
+</html>

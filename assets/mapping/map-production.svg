@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" role="img" aria-labelledby="mapTitle mapDesc">
+  <title id="mapTitle">Amap map production engine</title>
+  <desc id="mapDesc">A living map cockpit showing HD lane vectors, matched HD and SD points and a live construction lane closure, alongside panels for automated HD extraction and QC, HD to SD cascade matching, and dynamic construction events from discovery to dissipation.</desc>
+  <defs>
+    <linearGradient id="mpbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A24"/>
+      <stop offset="0.6" stop-color="#0B0F16"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <linearGradient id="mpmap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C131C"/>
+      <stop offset="1" stop-color="#090D13"/>
+    </linearGradient>
+    <linearGradient id="mpscan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#7AD9E8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mptrail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0.13"/>
+    </linearGradient>
+    <pattern id="mpgrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V38" fill="none" stroke="#F4F1EA" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <pattern id="mpstripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="12" fill="#FF6B3D" fill-opacity="0.55"/>
+      <rect x="6" width="6" height="12" fill="#1B100B"/>
+    </pattern>
+    <filter id="mpglowF" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1.3px; }
+      .sans { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
+      .scan { animation: scanY 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+      .pulse { animation: softPulse 2.8s ease-in-out infinite; }
+      .pulse-d2 { animation: softPulse 2.8s ease-in-out 0.8s infinite; }
+      .pulse-d3 { animation: softPulse 2.8s ease-in-out 1.6s infinite; }
+      .dash { stroke-dasharray: 7 9; animation: dashMove 2.6s linear infinite; }
+      .dash-slow { stroke-dasharray: 4 8; animation: dashMove 4.8s linear infinite; }
+      .dot { animation: blink 1.8s ease-in-out infinite; }
+      @keyframes scanY { from { transform: translateY(0); } to { transform: translateY(368px); } }
+      @keyframes softPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes dashMove { to { stroke-dashoffset: -32; } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .scan, .pulse, .pulse-d2, .pulse-d3, .dash, .dash-slow, .dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="760" height="640" fill="url(#mpbg)"/>
+  <rect width="760" height="640" fill="url(#mpgrid)"/>
+
+  <!-- Header -->
+  <g>
+    <circle class="dot" cx="46" cy="40" r="5" fill="#FF6B3D"/>
+    <text class="mono" x="62" y="45" fill="#F4F1EA" fill-opacity="0.72" font-size="13">AMAP · MAP PRODUCTION ENGINE</text>
+    <g transform="translate(588 22)">
+      <rect width="136" height="36" rx="18" fill="#F4F1EA" fill-opacity="0.06" stroke="#F4F1EA" stroke-opacity="0.16"/>
+      <circle class="dot" cx="20" cy="18" r="3.5" fill="#7AD9E8"/>
+      <text class="mono" x="33" y="23" fill="#BFEFF6" font-size="10" letter-spacing="1.2">LIVE MAP</text>
+    </g>
+  </g>
+
+  <!-- Map viewport -->
+  <g>
+    <rect x="36" y="80" width="420" height="462" rx="20" fill="#0A0E15" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <clipPath id="mpclip">
+      <rect x="52" y="96" width="388" height="430" rx="14"/>
+    </clipPath>
+    <g clip-path="url(#mpclip)">
+      <rect x="52" y="96" width="388" height="430" fill="url(#mpmap)"/>
+
+      <!-- city blocks -->
+      <g fill="#0D141D" stroke="#F4F1EA" stroke-opacity="0.06">
+        <rect x="64" y="108" width="74" height="122" rx="5"/>
+        <rect x="64" y="242" width="74" height="38" rx="5"/>
+        <rect x="270" y="108" width="52" height="120" rx="5"/>
+        <rect x="334" y="108" width="94" height="112" rx="5"/>
+        <rect x="64" y="392" width="74" height="118" rx="5"/>
+        <rect x="272" y="392" width="64" height="118" rx="5"/>
+        <rect x="348" y="392" width="80" height="118" rx="5"/>
+      </g>
+      <!-- building footprints -->
+      <g fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.08">
+        <rect x="76" y="122" width="22" height="18" rx="2"/><rect x="104" y="122" width="22" height="18" rx="2"/>
+        <rect x="76" y="150" width="22" height="26" rx="2"/><rect x="104" y="150" width="22" height="26" rx="2"/>
+        <rect x="76" y="252" width="22" height="18" rx="2"/><rect x="104" y="252" width="22" height="18" rx="2"/>
+        <rect x="346" y="122" width="28" height="22" rx="2"/><rect x="382" y="122" width="34" height="22" rx="2"/>
+        <rect x="346" y="154" width="28" height="30" rx="2"/><rect x="382" y="154" width="34" height="30" rx="2"/>
+        <rect x="76" y="408" width="22" height="28" rx="2"/><rect x="104" y="408" width="22" height="28" rx="2"/>
+        <rect x="76" y="446" width="22" height="30" rx="2"/><rect x="104" y="446" width="22" height="30" rx="2"/>
+        <rect x="358" y="408" width="26" height="26" rx="2"/><rect x="392" y="408" width="24" height="26" rx="2"/>
+        <rect x="358" y="446" width="26" height="32" rx="2"/><rect x="392" y="446" width="24" height="32" rx="2"/>
+      </g>
+
+      <!-- roads -->
+      <g fill="none" stroke-linecap="butt">
+        <path d="M205 96V526" stroke="#0E151E" stroke-width="84"/>
+        <path d="M205 96V526" stroke="#151E29" stroke-width="72"/>
+        <path d="M52 335H440" stroke="#0E151E" stroke-width="78"/>
+        <path d="M52 335H440" stroke="#151E29" stroke-width="66"/>
+        <!-- curved ramp -->
+        <path d="M330 96C330 186 356 236 440 262" stroke="#0E151E" stroke-width="48"/>
+        <path d="M330 96C330 186 356 236 440 262" stroke="#151E29" stroke-width="38"/>
+      </g>
+      <!-- curbs -->
+      <g fill="none" stroke="#F4F1EA" stroke-opacity="0.13" stroke-width="1.3">
+        <path d="M163 96v196M247 96v196M163 372v154M247 372v154"/>
+        <path d="M52 296h111M52 374h111M271 296h169M271 374h169"/>
+        <path d="M315 96c0 86 22 132 96 158M345 96c0 76 20 118 86 142"/>
+      </g>
+      <!-- road lane markings -->
+      <g fill="none" stroke="#F4F1EA" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="12 12">
+        <path d="M205 96V286M205 384V526"/>
+        <path d="M52 335H158M252 335H440"/>
+        <path d="M330 100C330 184 354 230 428 254"/>
+      </g>
+      <!-- arrows on lanes -->
+      <g fill="none" stroke="#F4F1EA" stroke-opacity="0.38" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M190 214v-18m0 0-5 6m5-6 5 6M220 456v18m0 0-5-6m5 6 5-6"/>
+        <path d="M92 318h20m0 0-6-5m6 5-6 5M336 352h20m0 0-6-5m6 5-6 5"/>
+      </g>
+
+      <!-- HD vector overlay -->
+      <g fill="none" stroke-linecap="round">
+        <path class="dash" d="M205 100V278M205 392V520" stroke="#7AD9E8" stroke-opacity="0.72" stroke-width="1.8"/>
+        <path class="dash-slow" d="M56 335H436" stroke="#7AD9E8" stroke-opacity="0.62" stroke-width="1.8"/>
+        <path class="dash-slow" d="M330 100C330 184 354 230 430 254" stroke="#FF8A61" stroke-opacity="0.55" stroke-width="1.6"/>
+      </g>
+      <!-- HD <-> SD matched points -->
+      <g>
+        <g fill="#7AD9E8" filter="url(#mpglowF)">
+          <circle cx="84" cy="335" r="2.8"/><circle cx="132" cy="335" r="2.8"/><circle cx="180" cy="335" r="2.8"/>
+          <circle cx="270" cy="335" r="2.8"/><circle cx="318" cy="335" r="2.8"/><circle cx="396" cy="335" r="2.8"/>
+          <circle cx="205" cy="160" r="2.8"/><circle cx="205" cy="230" r="2.8"/><circle cx="205" cy="430" r="2.8"/><circle cx="205" cy="486" r="2.8"/>
+        </g>
+        <g fill="#FF8A61">
+          <circle cx="108" cy="330" r="2"/><circle cx="156" cy="340" r="2"/><circle cx="294" cy="330" r="2"/>
+          <circle cx="360" cy="340" r="2"/><circle cx="188" cy="196" r="2"/><circle cx="220" cy="458" r="2"/>
+        </g>
+      </g>
+
+      <!-- crosswalk -->
+      <g fill="#F4F1EA" fill-opacity="0.2">
+        <rect x="169" y="284" width="7" height="10" rx="1"/><rect x="181" y="284" width="7" height="10" rx="1"/><rect x="193" y="284" width="7" height="10" rx="1"/><rect x="205" y="284" width="7" height="10" rx="1"/><rect x="217" y="284" width="7" height="10" rx="1"/><rect x="229" y="284" width="7" height="10" rx="1"/>
+        <rect x="169" y="376" width="7" height="10" rx="1"/><rect x="181" y="376" width="7" height="10" rx="1"/><rect x="193" y="376" width="7" height="10" rx="1"/><rect x="205" y="376" width="7" height="10" rx="1"/><rect x="217" y="376" width="7" height="10" rx="1"/><rect x="229" y="376" width="7" height="10" rx="1"/>
+      </g>
+
+      <!-- construction zone -->
+      <g>
+        <g class="pulse">
+          <rect x="300" y="303" width="124" height="28" rx="5" fill="url(#mpstripe)" stroke="#FF8A61" stroke-opacity="0.65"/>
+          <rect x="300" y="303" width="124" height="28" rx="5" fill="none" stroke="#FF8A61" stroke-opacity="0.55" stroke-width="1.6"/>
+        </g>
+        <g fill="#FF8A61">
+          <circle cx="308" cy="340" r="3"/><circle cx="332" cy="340" r="3"/><circle cx="356" cy="340" r="3"/><circle cx="380" cy="340" r="3"/><circle cx="404" cy="340" r="3"/>
+        </g>
+        <g class="pulse-d2">
+          <rect x="292" y="252" width="150" height="22" rx="5" fill="#FF6B3D"/>
+          <text class="mono" x="367" y="267" text-anchor="middle" fill="#1A0A04" font-size="8.5">CONSTRUCTION · LANE 2</text>
+        </g>
+        <path d="M398 274v26" stroke="#FF8A61" stroke-opacity="0.65" stroke-width="1.3" stroke-dasharray="3 4"/>
+      </g>
+
+      <!-- vehicles -->
+      <g class="pulse-d3">
+        <rect x="198" y="420" width="14" height="24" rx="4" fill="#FF9A74" stroke="#FFD0BF" stroke-opacity="0.4"/>
+        <rect x="202" y="425" width="6" height="7" rx="1.5" fill="#1B0B06" fill-opacity="0.5"/>
+      </g>
+      <g class="pulse">
+        <rect x="146" y="310" width="24" height="14" rx="4" fill="#FF9A74" stroke="#FFD0BF" stroke-opacity="0.4"/>
+        <rect x="152" y="314" width="7" height="6" rx="1.5" fill="#1B0B06" fill-opacity="0.5"/>
+      </g>
+
+      <!-- scan sweep -->
+      <g class="scan">
+        <rect x="52" y="120" width="388" height="2" fill="url(#mpscan)" filter="url(#mpglowF)"/>
+        <rect x="52" y="58" width="388" height="62" fill="url(#mptrail)"/>
+      </g>
+
+      <!-- labels -->
+      <text class="mono" x="68" y="120" fill="#F4F1EA" fill-opacity="0.52" font-size="9">LIVE MAP VIEW</text>
+      <text class="mono" x="424" y="120" text-anchor="end" fill="#9FE4EE" fill-opacity="0.78" font-size="9">HD / SD ONE-MAP</text>
+      <text class="mono" x="68" y="512" fill="#F4F1EA" fill-opacity="0.42" font-size="8.5">LANE · BOUNDARY · TOPOLOGY · EVENT</text>
+      <text class="mono" x="424" y="512" text-anchor="end" fill="#FFB59B" fill-opacity="0.85" font-size="8.5">LIVE UPDATE</text>
+    </g>
+  </g>
+
+  <!-- Right panel -->
+  <g>
+    <!-- HD extraction + QC -->
+    <rect x="480" y="80" width="244" height="118" rx="14" fill="#10151D" stroke="#7AD9E8" stroke-opacity="0.22"/>
+    <text class="mono" x="498" y="104" fill="#FFB59B" font-size="9.5">HD EXTRACTION + QC</text>
+    <text class="sans" x="498" y="128" font-size="16" font-weight="700" fill="#F4F1EA">92% <tspan fill="#FF8A61">→</tspan> 99.34%</text>
+    <text class="sans" x="498" y="144" font-size="9.5" fill="#F4F1EA" fill-opacity="0.48">geometric completeness</text>
+    <rect x="498" y="154" width="208" height="6" rx="3" fill="#F4F1EA" fill-opacity="0.08"/>
+    <rect class="pulse" x="498" y="154" width="198" height="6" rx="3" fill="#7AD9E8"/>
+    <g transform="translate(498 170)">
+      <rect width="72" height="18" rx="9" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.13"/>
+      <text class="mono" x="36" y="12" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.62" font-size="7.5">MASK2FORMER</text>
+      <rect x="78" width="50" height="18" rx="9" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.13"/>
+      <text class="mono" x="103" y="12" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.62" font-size="7.5">SIMMIM</text>
+      <rect x="134" width="74" height="18" rx="9" fill="#FF6B3D" fill-opacity="0.09" stroke="#FF8A61" stroke-opacity="0.28"/>
+      <text class="mono" x="171" y="12" text-anchor="middle" fill="#FFB59B" font-size="7.5">AUTO QC</text>
+    </g>
+
+    <!-- HD <-> SD matching -->
+    <rect x="480" y="208" width="244" height="158" rx="14" fill="#10151D" stroke="#FF8A61" stroke-opacity="0.22"/>
+    <text class="mono" x="498" y="232" fill="#FFB59B" font-size="9.5">HD ↔ SD ONE-MAP MATCH</text>
+    <g>
+      <rect class="pulse" x="494" y="242" width="216" height="26" rx="7" fill="#7AD9E8" fill-opacity="0.07" stroke="#7AD9E8" stroke-opacity="0.24"/>
+      <text class="mono" x="506" y="259" fill="#BFEFF6" font-size="8.5">01 · COARSE RANKING</text>
+      <text class="mono" x="698" y="259" text-anchor="end" fill="#F4F1EA" fill-opacity="0.42" font-size="8">traj2vec</text>
+      <rect class="pulse-d2" x="494" y="274" width="216" height="26" rx="7" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.11"/>
+      <text class="mono" x="506" y="291" fill="#F4F1EA" fill-opacity="0.74" font-size="8.5">02 · TRAJ RECALL</text>
+      <text class="mono" x="698" y="291" text-anchor="end" fill="#F4F1EA" fill-opacity="0.42" font-size="7.5">Residual CAE</text>
+      <rect class="pulse-d3" x="494" y="306" width="216" height="26" rx="7" fill="#FF6B3D" fill-opacity="0.08" stroke="#FF8A61" stroke-opacity="0.26"/>
+      <text class="mono" x="506" y="323" fill="#FFB59B" font-size="8.5">03 · FINE RANKING</text>
+    </g>
+    <text class="mono" x="498" y="348" fill="#FFB59B" fill-opacity="0.86" font-size="8.5">99.5% PRECISION · 60% RECALL</text>
+    <text class="mono" x="498" y="361" fill="#F4F1EA" fill-opacity="0.4" font-size="7.5">DELIVERED IN IN-CAR NAVIGATION</text>
+
+    <!-- Dynamic events -->
+    <rect x="480" y="378" width="244" height="148" rx="14" fill="#10151D" stroke="#F4F1EA" stroke-opacity="0.12"/>
+    <text class="mono" x="498" y="402" fill="#FFB59B" font-size="9.5">DYNAMIC EVENTS · LANE LEVEL</text>
+    <g>
+      <circle class="pulse" cx="504" cy="424" r="3.5" fill="#FF8A61"/>
+      <text class="sans" x="516" y="428" font-size="11" fill="#F4F1EA" fill-opacity="0.72">Discover</text>
+      <text class="mono" x="698" y="428" text-anchor="end" fill="#FFB59B" font-size="8.5">+20% RECALL</text>
+
+      <circle class="pulse-d2" cx="504" cy="448" r="3.5" fill="#7AD9E8"/>
+      <text class="sans" x="516" y="452" font-size="11" fill="#F4F1EA" fill-opacity="0.72">Decide</text>
+      <text class="mono" x="698" y="452" text-anchor="end" fill="#9FE4EE" font-size="8.5">72% → 79%</text>
+
+      <circle class="pulse-d3" cx="504" cy="472" r="3.5" fill="#B9E08B"/>
+      <text class="sans" x="516" y="476" font-size="11" fill="#F4F1EA" fill-opacity="0.72">Dissipate</text>
+      <text class="mono" x="698" y="476" text-anchor="end" fill="#D8EFC4" font-size="8.5">AUTO-CLEAR</text>
+    </g>
+    <path d="M498 490h208" stroke="#F4F1EA" stroke-opacity="0.1"/>
+    <text class="mono" x="498" y="512" fill="#F4F1EA" fill-opacity="0.45" font-size="8.5">98% ACCURACY · DATA FLYWHEEL</text>
+  </g>
+
+  <!-- Footer strip -->
+  <g transform="translate(36 562)">
+    <rect width="688" height="46" rx="14" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.1"/>
+    <text class="mono" x="18" y="28" fill="#F4F1EA" fill-opacity="0.62" font-size="9.5">IMAGERY → VECTOR MAP → AUTO QC → NAVIGATION</text>
+    <text class="mono" x="672" y="28" text-anchor="end" fill="#FFB59B" font-size="8.5">1B+ USERS · AUTOMAKER NAVIGATION</text>
+  </g>
+</svg>

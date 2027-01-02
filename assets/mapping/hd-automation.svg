@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="hdTitle hdDesc">
+  <title id="hdTitle">Automated HD map production and quality control</title>
+  <desc id="hdDesc">An automated HD map pipeline: SimMIM visual pretraining on road imagery, Mask2Former road-element extraction, cross-modal automatic quality scoring, and geometric completeness rising from 92 percent to 99.34 percent, with quality flags and hard cases feeding the next production iteration.</desc>
+  <defs>
+    <linearGradient id="habg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131A24"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <radialGradient id="haglow" cx="50%" cy="30%" r="65%">
+      <stop offset="0" stop-color="#7AD9E8" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#7AD9E8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haglow2" cx="85%" cy="75%" r="50%">
+      <stop offset="0" stop-color="#FF6B3D" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#FF6B3D" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hagrid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#F4F1EA" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="haArrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#FF8A61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="haArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#7AD9E8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="haglowF" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: 1.4px; }
+      .sans { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
+      .dash { stroke-dasharray: 6 8; animation: dashMove 2s linear infinite; }
+      .dash-slow { stroke-dasharray: 7 11; animation: dashMove 3.2s linear infinite; }
+      .pulse { animation: softPulse 2.8s ease-in-out infinite; }
+      .pulse-d2 { animation: softPulse 2.8s ease-in-out 0.7s infinite; }
+      .pulse-d3 { animation: softPulse 2.8s ease-in-out 1.4s infinite; }
+      .pulse-d4 { animation: softPulse 2.8s ease-in-out 2.1s infinite; }
+      .dot { animation: blink 1.8s ease-in-out infinite; }
+      @keyframes dashMove { to { stroke-dashoffset: -28; } }
+      @keyframes softPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .dash, .dash-slow, .pulse, .pulse-d2, .pulse-d3, .pulse-d4, .dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="420" fill="url(#habg)"/>
+  <rect width="900" height="420" fill="url(#hagrid)"/>
+  <circle cx="450" cy="80" r="300" fill="url(#haglow)"/>
+  <circle cx="760" cy="360" r="260" fill="url(#haglow2)"/>
+
+  <!-- Header -->
+  <g>
+    <circle class="dot" cx="36" cy="34" r="5" fill="#FF6B3D"/>
+    <text class="mono" x="52" y="39" fill="#F4F1EA" fill-opacity="0.68" font-size="13">HD MAP AUTOMATION · EXTRACTION TO QUALITY SCORING</text>
+    <text class="mono" x="868" y="39" text-anchor="end" fill="#F4F1EA" fill-opacity="0.36" font-size="10.5">AMAP · PRODUCTION QC</text>
+  </g>
+
+  <!-- Stage 1: SimMIM -->
+  <g>
+    <g class="pulse">
+      <rect x="34" y="76" width="194" height="188" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#F4F1EA" stroke-opacity="0.14"/>
+    </g>
+    <rect x="52" y="94" width="34" height="34" rx="10" fill="#7AD9E8" fill-opacity="0.13" stroke="#7AD9E8" stroke-opacity="0.4"/>
+    <g fill="#B8EFF7" fill-opacity="0.75">
+      <rect x="60" y="104" width="7" height="7" rx="1"/><rect x="70" y="104" width="7" height="7" rx="1" fill-opacity="0.2"/><rect x="80" y="104" width="7" height="7" rx="1"/>
+      <rect x="60" y="114" width="7" height="7" rx="1" fill-opacity="0.2"/><rect x="70" y="114" width="7" height="7" rx="1"/><rect x="80" y="114" width="7" height="7" rx="1" fill-opacity="0.2"/>
+    </g>
+    <text class="mono" x="100" y="106" fill="#FFB59B" font-size="9.5">STAGE 01</text>
+    <text class="sans" x="100" y="123" font-size="15" font-weight="700" fill="#F4F1EA">Pretrain</text>
+    <text class="sans" x="52" y="152" font-size="10" fill="#F4F1EA" fill-opacity="0.58">Learn visual representations</text>
+    <text class="sans" x="52" y="167" font-size="10" fill="#F4F1EA" fill-opacity="0.58">from unlabeled road imagery</text>
+    <text class="sans" x="52" y="182" font-size="10" fill="#F4F1EA" fill-opacity="0.58">with masked image modeling.</text>
+    <g transform="translate(52 206)">
+      <rect width="88" height="22" rx="11" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.14"/>
+      <text class="mono" x="44" y="15" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.64" font-size="8">SIMMIM</text>
+      <rect x="96" width="76" height="22" rx="11" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.14"/>
+      <text class="mono" x="134" y="15" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.64" font-size="8">SSL MODEL</text>
+    </g>
+  </g>
+
+  <!-- Stage 2: Mask2Former -->
+  <g>
+    <g class="pulse-d2">
+      <rect x="247" y="76" width="194" height="188" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#F4F1EA" stroke-opacity="0.14"/>
+    </g>
+    <rect x="265" y="94" width="34" height="34" rx="10" fill="#FF6B3D" fill-opacity="0.14" stroke="#FF8A61" stroke-opacity="0.4"/>
+    <path d="M274 118c4-8 8-12 13-16M282 118c4-6 8-9 13-11M292 118c2-4 5-6 8-7" fill="none" stroke="#FFB59B" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="mono" x="313" y="106" fill="#FFB59B" font-size="9.5">STAGE 02</text>
+    <text class="sans" x="313" y="123" font-size="15" font-weight="700" fill="#F4F1EA">Extract</text>
+    <text class="sans" x="265" y="152" font-size="10" fill="#F4F1EA" fill-opacity="0.58">Extract lanes, boundaries,</text>
+    <text class="sans" x="265" y="167" font-size="10" fill="#F4F1EA" fill-opacity="0.58">markings, and junctions</text>
+    <text class="sans" x="265" y="182" font-size="10" fill="#F4F1EA" fill-opacity="0.58">into clean vector geometry.</text>
+    <g transform="translate(265 206)">
+      <rect width="108" height="22" rx="11" fill="#FF6B3D" fill-opacity="0.08" stroke="#FF8A61" stroke-opacity="0.26"/>
+      <text class="mono" x="54" y="15" text-anchor="middle" fill="#FFB59B" font-size="8">MASK2FORMER</text>
+      <rect x="116" width="40" height="22" rx="11" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.14"/>
+      <text class="mono" x="136" y="15" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.64" font-size="8">VEC</text>
+    </g>
+  </g>
+
+  <!-- Stage 3: Auto QC -->
+  <g>
+    <g class="pulse-d3">
+      <rect x="460" y="76" width="194" height="188" rx="16" fill="#F4F1EA" fill-opacity="0.045" stroke="#F4F1EA" stroke-opacity="0.14"/>
+    </g>
+    <rect x="478" y="94" width="34" height="34" rx="10" fill="#7AD9E8" fill-opacity="0.13" stroke="#7AD9E8" stroke-opacity="0.4"/>
+    <path d="m487 111 5 5 9-11" fill="none" stroke="#B8EFF7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="mono" x="526" y="106" fill="#FFB59B" font-size="9.5">STAGE 03</text>
+    <text class="sans" x="526" y="123" font-size="15" font-weight="700" fill="#F4F1EA">Auto QC</text>
+    <text class="sans" x="478" y="152" font-size="10" fill="#F4F1EA" fill-opacity="0.58">Cross-modal features score</text>
+    <text class="sans" x="478" y="167" font-size="10" fill="#F4F1EA" fill-opacity="0.58">map quality automatically</text>
+    <text class="sans" x="478" y="182" font-size="10" fill="#F4F1EA" fill-opacity="0.58">and flag geometric gaps.</text>
+    <g transform="translate(478 206)">
+      <rect width="64" height="22" rx="11" fill="#7AD9E8" fill-opacity="0.08" stroke="#7AD9E8" stroke-opacity="0.26"/>
+      <text class="mono" x="32" y="15" text-anchor="middle" fill="#BFEFF6" font-size="8">AUTO QC</text>
+      <rect x="72" width="88" height="22" rx="11" fill="#F4F1EA" fill-opacity="0.05" stroke="#F4F1EA" stroke-opacity="0.14"/>
+      <text class="mono" x="116" y="15" text-anchor="middle" fill="#F4F1EA" fill-opacity="0.64" font-size="8">CROSS-MODAL</text>
+    </g>
+  </g>
+
+  <!-- Stage 4: completeness -->
+  <g>
+    <g class="pulse-d4">
+      <rect x="673" y="76" width="194" height="188" rx="16" fill="#FF6B3D" fill-opacity="0.07" stroke="#FF8A61" stroke-opacity="0.32"/>
+    </g>
+    <rect x="691" y="94" width="34" height="34" rx="10" fill="#FF6B3D" fill-opacity="0.14" stroke="#FF8A61" stroke-opacity="0.4"/>
+    <path d="M700 119v-14l8 5 8-5v14" fill="none" stroke="#FFB59B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="mono" x="739" y="106" fill="#FFB59B" font-size="9.5">STAGE 04</text>
+    <text class="sans" x="739" y="123" font-size="15" font-weight="700" fill="#F4F1EA">Output</text>
+    <text class="sans" x="691" y="160" font-size="20" font-weight="800" fill="#F4F1EA">92% <tspan fill="#FF8A61">→</tspan></text>
+    <text class="sans" x="691" y="184" font-size="20" font-weight="800" fill="#FFB59B">99.34%</text>
+    <text class="sans" x="691" y="202" font-size="9.5" fill="#F4F1EA" fill-opacity="0.5">geometric completeness</text>
+    <g transform="translate(691 220)">
+      <rect width="88" height="22" rx="11" fill="#FF6B3D" fill-opacity="0.12" stroke="#FF8A61" stroke-opacity="0.34"/>
+      <text class="mono" x="44" y="15" text-anchor="middle" fill="#FFB59B" font-size="8">HD MAP READY</text>
+    </g>
+  </g>
+
+  <!-- Forward arrows -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path class="dash" d="M230 150h14" stroke="#FF8A61" stroke-opacity="0.85" marker-end="url(#haArrowOrange)"/>
+    <path class="dash" d="M443 150h14" stroke="#FF8A61" stroke-opacity="0.85" marker-end="url(#haArrowOrange)"/>
+    <path class="dash" d="M656 150h14" stroke="#FF8A61" stroke-opacity="0.85" marker-end="url(#haArrowOrange)"/>
+  </g>
+
+  <!-- Loop back -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path class="dash-slow" d="M770 264C770 298 736 308 684 308H216C164 308 130 298 130 264" stroke="#7AD9E8" stroke-opacity="0.68" marker-end="url(#haArrowCyan)"/>
+    <circle r="4.5" fill="#7AD9E8" filter="url(#haglowF)">
+      <animateMotion dur="4.6s" repeatCount="indefinite" path="M770 264C770 298 736 308 684 308H216C164 308 130 298 130 264"/>
+    </circle>
+    <text class="mono" x="450" y="331" text-anchor="middle" fill="#9FE4EE" fill-opacity="0.72" font-size="9.5" letter-spacing="1.4">QUALITY FLAGS &amp; HARD CASES FEED THE NEXT PRODUCTION ITERATION</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(34 352)">
+    <rect width="832" height="42" rx="12" fill="#F4F1EA" fill-opacity="0.04" stroke="#F4F1EA" stroke-opacity="0.1"/>
+    <text class="mono" x="16" y="26" fill="#F4F1EA" fill-opacity="0.62" font-size="9">IMAGERY → ROAD ELEMENTS → AUTO QC → HD MAP</text>
+    <text class="mono" x="816" y="26" text-anchor="end" fill="#FFB59B" font-size="8.5">GEOMETRIC COMPLETENESS 92% → 99.34%</text>
+  </g>
+</svg>
